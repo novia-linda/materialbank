@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-01T07:18:23.332Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c",
+  "images": [
+    {
+      "name": "novia-logo",
+      "description": "",
+      "filename": "01-novia-logo.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png",
+      "width": 924,
+      "height": 672
+    }
+  ]
+}

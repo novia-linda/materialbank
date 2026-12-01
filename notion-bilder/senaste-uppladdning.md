@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-11-30 09:43:01
+Skapad: 2026-12-01 09:18:23
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-11-30T07-42-59-3edc
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c
 
 ## Bilder
 
-### send-to-figma-make
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-11-30T07-42-59-3edc/01-send-to-figma-make.png`
-- Storlek: 1236 x 831 px
-- Beskrivning: send-to-figma-make
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-11-30T07-42-59-3edc/01-send-to-figma-make.png
-- Markdown: `![send-to-figma-make](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-11-30T07-42-59-3edc/01-send-to-figma-make.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-11-30T07-42-59-3edc/01-send-to-figma-make.png" alt="send-to-figma-make">`
+### novia-logo
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png`
+- Storlek: 924 x 672 px
+- Beskrivning: novia-logo
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png
+- Markdown: `![novia-logo](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-01T07-18-21-929c/01-novia-logo.png" alt="novia-logo">`
 
 ## Prompt till ChatGPT
 
