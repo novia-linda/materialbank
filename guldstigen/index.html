@@ -14,20 +14,40 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 @media(prefers-reduced-motion:reduce){.avatar{transition:none}.avatar.hop svg{animation:none}.floatCoin{animation:none}.floatCoin .medal{transform:translate(-50%,-145%)}}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.views .btn[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.list-mode .layout{display:block;max-width:690px}.plainTask{display:flex;gap:10px;align-items:center;padding:10px;min-height:44px;background:#f5f5e9;border-radius:9px;cursor:pointer}.plainTask input{inline-size:20px;block-size:20px;flex:none;accent-color:var(--forest)}.plainTask .isChecked{text-decoration:line-through;color:var(--muted)}.inlineStatus{min-height:1.2em;color:#385a3e;font-size:.85rem;margin-top:8px}.inlineStatus.error{color:#893727}.embedded{background:transparent}.embedded main{padding:0;max-width:none}.embedded .top{min-height:49px;justify-content:flex-end}.embedded .brand,.embedded #github{display:none}.embedded .intro{padding-top:8px}.embedded .intro h1{font-size:clamp(2rem,7vw,3.5rem)}.embedded .footer{border:0;padding-top:0}
  .scopeNav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 9px}.scopeNav .btn[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}.scopeNav .btn{min-height:44px}.taskLine{display:flex;gap:6px;align-items:center;min-width:0}.taskLine>label,.taskLine>button[data-id]{flex:1;min-width:0}.taskMove{flex:none;padding:7px;min-height:44px;font-size:.8rem}.periodHint{margin:0 0 10px}.moveControls{display:grid;gap:8px}.moveControls select,.moveControls input{width:100%;min-width:0}.daybar .text{max-width:100%;width:9.5em}.taskName{overflow-wrap:anywhere}
+/* Compact, grouped controls: title and date above the toolbar. */
+.intro,.embedded .intro{padding:9px 0 7px;align-items:center;gap:6px 12px}
+.introTitle,.introControls{display:flex;align-items:center;min-width:0;gap:5px 10px;flex-wrap:wrap}
+.introTitle{flex:1 1 auto}
+.intro h1,.embedded .intro h1{font-size:clamp(1.48rem,3vw,2.1rem);line-height:1.04;letter-spacing:-.035em;margin:0}
+.introTitle .eyebrow{white-space:normal;letter-spacing:.07em;margin:0}
+.introControls{margin-left:auto;justify-content:flex-end}
+.planToolbar{display:flex;align-items:center;gap:5px clamp(8px,2vw,20px);flex-wrap:wrap;margin:0 0 9px}
+.planToolbar .views,.planToolbar .scopeNav{margin:0;gap:4px;flex-wrap:nowrap}
+.planToolbar #audio{margin-left:auto;white-space:nowrap}
+.planToolbar .btn,.introControls .btn{padding-inline:10px}
+@media(max-width:520px){
+ .intro,.embedded .intro{padding:6px 0}
+ .introControls{margin-left:0;justify-content:flex-start}
+ .introControls .daybar{width:auto;gap:3px}
+ .planToolbar{column-gap:7px}
+ .planToolbar .btn,.introControls .btn{padding-inline:6px;font-size:.81rem}
+ .planToolbar .views,.planToolbar .scopeNav{gap:3px}
+}
 </style>
 </head>
 <body><main>
-<header class="top">
-<div class="brand"><span class="brand-coin" aria-hidden="true">✦</span> GULDSTIGEN</div>
-<div class="controls"><button id="audio" class="btn quiet" type="button" aria-label="Ljud" aria-pressed="true">♪ Ljud på</button><button id="github" class="btn" type="button" aria-haspopup="dialog">GitHub</button></div>
-</header>
 <section class="intro" aria-labelledby="page-title">
-<div><p class="eyebrow" id="date-label"></p><h1 id="page-title">Dagens äventyr</h1><p>En liten uppgift, ett litet pling.</p></div>
+<div class="introTitle"><h1 id="page-title">Dagens äventyr</h1><p class="eyebrow" id="date-label"></p></div>
+<div class="introControls">
 <div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button></div>
 <div id="period-nav" class="daybar" hidden><button class="btn round" id="period-prev" type="button" aria-label="Föregående period">‹</button><input id="period-pick" class="text" aria-label="Välj period"><button class="btn round" id="period-next" type="button" aria-label="Nästa period">›</button><button id="period-now" class="btn quiet" type="button">Nu</button></div>
+<button id="github" class="btn" type="button" aria-haspopup="dialog">GitHub</button></div>
 </section>
+<div class="planToolbar">
+<nav id="display-modes" class="views"  aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra</button></nav>
 <nav class="scopeNav" aria-label="Planeringsnivå"><button class="btn" type="button" id="scope-day">Dag</button><button class="btn" type="button" id="scope-week">Vecka</button><button class="btn" type="button" id="scope-month">Månad</button></nav>
-<nav id="display-modes" class="views"  aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra-lista</button></nav>
+<button id="audio" class="btn quiet" type="button" aria-label="Ljud" aria-pressed="true">♪ Ljud på</button>
+</div>
 <div class="layout">
 <section id="map-panel" class="card" aria-label="Äventyrskarta">
 <div class="land" id="land">
