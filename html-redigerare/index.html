@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Öppna, redigera och exportera Moodle-HTML. Dina filer stannar i webbläsaren.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-src 'self' about: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>HTML-redigeraren · Materialbanken</title>
+<style>
+:root{color-scheme:light;--bg:#f4f0e9;--paper:#fffdfa;--ink:#1d2b37;--muted:#4e5e66;--accent:#265d50;--line:#d6d5ca;--soft:#eaf1eb;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}.shell{max-width:980px;margin:auto;padding:0 clamp(14px,4vw,36px) 2.5rem}.mast{display:flex;justify-content:space-between;align-items:center;padding:1.15rem 0;color:var(--muted);gap:1rem;font-size:.84rem;font-weight:650;letter-spacing:.065em;text-transform:uppercase}.mast span:last-child{letter-spacing:normal;text-transform:none}.hero{background:#1d2b37;color:#fffdfa;border-radius:20px;padding:clamp(20px,4vw,38px);border-top:5px solid #cbb18a}.hero h1{font-size:clamp(2rem,6vw,3.3rem);margin:0;line-height:1.08;letter-spacing:-.04em}.hero p{margin:.65rem 0 0;color:#e5e8e4;max-width:39em}.openbox,.workspace,.group{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,23px)}.openbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.openbox p{margin:0;font-size:.9rem;color:var(--muted)}button,.filebtn{font:inherit;font-weight:650;min-height:44px;border-radius:9px;padding:.5rem .85rem;color:var(--ink);background:#fff;border:1px solid var(--line);cursor:pointer}button.primary,.filebtn{background:var(--accent);border-color:var(--accent);color:white}.filebtn{display:inline-flex;align-items:center;position:relative}.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.filebtn:focus-within,:focus-visible{outline:3px solid #437d69;outline-offset:3px}button:hover{filter:brightness(.96)}.tools,.actions,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.tools{justify-content:space-between;gap:12px}.switch{padding:3px;background:var(--soft);border-radius:12px}.switch button{background:transparent;border-color:transparent}.switch [aria-pressed=true]{background:white;border-color:#bbc9be}.filename{font-weight:700;overflow-wrap:anywhere;margin:0 0 .7rem}.status,.hint{color:var(--muted);font-size:.92rem;margin:.75rem 0 0}.status.error{color:#8e2c36}.group h2{margin:0 0 .75rem;font-size:1.16rem}.field{display:block;margin:.75rem 0}.field span{font-size:.82rem;font-weight:700;display:block;margin-bottom:.3rem;color:var(--muted)}textarea{display:block;width:100%;max-width:100%;resize:vertical;border:1px solid #bdc5bd;border-radius:8px;background:#fff;color:var(--ink);padding:.55rem .65rem;font:inherit;line-height:1.45}textarea.code{font: .9rem/1.5 ui-monospace,monospace}.options{font-size:.88rem;margin:.85rem 0 0}.options label{display:inline-flex;align-items:center;gap:.45rem}.options input{width:18px;height:18px;accent-color:var(--accent)}iframe{width:100%;height:clamp(360px,70vh,710px);border:1px solid var(--line);border-radius:12px;background:white;margin-top:12px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.empty{margin:1rem 0;color:var(--muted)}@media(max-width:540px){.hero,.workspace,.group,.openbox{border-radius:12px}.tools{align-items:flex-start}.actions{width:100%}.actions button{flex:1}.mast{font-size:.75rem}} 
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="mast"><span>Materialbanken</span><span>Version 1.0</span></div>
+<header class="hero"><h1>HTML-redigeraren</h1><p>Öppna en kursfil, ändra texten med allt utfällt och ladda ner en klickbar version för Moodle.</p></header>
+<div class="openbox"><label class="filebtn">Öppna HTML-fil<input id="file" type="file" accept=".html,.htm,text/html" aria-label="Öppna HTML-fil"></label><p>Filen stannar i webbläsaren. Ingen inloggning behövs.</p></div>
+<p id="notice" class="status" role="status" aria-live="polite"></p>
+<section class="workspace" id="workspace" aria-label="Arbetsyta" hidden>
+<p id="filename" class="filename"></p>
+<div class="tools"><div class="switch" aria-label="Välj vy"><button type="button" id="edit" aria-pressed="true">Redigera</button><button type="button" id="preview" aria-pressed="false">Förhandsvisa</button></div><div class="actions"><button type="button" id="download" class="primary">Ladda ner HTML</button></div></div>
+<div class="options"><label><input id="collapsed" type="checkbox" checked> Starta med stängda avsnitt i den sparade filen</label></div>
+<p id="edit-help" class="hint">All text i vanliga HTML-avsnitt är synlig, också i utfällbara rutor. Text med egen formatering kan vara uppdelad i flera fält. Ändringar sparas först när du laddar ner filen.</p>
+<div id="preview-panel" hidden><p class="hint">Här kan du prova utfällningar och kryssrutor. Externa länkar, externa resurser och filens egna skript är avstängda här. Originalkoden följer med vid nedladdning.</p><iframe id="frame" title="Förhandsvisning av kursfilen" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe></div>
+</section>
+<div id="editor"></div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const ui=Object.fromEntries(['file','notice','workspace','filename','edit','preview','editor','preview-panel','frame','download','collapsed','edit-help'].map(id=>[id,byId(id)]));
+const limit=5*1024*1024;
+let current=null,serial=0;
+function note(message, error=false){ui.notice.textContent=message;ui.notice.classList.toggle('error',error);}
+const black='script,style,noscript,template,svg,iframe,object,embed,canvas,head,xmp,plaintext,noembed,noframes';
+function parse(html){
+  const documentMode=/<\s*(?:!doctype\s+html\b|html[\s>]|head[\s>]|body[\s>])/i.test(html);
+  if(documentMode){
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    return {root:doc.body,doc,documentMode, original:html, originalStart:html.match(/^\s*<!doctype[^>]*>/i)?.[0]??''};
+  }
+  const t=document.createElement('template');t.innerHTML=html;
+  return {root:t.content,template:t,documentMode,original:html};
+}
+function contentNodes(root){
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode(n){return n.data.trim()&&!n.parentElement?.closest(black)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}
+  });
+  const result=[];for(let n=walk.nextNode();n;n=walk.nextNode())result.push(n);
+  return result;
+}
+const blockNames={H1:'Rubrik',H2:'Rubrik',H3:'Rubrik',H4:'Rubrik',H5:'Rubrik',H6:'Rubrik',P:'Text',SUMMARY:'Utfällbar rubrik',PRE:'Kod eller formel',LI:'Listpunkt',TH:'Tabellrubrik',TD:'Tabellcell',BUTTON:'Knapptext',LABEL:'Etikett',FIGCAPTION:'Bildtext',BLOCKQUOTE:'Citat'};
+function renderEditor(){
+  const nodes=contentNodes(current.root);ui.editor.replaceChildren();
+  if(!nodes.length){const p=document.createElement('p');p.className='empty';p.textContent='Ingen redigerbar text hittades. Text som skapas av JavaScript ingår inte i den här versionen.';ui.editor.append(p);return;}
+  let group, last=null;
+  for(const [i,n] of nodes.entries()){
+    const el=n.parentElement?.closest('h1,h2,h3,h4,h5,h6,summary,p,pre,li,th,td,button,label,figcaption,blockquote');
+    const sticky=el?.closest('section,article,.phase');
+    const key=sticky||(el?.tagName==='H2'?el:el?.closest('header')||last);
+    if(!group||key!==last){
+      group=document.createElement('section');group.className='group';
+      const h=document.createElement('h2');h.textContent=sticky?.querySelector('h2,h3,h1')?.textContent.trim()||(key?.tagName==='H2'?key.textContent.trim():group&&last?'Övrigt':'Inledning');
+      group.append(h);ui.editor.append(group);last=key;
+    }
+    const label=document.createElement('label');label.className='field';
+    const name=document.createElement('span');
+    const folded=n.parentElement?.closest('details')&&!n.parentElement?.closest('summary');
+    name.textContent=(folded?'Utfällbart · ':'')+(blockNames[el?.tagName]||'Text');
+    const box=document.createElement('textarea');box.dataset.field=String(i);
+    const isCode=el?.tagName==='PRE'; if(isCode)box.className='code';
+    const raw=n.data;const trim=isCode?raw:raw.trim();
+    const prefix=isCode?'':raw.slice(0,raw.indexOf(trim));
+    const suffix=isCode?'':raw.slice(raw.indexOf(trim)+trim.length);
+    box.value=trim; box.rows=Math.min(8,Math.max(1,trim.split('\n').length,Math.ceil(trim.length/96)));
+    box.addEventListener('input',()=>{n.data=box.value===trim?raw:prefix+box.value+suffix;current.dirty=contentNodesChanged(current);current.unsaved=current.edits.some(([node,original],i)=>node.data!==(current.saved?.[i]??original));ui.filename.textContent=current.name+(current.unsaved?' · osparade ändringar':'');});
+    (current.edits??=[]).push([n,raw]);label.append(name,box);group.append(label);
+  }
+}
+function contentNodesChanged(x){return x.edits.some(([n,v])=>n.data!==v);}
+function exportHTML(collapsed){
+  const x=current;
+  const details=[...x.root.querySelectorAll('details')];
+  const openCount=details.filter(d=>d.hasAttribute('open')).length;
+  if(!x.dirty&&(collapsed?openCount===0:openCount===details.length))return x.original;
+  const states=details.map(d=>d.getAttribute('open'));
+  details.forEach(d=>d.toggleAttribute('open',!collapsed));
+  try{
+    if(!x.documentMode)return x.template.innerHTML;
+    const before=[...x.doc.childNodes].filter(n=>n.nodeType===Node.COMMENT_NODE&&n.compareDocumentPosition(x.doc.documentElement)&Node.DOCUMENT_POSITION_FOLLOWING);
+    const after=[...x.doc.childNodes].filter(n=>n.nodeType===Node.COMMENT_NODE&&!before.includes(n));
+    const comment=n=>'<!--'+n.data+'-->';
+    return (x.originalStart?x.originalStart+'\n':'')+before.map(comment).join('\n')+x.doc.documentElement.outerHTML+after.map(comment).join('\n');
+  }finally{details.forEach((d,i)=>states[i]===null?d.removeAttribute('open'):d.setAttribute('open',states[i]));}
+}
+const tags=new Set('article aside section main header footer nav div span p h1 h2 h3 h4 h5 h6 b i strong em mark small sub sup u s blockquote pre code kbd samp br hr wbr a ul ol li dl dt dd details summary table thead tbody tfoot tr td th caption colgroup col figure figcaption img label input button progress meter'.split(' '));
+const attrs=new Set('id class style lang dir title role hidden open width height colspan rowspan scope start reversed value for aria-label aria-labelledby aria-describedby aria-hidden checked disabled alt'.split(' '));
+function clean(node,out){
+  if(node.nodeType===Node.TEXT_NODE)return out.createTextNode(node.data);
+  if(node.nodeType!==Node.ELEMENT_NODE)return out.createDocumentFragment();
+  const tag=node.localName.toLowerCase();
+  if(node.matches(black)||['link','meta','base','form','audio','video','source'].includes(tag))return out.createDocumentFragment();
+  const x=tags.has(tag)?out.createElement(tag):out.createDocumentFragment();
+  if(x.nodeType===Node.ELEMENT_NODE){
+    for(const a of node.attributes)if(attrs.has(a.name))x.setAttribute(a.name,a.value);
+    if(tag==='a'){
+      const h=node.getAttribute('href')||'';
+      if(/^#[a-zA-Z0-9_:.\-]+$/.test(h))x.dataset.anchor=h.slice(1);
+    }
+    if(tag==='img'){
+      const s=node.getAttribute('src')||'';
+      if(/^data:image\/(?:png|jpeg|gif|webp|avif);base64,/i.test(s))x.setAttribute('src',s);
+    }
+    if(tag==='input')x.setAttribute('type',node.getAttribute('type')==='checkbox'?'checkbox':'text');
+    if(tag==='button')x.setAttribute('type','button');
+  }
+  for(const child of node.childNodes)x.append(clean(child,out));
+  return x;
+}
+function preview(){
+  const out=document.implementation.createHTMLDocument('');
+  const meta=out.createElement('meta');meta.httpEquiv='Content-Security-Policy';
+  meta.content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-src 'none'";
+  out.head.prepend(meta);
+  const x=current;
+  if(x.documentMode){
+    for(const [orig,copy] of [[x.doc.documentElement,out.documentElement],[x.doc.body,out.body]]){
+      for(const a of orig.attributes)if(attrs.has(a.name))copy.setAttribute(a.name,a.value);
+    }
+  }
+  const styles=x.doc?.querySelectorAll('style')??x.root.querySelectorAll('style');
+  for(const sheet of styles){const s=out.createElement('style');s.textContent=sheet.textContent;out.head.append(s);}
+  const safeStyle=out.createElement('style');safeStyle.textContent='body{overflow-wrap:anywhere} img{max-width:100%}';out.head.append(safeStyle);
+  for(const n of x.root.childNodes)out.body.append(clean(n,out));
+  out.body.querySelectorAll('details').forEach(d=>d.toggleAttribute('open',!ui.collapsed.checked));
+  ui.frame.srcdoc='<!doctype html>'+out.documentElement.outerHTML;
+}
+ui.frame.addEventListener('load',()=>{
+  const doc=ui.frame.contentDocument;if(!doc)return;
+  doc.querySelectorAll('[data-anchor]').forEach(a=>{a.tabIndex=0;a.setAttribute('role','link');const go=()=>doc.getElementById(a.dataset.anchor)?.scrollIntoView();a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+  const scope=doc.getElementById('ex6');
+  const status=scope?.querySelector('#status'),reset=scope?.querySelector('#reset');
+  if(status&&reset){
+    const boxes=[...scope.querySelectorAll('input[type=checkbox]')];
+    const draw=()=>status.textContent=boxes.filter(b=>b.checked).length+' av '+boxes.length+' steg klara';
+    status.hidden=reset.hidden=false;boxes.forEach(b=>b.addEventListener('change',draw));reset.addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);draw();});draw();
+  }
+});
+function view(isPreview){
+  ui.edit.setAttribute('aria-pressed',String(!isPreview));ui.preview.setAttribute('aria-pressed',String(isPreview));
+  ui['preview-panel'].hidden=!isPreview;ui['edit-help'].hidden=isPreview;ui.editor.hidden=isPreview;
+  if(isPreview)preview();
+}
+ui.edit.addEventListener('click',()=>view(false));ui.preview.addEventListener('click',()=>view(true));
+ui.collapsed.addEventListener('change',()=>{if(current&&!ui['preview-panel'].hidden)preview();});
+ui.file.addEventListener('change',async()=>{
+  const file=ui.file.files?.[0];ui.file.value='';if(!file)return;
+  if(!/\.html?$/i.test(file.name)){note('Välj en fil som slutar på .html eller .htm.',true);return;}
+  if(file.size>limit){note('Filen är större än 5 MB. Prova med en mindre HTML-fil.',true);return;}
+  if(current?.unsaved&&!confirm('Öppna en ny fil utan att ladda ner dina ändringar?'))return;
+  const job=++serial;
+  try{
+    const html=await file.text();if(job!==serial)return;
+    const x=parse(html);current={...x,name:file.name,edits:[],dirty:false,unsaved:false};
+    ui.workspace.hidden=false;ui.filename.textContent=file.name;renderEditor();view(false);note('Filen är öppen. Ändra texten nedan.');
+  }catch{if(job===serial)note('Filen gick inte att läsa. Kontrollera att den är sparad som UTF-8-HTML.',true);}
+});
+ui.download.addEventListener('click',()=>{
+  if(!current)return;
+  const html=exportHTML(ui.collapsed.checked);
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download=current.name.replace(/\.html?$/i,'')+'-moodle.html';document.body.append(link);link.click();link.remove();
+  current.saved=current.edits.map(([node])=>node.data);current.unsaved=false;ui.filename.textContent=current.name;
+  setTimeout(()=>URL.revokeObjectURL(url),1000);note('HTML-filen är nedladdad. Originalfilen har inte skrivits över.');
+});
+window.addEventListener('beforeunload',event=>{if(current?.dirty){event.preventDefault();event.returnValue='';}});
+</script>
+</body></html>
