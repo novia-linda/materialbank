@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-revision" content="rattning-3-planering">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-UXkoGaFB/LrJtmKVkEFguulQOuj30WrPRSRnu7eoDjo='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-XddgImwYe0sN3OQ5iZ7V41dL7lCbYzUewZ8N/+hEd4w='">
 <title>Veckovyn · Arbetsplanering</title>
 <style>
 :root{color-scheme:light;--bg:#f4f3ee;--ink:#26372e;--muted:#536259;--line:#d9ded5;--paper:#fffefb;--hour:64px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:24px clamp(15px,3vw,42px) 40px}header,.toolbar,.stats,.legend,.actions,.keyline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;align-items:end;margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:750;color:#476553}h1,h2,p{margin:0}h1{font:clamp(2.5rem,6vw,4.4rem)/1 Georgia,serif;letter-spacing:-.055em;margin:3px 0 8px}header p,small,.muted{color:var(--muted)}button,input,textarea{font:inherit}button,.input{border:1px solid #aebcb1;border-radius:9px;background:var(--paper);color:var(--ink);padding:8px 12px}button{cursor:pointer;font-weight:610}button:disabled{opacity:.55;cursor:not-allowed}button:hover:not(:disabled){background:#e7eee7}button.primary{background:#324e3d;color:white;border-color:#324e3d}button.primary:hover:not(:disabled){background:#23392c}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #794826;outline-offset:2px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}.toolbar{justify-content:space-between}.keyline label,.field{display:grid;gap:5px}.keyline input{max-width:100%;width:245px}#week{width:103px;text-align:center;font-variant-numeric:tabular-nums}#status{min-height:1.5em;margin:10px 0;color:#476553}#status.error,#editMessage{color:#8c3727}#editMessage{white-space:pre-wrap}#empty{padding:28px;margin-top:14px}#plan{margin-top:14px}.stats{margin:12px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 11px}.stat strong{font-size:1.03rem}.legend{gap:8px;margin:12px 0}.legend span,.tag{border-radius:6px;padding:3px 8px;font-size:.77rem;background:var(--fill,#edf0ea);color:var(--fg,#283b31)}.weekgrid{display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}.dayHead,.deadlineCell{padding:7px 6px;border-left:1px solid var(--line)}.dayHead strong{display:block}.deadlineCell{border-top:1px solid var(--line);min-height:5px;display:grid;align-content:start;gap:4px}.track,.hourrail{position:relative;height:var(--height);border-top:1px solid var(--line)}.track{border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hour) - 1px),#edf0ea calc(var(--hour) - 1px) var(--hour))}.weekend{background-color:#f5f5f0}.hourrail span{position:absolute;left:7px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}.block{background:var(--fill);color:var(--fg);border:1px solid var(--edge);border-left:4px solid var(--edge);border-radius:6px;text-align:left;padding:4px 5px;line-height:1.17;width:100%;display:block;overflow:hidden}.block:hover:not(:disabled){background:var(--fill);filter:brightness(.95)}.block strong{font-size:.83rem;overflow-wrap:anywhere}.block time{font-size:.69rem;display:block;margin-bottom:2px}.track .block{position:absolute;top:var(--top);height:var(--size);left:var(--left);width:var(--width)}.track .mini{padding:0 3px;line-height:1.1}.track .mini strong{font-size:.64rem}.block.done{opacity:.68}.booked{--fill:#dce9e0;--edge:#779783;--fg:#244638}.ai{--fill:#e9e4f4;--edge:#a997bf;--fg:#4b3b61}.design{--fill:#f4e5d8;--edge:#be9a7d;--fg:#69452f}.digi{--fill:#dfeaf0;--edge:#8baab9;--fg:#334e63}.admin{--fill:#f3ebcc;--edge:#bea967;--fg:#5b4d25}.buffer{--fill:#edf0eb;--edge:#9ca79a;--fg:#414e43}.deadline{--fill:#f6e0e1;--edge:#c48a8e;--fg:#732e36}.other{--fill:#e6eae6;--edge:#87978a;--fg:#26372e}.list{display:none}.list section{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}.list .block{min-height:45px;padding:8px 10px}.list .block strong{font-size:.92rem}dialog{color:var(--ink);background:var(--paper);max-width:min(470px,calc(100% - 25px));width:100%;border:1px solid var(--line);border-radius:14px;padding:21px}dialog::backdrop{background:#17271fb0}dialog h2{font:2rem/1.12 Georgia,serif;margin:8px 0}dialog p,dialog a,dialog .field,dialog .actions{margin-top:12px}dialog textarea{width:100%;resize:vertical;min-height:95px;padding:9px;border:1px solid #aebcb1;border-radius:7px;background:#fff}dialog a{display:inline-block;color:#244b39}.close{margin-left:auto;display:block}.check{display:flex;align-items:center;gap:8px;margin-top:14px}.check input{width:19px;height:19px;accent-color:#405f4a}.actions{justify-content:flex-end}.dateGroup{display:flex;gap:7px;flex-wrap:wrap}.dateGroup button{min-width:43px}[hidden]{display:none!important}@media(max-width:900px){.weekgrid{display:none}.list{display:block}.toolbar{align-items:flex-start}.keyline{width:100%}}@media(max-width:520px){main{padding-top:14px}.keyline input{width:100%}.keyline label{width:100%}.keyline button{min-height:41px}.stats,.legend{gap:5px}}
@@ -931,7 +931,7 @@ function syncView(){
  $('empty').hidden=gold||(table||grade?!!token:!!data);$('emptyLog').hidden=!week||!!data||!token||missingWeek!==current;
  $('goldView').hidden=!gold;$('goldSync').hidden=table||grade;
  $('todoOnly').hidden=!week||!!data||!todoDoc;
- if(gold&&!$('goldFrame').hasAttribute('src'))$('goldFrame').src='../guldstigen/?embed=1&v=week-1';
+ if(gold&&!$('goldFrame').hasAttribute('src'))$('goldFrame').src='../guldstigen/?embed=1&v=plan-1';
 }
 function resetTable(){
  whole=[];filtered=[];loadedTable=false;exportRows=[];buildGradeCourses();renderGrades();
@@ -1397,15 +1397,57 @@ const todoURL=repo+'/contents/guldstigen/uppgifter.json', todoChannel='guldstige
 let todoDoc=null,todoError='',todoPending=0,todoBusy=false,goldDate=null;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token&&!busy)void refreshTodo()});
 function isTodoDate(d){return typeof d==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+new Date(d+'T12:00:00Z'))&&iso(new Date(d+'T12:00:00Z'))===d}
-function validateTodo(d){
- if(d?.version!==1||!Array.isArray(d.tasks)||d.tasks.length>4000)throw Error('Guldstigens privata fil har ett oväntat format.');
- const ids=new Set();
- for(const t of d.tasks){
-  if(!t||typeof t.id!=='string'||!t.id||t.id.length>100||ids.has(t.id)||!isTodoDate(t.date)||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('Guldstigen innehåller en uppgift med oväntat format.');
-  ids.add(t.id);
+ function validPlanDate(d){return typeof d==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+new Date(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}
+ function weekStart(d){
+  if(!validPlanDate(d))return '';
+  const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)
  }
- return d;
-}
+ function targetOK(p){
+  if(!p||!validPlanDate(p.date))return false;
+  return p.scope==='day'||(p.scope==='week'&&weekStart(p.date)===p.date)||(p.scope==='month'&&p.date.endsWith('-01'))
+ }
+ function assertPlan(d){
+  if(!d||d.version!==1||!Array.isArray(d.tasks)||(d.plannedTasks!==undefined&&!Array.isArray(d.plannedTasks)))throw Error('Listfilen har ett oväntat format. Ingenting har skrivits över.');
+  const planned=d.plannedTasks||[], ids=new Set();
+  if(d.tasks.length+planned.length>4000)throw Error('Listan innehåller för många uppgifter.');
+  for(const [items,isPlan] of [[d.tasks,false],[planned,true]])for(const t of items){
+   if(!t||typeof t.id!=='string'||!t.id||t.id.length>100||ids.has(t.id)||!targetOK(isPlan?t:{scope:'day',date:t.date})||(isPlan&&!['week','month'].includes(t.scope))||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('En uppgift har ogiltigt format. Ingenting har skrivits över.');
+   ids.add(t.id);
+  }
+  return d;
+ }
+ function planChange(doc,m){
+  const op=m.operation, scope=m.scope===undefined?'day':m.scope, source={scope,date:m.date}, id=m.taskId;
+  if(!['add','done','move'].includes(op)||!targetOK(source)||typeof id!=='string'||!id||id.length>100||
+     (op==='add'&&(typeof m.title!=='string'||!m.title.trim()||m.title.length>140))||
+     (op==='done'&&typeof m.done!=='boolean')||(op==='move'&&!targetOK(m.target)))throw Error('Uppgiften saknar giltiga uppgifter.');
+  const tasks=doc.tasks, planned=doc.plannedTasks||[];
+  const daily=tasks.find(t=>t.id===id), deferred=planned.find(t=>t.id===id), task=daily||deferred;
+  const from=daily?'day':deferred?.scope;
+  if(op!=='add'&&(!task||from!==scope||task.date!==source.date))throw Error('Uppgiften flyttades eller togs bort på en annan enhet.');
+  if(op==='add'&&task)throw Error('Uppgiftens ID används redan.');
+  if((op==='done'&&!!task.done===m.done)||(op==='move'&&m.target.scope===scope&&m.target.date===source.date))return {data:doc,value:false};
+  const patch=(list,record)=>list.map(t=>t.id===id?record:t);
+  let a=tasks,b=planned;
+  if(op==='done'){
+   const record={...task,done:m.done};
+   if(daily)a=patch(tasks,record);else b=patch(planned,record);
+  }else{
+   const to=op==='move'?m.target:source;
+   const record=op==='move'?{...task,date:to.date}:{id,date:to.date,title:m.title.trim(),done:false};
+   delete record.scope;
+   // A moved task no longer belongs to the original timed calendar block.
+   if(op==='move')delete record.blockId;
+   if(to.scope!=='day')record.scope=to.scope;
+   if(op==='move'&&from===to.scope){if(daily)a=patch(tasks,record);else b=patch(planned,record);}
+   else{
+    if(op==='move'){if(daily)a=tasks.filter(t=>t.id!==id);else b=planned.filter(t=>t.id!==id);}
+    if(to.scope==='day')a=[...a,record];else b=[...b,record];
+   }
+  }
+  return {data:assertPlan({...doc,tasks:a,...(b.length||doc.plannedTasks?{plannedTasks:b}:{})}),value:true};
+ }
+ const validateTodo=assertPlan;
 async function readTodo(ref='main'){
  const f=await github(todoURL+'?ref='+encodeURIComponent(ref));
  if(f.type!=='file'||f.encoding!=='base64'||typeof f.content!=='string'||f.content.length>1400000||!(/^[a-f0-9]{40}$/i.test(f.sha)))throw Error('Guldstigens privata fil gick inte att läsa.');
@@ -1417,8 +1459,8 @@ function goldPost(type,fields={}){
 }
 function goldSnapshot(){
  if($('goldFrame').dataset.ready!=='1')return;
- const doc=todoDoc?{version:1,tasks:todoDoc.tasks.map(({id,date,title,done})=>({id,date,title,done:!!done}))}:null;
- goldPost('snapshot',{connected:!!token,doc,error:todoError,date:goldDate,list:!!goldDate});goldDate=null;
+ const doc=todoDoc?{version:1,tasks:todoDoc.tasks.map(({id,date,title,done})=>({id,date,title,done:!!done})),plannedTasks:(todoDoc.plannedTasks||[]).map(({id,scope,date,title,done})=>({id,scope,date,title,done:!!done}))}:null;
+ goldPost('snapshot',{planning:true,connected:!!token,doc,error:todoError,date:goldDate,list:!!goldDate});goldDate=null;
 }
 function resetTodo(){
  todoPending++;todoDoc=null;todoError='';paintTodo();goldSnapshot();
@@ -1517,20 +1559,14 @@ function paintTodo(){
 }
 async function changeTodo(m){
  if(!token||!todoDoc||todoBusy||busy)throw Error('Anslut till GitHub eller vänta tills den pågående uppdateringen är klar.');
- if(!['add','done'].includes(m.operation)||!isTodoDate(m.date)||typeof m.taskId!=='string'||!m.taskId||m.taskId.length>100||
- (m.operation==='add'&&(typeof m.title!=='string'||!m.title.trim()||m.title.length>140))||(m.operation==='done'&&typeof m.done!=='boolean'))throw Error('Uppgiften saknar giltiga uppgifter.');
  todoBusy=true;todoPending++;lock(true);paintTodo();
  try{
   await assertPrivate();
   let x=await readTodo();
   for(let i=0;i<2;i++){
    todoDoc=x.doc;
-   const task=x.doc.tasks.find(t=>t.id===m.taskId);
-   if(m.operation==='done'&&(!task||task.date!==m.date))throw Error('Uppgiften flyttades eller togs bort på en annan enhet.');
-   if(m.operation==='done'&&!!task.done===m.done)return false;
-   if(m.operation==='add'&&task)throw Error('Uppgiftens ID används redan.');
-   const tasks=m.operation==='add'?[...x.doc.tasks,{id:m.taskId,date:m.date,title:m.title.trim(),done:false}]:x.doc.tasks.map(t=>t.id===m.taskId?{...t,done:m.done}:t);
-   const next=validateTodo({...x.doc,tasks});
+    const {data:next,value}=planChange(x.doc,m);
+    if(!value)return false;
    try{
     await github(todoURL,'PUT',{message:'Uppdatera Guldstigen',branch:'main',sha:x.sha,content:bytes(JSON.stringify(next,null,2)+'\n')});
     todoDoc=next;return true;

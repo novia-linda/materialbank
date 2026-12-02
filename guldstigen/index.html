@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-5VDFC4P6ihPbAu5XV2rkMIap52yVQKnk0bjFlUMW+JA='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-5iAeWZZl0ctBA8R768wOV+d0IFH6OlccxdQ+7ztI6Cg='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -13,6 +13,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 @media(max-width:450px){main{padding-inline:10px}.top{gap:5px}.controls{gap:4px}.controls .btn{padding:7px 9px;font-size:.8rem}.brand{font-size:.88rem;gap:6px}.brand-coin{width:26px;height:26px}.daybar{width:100%}.daybar input{max-width:140px}.mapBadge{top:8px;left:8px}.mapFoot{padding:8px 10px}.mapFoot p{font-size:.75rem}.pin{width:44px;height:44px;font-size:.84rem}}
 @media(prefers-reduced-motion:reduce){.avatar{transition:none}.avatar.hop svg{animation:none}.floatCoin{animation:none}.floatCoin .medal{transform:translate(-50%,-145%)}}
 .views{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.views .btn[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}.list-mode .layout{display:block;max-width:690px}.plainTask{display:flex;gap:10px;align-items:center;padding:10px;min-height:44px;background:#f5f5e9;border-radius:9px;cursor:pointer}.plainTask input{inline-size:20px;block-size:20px;flex:none;accent-color:var(--forest)}.plainTask .isChecked{text-decoration:line-through;color:var(--muted)}.inlineStatus{min-height:1.2em;color:#385a3e;font-size:.85rem;margin-top:8px}.inlineStatus.error{color:#893727}.embedded{background:transparent}.embedded main{padding:0;max-width:none}.embedded .top{min-height:49px;justify-content:flex-end}.embedded .brand,.embedded #github{display:none}.embedded .intro{padding-top:8px}.embedded .intro h1{font-size:clamp(2rem,7vw,3.5rem)}.embedded .footer{border:0;padding-top:0}
+ .scopeNav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 9px}.scopeNav .btn[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}.scopeNav .btn{min-height:44px}.taskLine{display:flex;gap:6px;align-items:center;min-width:0}.taskLine>label,.taskLine>button[data-id]{flex:1;min-width:0}.taskMove{flex:none;padding:7px;min-height:44px;font-size:.8rem}.periodHint{margin:0 0 10px}.moveControls{display:grid;gap:8px}.moveControls select,.moveControls input{width:100%;min-width:0}.daybar .text{max-width:100%;width:9.5em}.taskName{overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
@@ -22,9 +23,11 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 </header>
 <section class="intro" aria-labelledby="page-title">
 <div><p class="eyebrow" id="date-label"></p><h1 id="page-title">Dagens äventyr</h1><p>En liten uppgift, ett litet pling.</p></div>
-<div class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button></div>
+<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button></div>
+<div id="period-nav" class="daybar" hidden><button class="btn round" id="period-prev" type="button" aria-label="Föregående period">‹</button><input id="period-pick" class="text" aria-label="Välj period"><button class="btn round" id="period-next" type="button" aria-label="Nästa period">›</button><button id="period-now" class="btn quiet" type="button">Nu</button></div>
 </section>
-<nav class="views" aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra-lista</button></nav>
+<nav class="scopeNav" aria-label="Planeringsnivå"><button class="btn" type="button" id="scope-day">Dag</button><button class="btn" type="button" id="scope-week">Vecka</button><button class="btn" type="button" id="scope-month">Månad</button></nav>
+<nav id="display-modes" class="views"  aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra-lista</button></nav>
 <div class="layout">
 <section id="map-panel" class="card" aria-label="Äventyrskarta">
 <div class="land" id="land">
@@ -61,7 +64,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 </section>
 <section class="card panel" aria-labelledby="quests-heading">
 <div class="totals"><h2 id="quests-heading">Dagens stopp</h2><div class="coins"><span class="medal" aria-hidden="true">✦</span><span id="coins">0</span><small>mynt</small></div></div>
-<progress class="meter" id="meter" max="1" value="0" aria-label="Dagens framsteg"></progress><p id="progress-summary" class="sub"></p>
+<p id="period-hint" class="sub periodHint" hidden></p><progress class="meter" id="meter" max="1" value="0" aria-label="Dagens framsteg"></progress><p id="progress-summary" class="sub"></p>
 <div class="selected"><p class="eyebrow" id="spot-label">Vid start</p><h3 id="spot-title"></h3><p class="sub" id="spot-detail"></p><button class="btn primary" id="complete" type="button" hidden></button></div>
 <ul class="tasks" id="tasks" aria-label="Uppgifter för vald dag"></ul>
 <form id="add-form" class="add"><label for="new-task">Lägg till ett stopp</label><div class="fieldrow"><input class="text" id="new-task" type="text" maxlength="140" autocomplete="off" required placeholder="Till exempel: Planera lektionen"><button class="btn" id="add-btn" type="submit">+ Lägg till</button></div></form><p id="inline-status" class="inlineStatus" role="status"></p>
@@ -75,6 +78,11 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <div id="credential"><label for="pat">Finmaskig GitHub-nyckel (PAT)</label><input class="text" id="pat" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required><p>Välj bara det privata repot och ge <strong>Contents: Read and write</strong>. Använd samma nyckel som i Veckovyn om den har de rättigheterna. Nyckeln sparas inte. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noreferrer noopener">GitHubs guide</a>.</p></div>
 <div class="dialogactions"><button class="btn" id="disconnect" type="button" hidden>Tillbaka till demo</button><button class="btn" id="refresh" type="button" hidden>Uppdatera listan</button><button class="btn primary" id="connect-btn" type="submit">Koppla GitHub</button></div><p class="dialogStatus" id="connection-status" role="status"></p>
 </form></dialog>
+<dialog id="move" aria-labelledby="move-title"><form id="move-form">
+<div class="dialogtop"><h2 id="move-title">Flytta uppgift</h2><button class="btn round" id="move-close" type="button" aria-label="Stäng">×</button></div>
+<p id="move-task"></p>
+<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option></select><label id="move-date-label" for="move-date">Datum</label><input class="text" id="move-date" required><p class="sub" id="move-label"></p></div>
+<div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <script>
 'use strict';
 (() => {
@@ -98,26 +106,129 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  }
  if(embedded)document.documentElement.classList.add('embedded');
  const position=[[.16,.82],[.32,.72],[.44,.58],[.60,.46],[.74,.35],[.87,.26]];
+ let scope='day', cursor=today(), moving=null, moveInvoker=null, bridgePlanning=false;
  let date=today(), selected=null, page=0, remote=null, secret='', busy=false, sound=true, audioCtx=null, demoSaved=true;
  const newId=()=>globalThis.crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  function readStored(key){try{return localStorage.getItem(key)}catch{return null}}
  function storeLocal(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
- function validate(d){
-  if(!d||d.version!==1||!Array.isArray(d.tasks)||d.tasks.length>4000)throw Error('Listfilen har ett format som appen inte känner igen. Ingenting har skrivits över.');
-  const ids=new Set();
-  for(const t of d.tasks){
-   if(!t||typeof t.id!=='string'||t.id.length<1||t.id.length>100||ids.has(t.id)||!validDate(t.date)||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('En uppgift har ogiltigt format. Ingenting har skrivits över.');
+ function validPlanDate(d){return typeof d==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+new Date(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d}
+ function weekStart(d){
+  if(!validPlanDate(d))return '';
+  const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)
+ }
+ function targetOK(p){
+  if(!p||!validPlanDate(p.date))return false;
+  return p.scope==='day'||(p.scope==='week'&&weekStart(p.date)===p.date)||(p.scope==='month'&&p.date.endsWith('-01'))
+ }
+ function assertPlan(d){
+  if(!d||d.version!==1||!Array.isArray(d.tasks)||(d.plannedTasks!==undefined&&!Array.isArray(d.plannedTasks)))throw Error('Listfilen har ett oväntat format. Ingenting har skrivits över.');
+  const planned=d.plannedTasks||[], ids=new Set();
+  if(d.tasks.length+planned.length>4000)throw Error('Listan innehåller för många uppgifter.');
+  for(const [items,isPlan] of [[d.tasks,false],[planned,true]])for(const t of items){
+   if(!t||typeof t.id!=='string'||!t.id||t.id.length>100||ids.has(t.id)||!targetOK(isPlan?t:{scope:'day',date:t.date})||(isPlan&&!['week','month'].includes(t.scope))||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('En uppgift har ogiltigt format. Ingenting har skrivits över.');
    ids.add(t.id);
   }
   return d;
  }
+ function planChange(doc,m){
+  const op=m.operation, scope=m.scope===undefined?'day':m.scope, source={scope,date:m.date}, id=m.taskId;
+  if(!['add','done','move'].includes(op)||!targetOK(source)||typeof id!=='string'||!id||id.length>100||
+     (op==='add'&&(typeof m.title!=='string'||!m.title.trim()||m.title.length>140))||
+     (op==='done'&&typeof m.done!=='boolean')||(op==='move'&&!targetOK(m.target)))throw Error('Uppgiften saknar giltiga uppgifter.');
+  const tasks=doc.tasks, planned=doc.plannedTasks||[];
+  const daily=tasks.find(t=>t.id===id), deferred=planned.find(t=>t.id===id), task=daily||deferred;
+  const from=daily?'day':deferred?.scope;
+  if(op!=='add'&&(!task||from!==scope||task.date!==source.date))throw Error('Uppgiften flyttades eller togs bort på en annan enhet.');
+  if(op==='add'&&task)throw Error('Uppgiftens ID används redan.');
+  if((op==='done'&&!!task.done===m.done)||(op==='move'&&m.target.scope===scope&&m.target.date===source.date))return {data:doc,value:false};
+  const patch=(list,record)=>list.map(t=>t.id===id?record:t);
+  let a=tasks,b=planned;
+  if(op==='done'){
+   const record={...task,done:m.done};
+   if(daily)a=patch(tasks,record);else b=patch(planned,record);
+  }else{
+   const to=op==='move'?m.target:source;
+   const record=op==='move'?{...task,date:to.date}:{id,date:to.date,title:m.title.trim(),done:false};
+   delete record.scope;
+   // A moved task no longer belongs to the original timed calendar block.
+   if(op==='move')delete record.blockId;
+   if(to.scope!=='day')record.scope=to.scope;
+   if(op==='move'&&from===to.scope){if(daily)a=patch(tasks,record);else b=patch(planned,record);}
+   else{
+    if(op==='move'){if(daily)a=tasks.filter(t=>t.id!==id);else b=planned.filter(t=>t.id!==id);}
+    if(to.scope==='day')a=[...a,record];else b=[...b,record];
+   }
+  }
+  return {data:assertPlan({...doc,tasks:a,...(b.length||doc.plannedTasks?{plannedTasks:b}:{})}),value:true};
+ }
+ const validate=assertPlan;
  function example(){return {version:1,tasks:['Skriv ner en idé','Ta en mikropaus','Avsluta en liten uppgift'].map((title,i)=>({id:'demo-'+i,date:today(),title,done:false}))}}
  let demo;
  try{const data=readStored(demoStorage);demo=data?validate(JSON.parse(data)):example()}catch{demo=example()}
  sound=readStored(audioStorage)!=='off';
  function notice(value,error=false){ui.status.textContent=value;ui.status.classList.toggle('error',error)}
  function setBusy(value){busy=value;for(const box of ui.tasks.querySelectorAll('input'))box.disabled=value;ui.link.disabled=value;ui.refresh.disabled=value;ui.disconnect.disabled=value;$('close').disabled=value;ui.action.disabled=value;ui.add.disabled=value;ui.open.disabled=value;}
- const view=()=>((remote||(embedded&&bridgeConnected?{tasks:[]}:demo)).tasks.filter(t=>t.date===date));
+ const currentDoc=()=>remote||(embedded&&bridgeConnected?{tasks:[]}:demo);
+ const periodDate=(s,d)=>s==='day'?d:s==='week'?weekStart(d):d.slice(0,7)+'-01';
+ const here=()=>({scope,date:scope==='day'?date:periodDate(scope,cursor)});
+ const view=()=>{const p=here(),d=currentDoc();return p.scope==='day'?d.tasks.filter(t=>t.date===p.date):(d.plannedTasks||[]).filter(t=>t.scope===p.scope&&t.date===p.date)};
+ const monthFmt=new Intl.DateTimeFormat('sv-FI',{month:'long',year:'numeric',timeZone:'UTC'});
+ const shortDate=new Intl.DateTimeFormat('sv-FI',{day:'numeric',month:'numeric',timeZone:'UTC'});
+ function weekText(d){const th=asDate(shifts(d,3)), y=th.getUTCFullYear(), first=new Date(Date.UTC(y,0,1,12));const n=Math.ceil(((th-first)/86400000+1)/7);return 'Vecka '+n+' · '+shortDate.format(asDate(d))+'–'+shortDate.format(asDate(shifts(d,6)))+' '+y;}
+ const targetLabel=p=>p.scope==='day'?fmtLabel.format(asDate(p.date)):p.scope==='week'?weekText(p.date):monthFmt.format(asDate(p.date));
+ function changeScope(next){if(scope==='day')cursor=date;scope=next;if(next==='day')date=cursor;selected=null;page=0;notice('');render()}
+ function periodPick(d){if(!validDate(d))return;cursor=d;selected=null;page=0;notice('');render()}
+ function stepPeriod(delta){
+  const d=here().date;if(scope==='week')return shifts(d,7*delta);
+  const t=asDate(d);t.setUTCMonth(t.getUTCMonth()+delta);return t.toISOString().slice(0,10)
+ }
+ function inputTarget(kind,value){const d=kind==='month'?value+'-01':value;return {scope:kind,date:validDate(d)?periodDate(kind,d):''};}
+ function syncPeriod(){
+  const planning=scope!=='day', p=here();
+  $('day-nav').hidden=planning;$('period-nav').hidden=!planning;$('display-modes').hidden=planning;
+  for(const s of ['day','week','month'])$('scope-'+s).setAttribute('aria-pressed',String(scope===s));
+  if(!planning)return;
+  const field=$('period-pick'), kind=scope==='month'?'month':'date';if(field.type!==kind)field.type=kind;
+  field.value=kind==='month'?p.date.slice(0,7):p.date;field.placeholder=kind==='month'?'ÅÅÅÅ-MM':'';
+  field.min=kind==='month'?'2000-01':'2000-01-01';field.max=kind==='month'?'2099-12':'2099-12-31';
+  field.setAttribute('aria-label',kind==='month'?'Välj månad':'Välj ett datum i veckan');
+  $('period-prev').disabled=!validDate(stepPeriod(-1));$('period-next').disabled=!validDate(stepPeriod(1));
+ }
+ function moveButton(item){
+  const b=el('button','btn quiet taskMove','Flytta');b.type='button';b.disabled=busy||(embedded&&bridgeConnected&&!bridgePlanning);b.setAttribute('aria-label','Flytta '+item.title);b.onclick=()=>openMove(item,b);return b
+ }
+ function openMove(task,button){
+  moving={task,from:here()};moveInvoker=button;
+  $('move-task').textContent=task.title;$('move-scope').value=scope;$('move-error').textContent='';
+  setMoveInput(moving.from.date);$('move').showModal();$('move-scope').focus();
+ }
+ function setMoveInput(d){
+  const kind=$('move-scope').value,f=$('move-date');f.type=kind==='month'?'month':'date';f.value=kind==='month'?d.slice(0,7):d;
+  f.min=kind==='month'?'2000-01':'2000-01-01';f.max=kind==='month'?'2099-12':'2099-12-31';f.placeholder=kind==='month'?'ÅÅÅÅ-MM':'';
+  $('move-date-label').textContent=kind==='month'?'Välj månad':kind==='week'?'Välj ett datum i veckan':'Välj datum';
+  previewMove();
+ }
+ function previewMove(){const to=inputTarget($('move-scope').value,$('move-date').value);$('move-label').textContent=targetOK(to)?(to.scope==='day'?targetLabel(to):targetLabel(to)+' · utan bestämd dag'):''}
+ $('move-scope').onchange=()=>{const v=$('move-date').value;setMoveInput((/^20\d{2}-\d{2}$/.test(v)?v+'-01':validDate(v)?v:moving.from.date))};
+ $('move-date').oninput=previewMove;
+ $('move-close').onclick=()=>{if(!busy)$('move').close()};
+ $('move').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ $('move').addEventListener('close',()=>{moving=null;(moveInvoker?.isConnected?moveInvoker:$('scope-'+scope)).focus({preventScroll:true});moveInvoker=null});
+ async function perform(op,fields){return embedded&&bridgeConnected?request(op,fields):change(d=>planChange(d,{operation:op,...fields}));}
+ $('move-form').onsubmit=async e=>{
+  e.preventDefault();if(!moving||busy)return;
+  const to=inputTarget($('move-scope').value,$('move-date').value);
+  if(!targetOK(to)){$('move-error').textContent='Välj en giltig period.';return}
+  const {task,from}=moving;setBusy(true);$('move-save').disabled=true;$('move-error').textContent='';
+  try{
+   const changed=await perform('move',{taskId:task.id,...from,target:to});
+   $('move').close();notice(changed?'Flyttad till '+targetLabel(to)+'.':'Uppgiften är redan där.');
+  }catch(err){$('move-error').textContent=err.message}
+  finally{setBusy(false);$('move-save').disabled=false;render()}
+ };
+ for(const s of ['day','week','month'])$('scope-'+s).onclick=()=>changeScope(s);
+ $('period-pick').onchange=()=>{const val=$('period-pick').value;periodPick(scope==='month'?val+'-01':val)};
+ $('period-prev').onclick=()=>periodPick(stepPeriod(-1));$('period-next').onclick=()=>periodPick(stepPeriod(1));$('period-now').onclick=()=>periodPick(today());
  function place(e,p){e.style.setProperty('--x',(p[0]*100)+'%');e.style.setProperty('--y',(p[1]*100)+'%')}
  function animateHop(){ui.avatar.classList.remove('hop');void ui.avatar.offsetWidth;ui.avatar.classList.add('hop')}
  function reward(p){
@@ -139,16 +250,22 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  }
  function updateSound(){ui.audio.setAttribute('aria-pressed',String(sound));ui.audio.textContent=sound?'♪ Ljud på':'♪ Ljud av'}
  function render(){
-  document.body.classList.toggle('list-mode',listMode);
-  $('map-panel').hidden=listMode;$('show-list').setAttribute('aria-pressed',String(listMode));$('show-map').setAttribute('aria-pressed',String(!listMode));
-  $('show-map').hidden=false;ui.audio.hidden=listMode;
-  ui.add.disabled=busy||(embedded&&bridgeConnected&&!remote);ui.draft.disabled=embedded&&bridgeConnected&&!remote;
+  const planning=scope!=='day', plain=planning||listMode;syncPeriod();
+   document.body.classList.toggle('list-mode',plain);
+  $('map-panel').hidden=plain;$('show-list').setAttribute('aria-pressed',String(listMode));$('show-map').setAttribute('aria-pressed',String(!listMode));
+  $('show-map').hidden=false;ui.audio.hidden=plain;
+  const unavailable=embedded&&bridgeConnected&&(!remote||(planning&&!bridgePlanning));ui.add.disabled=busy||unavailable;ui.draft.disabled=unavailable;
   const list=view(), same=date===today(), done=list.filter(t=>t.done).length, pageMax=Math.max(0,Math.ceil(list.length/position.length)-1);
   page=Math.max(0,Math.min(page,pageMax));ui.day.value=date;$('prev').disabled=!validDate(shifts(date,-1));$('next').disabled=!validDate(shifts(date,1));
-  $('date-label').textContent=fmtLabel.format(asDate(date));$('page-title').textContent=same?'Dagens äventyr':'Äventyr för dagen';
+  $('date-label').textContent=targetLabel(here());$('page-title').textContent=planning?'Planera i '+(scope==='week'?'veckan':'månaden'):same?'Dagens äventyr':'Äventyr för dagen';
+   $('quests-heading').textContent=planning?(scope==='week'?'Veckans uppgifter':'Månadens uppgifter'):'Dagens stopp';
+   $('period-hint').hidden=!planning;$('period-hint').textContent=planning?(unavailable&&!bridgePlanning?'Öppna en ny version av Veckovyn för att använda planeringen.':'Ingen dag är bokad. Flytta en uppgift till en dag när du vill ha den på kartan.'):'';
+   $('coins').parentElement.hidden=planning;$('meter').hidden=planning;
+   ui.add.form.querySelector('label').textContent=planning?'Lägg till en uppgift utan dag':'Lägg till ett stopp';
+   ui.tasks.setAttribute('aria-label',planning?'Uppgifter för vald period':'Uppgifter för vald dag');
   const t=list.find(x=>x.id===selected); if(!t)selected=null;
   $('coins').textContent=done;$('meter').max=list.length||1;$('meter').value=done;
-  $('progress-summary').textContent=list.length?done+' av '+list.length+' stopp klara · '+(done*10)+' poäng':'Du bestämmer var stigen börjar.';
+  $('progress-summary').textContent=planning?(list.length?done+' av '+list.length+' uppgifter klara':'Inga uppgifter för den här perioden.'):(list.length?done+' av '+list.length+' stopp klara · '+(done*10)+' poäng':'Du bestämmer var stigen börjar.');
   const shown=list.slice(page*position.length,(page+1)*position.length);
   ui.pins.replaceChildren(...shown.map((item,i)=>{
    const number=page*position.length+i+1, b=el('button','pin'+(item.done?' isDone':''),item.done?'✓':number);
@@ -156,17 +273,17 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
    b.setAttribute('aria-pressed',String(item.id===selected));place(b,position[i]);return b;
   }));
   ui.tasks.replaceChildren(...list.map((item,i)=>{
-   const li=el('li');
-   if(listMode){
-    const label=el('label','plainTask'),check=el('input');check.type='checkbox';check.checked=!!item.done;check.disabled=busy;
-    const title=el('span','taskName'+(item.done?' isChecked':''),item.title);label.append(check,title);li.append(label);
+   const li=el('li','taskLine');
+   if(plain){
+    const label=el('label','plainTask'),check=el('input');check.type='checkbox';check.checked=!!item.done;check.disabled=busy||unavailable;
+    const title=el('span','taskName'+(item.done?' isChecked':''),item.title);label.append(check,title);li.append(label,moveButton(item));
     check.onchange=()=>saveDone(item,check.checked,true);return li;
    }
    const b=el('button','taskButton'+(item.done?' completed':''));
    b.type='button';b.dataset.id=item.id;b.setAttribute('aria-pressed',String(item.id===selected));
    const icon=el('span','taskIcon',item.done?'✓':i+1);icon.setAttribute('aria-hidden','true');
    b.append(icon,el('span','taskName',item.title));
-   if(item.done)b.setAttribute('aria-label',item.title+', klart');li.append(b);return li;
+   if(item.done)b.setAttribute('aria-label',item.title+', klart');li.append(b,moveButton(item));return li;
   }));
   const index=t?list.indexOf(t):-1, onPage=shown.findIndex(x=>x.id===selected);
   place(ui.avatar,onPage>=0?position[onPage]:[.09,.84]);
@@ -174,7 +291,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   $('spot-label').textContent=t?'Stopp '+(index+1):'Vid start';
   $('spot-title').textContent=t?t.title:list.length?'Vart vill du gå?':'En tom stig, helt okej.';
   $('spot-detail').textContent=t?(t.done?'✦ Du hittade ett guldmynt!':'När du är klar väntar ett guldmynt.'):(list.length?'Välj ett stopp på kartan eller i listan.':'Lägg till ett stopp om du vill.');
-  $('spot-title').parentElement.hidden=listMode;ui.action.hidden=!t||listMode;ui.action.textContent=t?.done?'Ångra klar':'✓ Klart! Hämta myntet';
+  $('spot-title').parentElement.hidden=plain;ui.action.hidden=!t||plain;ui.action.textContent=t?.done?'Ångra klar':'✓ Klart! Hämta myntet';
   ui.action.classList.toggle('primary',!t?.done);
   $('mode').textContent=remote?'Privat GitHub-lista':bridgeConnected?'GitHub anslutet':'Demoläge';
   $('source').textContent=sourceError||((embedded&&bridgeConnected&&!remote)?'Hämtar din privata lista …':remote?'Din lista sparas i det privata GitHub-repot.':demoSaved?'Låtsasuppgifter. Ändringar i demon stannar i den här webbläsaren.':'Demoändringar sparas bara tills du stänger sidan.');
@@ -185,7 +302,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   [...container.querySelectorAll('button')].find(b=>b.dataset.id===id)?.focus({preventScroll:true});
  }
  for(const container of [ui.pins,ui.tasks])container.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id,container)});
- function switchDate(d){if(!validDate(d)){ui.day.value=date;return}date=d;selected=null;page=0;notice('');render()}
+ function switchDate(d){if(!validDate(d)){ui.day.value=date;return}scope='day';date=d;cursor=d;selected=null;page=0;notice('');render()}
  $('show-map').onclick=()=>{listMode=false;render()};
  $('show-list').onclick=()=>{listMode=true;render()};
  ui.day.addEventListener('change',()=>switchDate(ui.day.value));$('prev').onclick=()=>switchDate(shifts(date,-1));$('next').onclick=()=>switchDate(shifts(date,1));$('today').onclick=()=>switchDate(today());
@@ -233,29 +350,23 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   }
  }
  ui.add.form?.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy)return;const title=ui.draft.value.trim(), target=date, id=newId();if(!title){ui.draft.focus();return}
+  e.preventDefault();if(busy)return;const title=ui.draft.value.trim(), target=here(), id=newId();if(!title){ui.draft.focus();return}
   setBusy(true);
   try{
-   if(embedded&&bridgeConnected)await request('add',{taskId:id,date:target,title});
-   else await change(d=>({data:{...d,tasks:[...d.tasks,{id,date:target,title,done:false}]}}));
-   if(target===date){selected=id;page=Math.floor(view().findIndex(t=>t.id===id)/position.length)}
-   ui.draft.value='';notice('Ett nytt stopp på stigen.');
+    await perform('add',{taskId:id,...target,title});
+    if(target.scope==='day'&&scope==='day'&&target.date===date){selected=id;page=Math.floor(view().findIndex(t=>t.id===id)/position.length)}
+    ui.draft.value='';notice(target.scope==='day'?'Ett nytt stopp på stigen.':'Uppgiften är sparad utan bestämd dag.');
   }catch(e){notice(e.message,true)}finally{setBusy(false);render()}
  });
  ui.action.onclick=()=>{const item=view().find(x=>x.id===selected);if(item)saveDone(item,!item.done,false)};
  async function saveDone(item,desired,quiet){
-  if(busy)return;const target=date;
+  if(busy)return;const target=here();
   if(desired&&!quiet)unlockSound();setBusy(true);
   try{
-   const value=embedded&&bridgeConnected?await request('done',{taskId:item.id,date:target,done:desired}):await change(d=>{
-    const existing=d.tasks.find(t=>t.id===item.id&&t.date===target);
-    if(!existing)throw Error('Det stoppet finns inte längre på den här dagen. Listan har uppdaterats.');
-    if(!!existing.done===desired)return {data:d,value:false};
-    return {data:{...d,tasks:d.tasks.map(t=>t.id===item.id?{...t,done:desired}:t)},value:true};
-   });
-   render();
-   if(value&&desired){const i=view().findIndex(t=>t.id===item.id)-page*position.length;if(!quiet&&target===date&&i>=0&&i<position.length)reward(position[i]);notice(quiet?'Klart! Ett guldmynt i Guldstigen.':'Pling! Ett guldmynt och 10 poäng.')}
-   else if(value)notice('Stoppet är öppet igen.');else notice('Stoppets status var redan uppdaterad.');
+    const value=await perform('done',{taskId:item.id,...target,done:desired});
+    render();
+    if(value&&desired){const i=view().findIndex(t=>t.id===item.id)-page*position.length;if(!quiet&&target.scope==='day'&&target.date===date&&i>=0&&i<position.length)reward(position[i]);notice(target.scope!=='day'?'Uppgiften är klar.':quiet?'Klart! Ett guldmynt i Guldstigen.':'Pling! Ett guldmynt och 10 poäng.')}
+    else if(value)notice('Uppgiften är öppen igen.');else notice('Uppgiftens status var redan uppdaterad.');
   }catch(e){notice(e.message,true)}finally{setBusy(false);render()}
  };
  ui.open.onclick=()=>{ui.notice.textContent='';ui.dlg.showModal()};$('close').onclick=()=>{if(!busy)ui.dlg.close()};
@@ -281,9 +392,9 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
    if(e.origin!==location.origin||e.source!==parent||m?.channel!==channel)return;
    if(m.type==='snapshot'){
     if(bridgeConnected!==!!m.connected){selected=null;page=0;ui.draft.value='';notice('')}
-    bridgeConnected=!!m.connected;sourceError=String(m.error||'');
+    bridgeConnected=!!m.connected;bridgePlanning=m.planning===true;sourceError=String(m.error||'');
     remote=m.doc?validate(m.doc):null;
-    if(validDate(m.date)){date=m.date;selected=null;page=0;}
+    if(validDate(m.date)){scope='day';date=m.date;cursor=m.date;selected=null;page=0;}
     if(m.list===true)listMode=true;
     render();
    }
