@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-03 13:01:14
+Skapad: 2026-12-03 15:15:12
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094
 
 ## Bilder
 
-### figma-make-4a
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png`
-- Storlek: 1021 x 685 px
-- Beskrivning: figma-make-4a
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png
-- Markdown: `![figma-make-4a](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png" alt="figma-make-4a">`
+### figma-ai-credits
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png`
+- Storlek: 558 x 481 px
+- Beskrivning: figma-ai-credits
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png
+- Markdown: `![figma-ai-credits](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png" alt="figma-ai-credits">`
 
 ## Prompt till ChatGPT
 

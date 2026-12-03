@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T13:15:12.575Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094",
+  "images": [
+    {
+      "name": "figma-ai-credits",
+      "description": "",
+      "filename": "01-figma-ai-credits.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png",
+      "width": 558,
+      "height": 481
+    }
+  ]
+}
