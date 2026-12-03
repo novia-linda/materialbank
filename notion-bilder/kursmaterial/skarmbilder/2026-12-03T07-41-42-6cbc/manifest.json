@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T07:41:44.731Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc",
+  "images": [
+    {
+      "name": "my-first-prototype-step-by-step",
+      "description": "",
+      "filename": "01-my-first-prototype-step-by-step.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png",
+      "width": 358,
+      "height": 662
+    }
+  ]
+}
