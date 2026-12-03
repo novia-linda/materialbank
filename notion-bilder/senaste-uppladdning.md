@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-03 09:41:44
+Skapad: 2026-12-03 10:35:41
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb
 
 ## Bilder
 
-### my-first-prototype-step-by-step
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png`
-- Storlek: 358 x 662 px
-- Beskrivning: my-first-prototype-step-by-step
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png
-- Markdown: `![my-first-prototype-step-by-step](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-41-42-6cbc/01-my-first-prototype-step-by-step.png" alt="my-first-prototype-step-by-step">`
+### figma-design-techniques
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png`
+- Storlek: 500 x 657 px
+- Beskrivning: figma-design-techniques
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png
+- Markdown: `![figma-design-techniques](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png" alt="figma-design-techniques">`
 
 ## Prompt till ChatGPT
 

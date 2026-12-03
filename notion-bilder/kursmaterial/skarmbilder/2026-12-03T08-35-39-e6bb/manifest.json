@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T08:35:41.559Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb",
+  "images": [
+    {
+      "name": "figma-design-techniques",
+      "description": "",
+      "filename": "01-figma-design-techniques.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T08-35-39-e6bb/01-figma-design-techniques.png",
+      "width": 500,
+      "height": 657
+    }
+  ]
+}
