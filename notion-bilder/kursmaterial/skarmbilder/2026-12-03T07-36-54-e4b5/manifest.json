@@ -1,0 +1,27 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T07:36:58.140Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-36-54-e4b5",
+  "images": [
+    {
+      "name": "figma-my-first-prototype",
+      "description": "",
+      "filename": "01-figma-my-first-prototype.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-36-54-e4b5/01-figma-my-first-prototype.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-36-54-e4b5/01-figma-my-first-prototype.png",
+      "width": 1023,
+      "height": 705
+    },
+    {
+      "name": "grading-02-my-first-prototype",
+      "description": "",
+      "filename": "02-grading-02-my-first-prototype.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-36-54-e4b5/02-grading-02-my-first-prototype.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T07-36-54-e4b5/02-grading-02-my-first-prototype.png",
+      "width": 1144,
+      "height": 785
+    }
+  ]
+}
