@@ -1,0 +1,36 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T10:49:23.974Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103",
+  "images": [
+    {
+      "name": "linkedin-01",
+      "description": "",
+      "filename": "01-linkedin-01.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/01-linkedin-01.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/01-linkedin-01.png",
+      "width": 440,
+      "height": 149
+    },
+    {
+      "name": "linkedin-02",
+      "description": "",
+      "filename": "02-linkedin-02.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/02-linkedin-02.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/02-linkedin-02.png",
+      "width": 1047,
+      "height": 307
+    },
+    {
+      "name": "linkedin-03",
+      "description": "",
+      "filename": "03-linkedin-03.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/03-linkedin-03.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T10-49-20-a103/03-linkedin-03.png",
+      "width": 1025,
+      "height": 585
+    }
+  ]
+}
