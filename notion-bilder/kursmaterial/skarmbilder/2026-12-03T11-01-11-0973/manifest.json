@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-03T11:01:14.372Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973",
+  "images": [
+    {
+      "name": "figma-make-4a",
+      "description": "",
+      "filename": "01-figma-make-4a.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T11-01-11-0973/01-figma-make-4a.png",
+      "width": 1021,
+      "height": 685
+    }
+  ]
+}
