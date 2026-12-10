@@ -33,6 +33,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  .planToolbar .btn,.introControls .btn{padding-inline:6px;font-size:.81rem}
  .planToolbar .views,.planToolbar .scopeNav{gap:3px}
 }
+.catchRow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.65rem 0;border-bottom:1px solid #dce3d6}.catchText{flex:1 1 16rem;min-width:0}.catchText input{box-sizing:border-box;width:100%}.catchActions{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.catchActions button{min-width:2rem;padding:.4rem}.catchText small{display:block}.catchTabs{display:flex;flex-wrap:wrap;gap:.4rem}#catch-panel{padding:1rem;margin-bottom:.75rem}
 </style>
 </head>
 <body><main>
@@ -46,8 +47,13 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <div class="planToolbar">
 <nav id="display-modes" class="views"  aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra</button></nav>
 <nav class="scopeNav" aria-label="Planeringsnivå"><button class="btn" type="button" id="scope-day">Dag</button><button class="btn" type="button" id="scope-week">Vecka</button><button class="btn" type="button" id="scope-month">Månad</button></nav>
+<button id="catch-open" class="btn" aria-expanded="false" aria-controls="catch-panel">Fånga upp</button>
 <button id="audio" class="btn quiet" type="button" aria-label="Ljud" aria-pressed="true">♪ Ljud på</button>
 </div>
+<section class="card" id="catch-panel" hidden aria-label="Fånga upp uppgifter">
+<div class="catchTabs"><button class="btn" id="catch-late">Senaste 14 dagarna</button><button class="btn" id="catch-undated">Utan datum</button></div>
+<p class="sub">Redigera texten och tryck Enter för att spara, eller välj en åtgärd direkt.</p>
+<div id="catch-rows"></div><p id="catch-status" role="status"></p><button class="btn quiet" id="catch-undo" hidden>Ångra</button></section>
 <div class="layout">
 <section id="map-panel" class="card" aria-label="Äventyrskarta">
 <div class="land" id="land">
@@ -137,6 +143,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)
  }
  function targetOK(p){
+  if(p?.scope==='undated')return p.date===null;
   if(!p||!validPlanDate(p.date))return false;
   return p.scope==='day'||(p.scope==='week'&&weekStart(p.date)===p.date)||(p.scope==='month'&&p.date.endsWith('-01'))
  }
@@ -145,33 +152,34 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   const planned=d.plannedTasks||[], ids=new Set();
   if(d.tasks.length+planned.length>4000)throw Error('Listan innehåller för många uppgifter.');
   for(const [items,isPlan] of [[d.tasks,false],[planned,true]])for(const t of items){
-   if(!t||typeof t.id!=='string'||!t.id||t.id.length>100||ids.has(t.id)||!targetOK(isPlan?t:{scope:'day',date:t.date})||(isPlan&&!['week','month'].includes(t.scope))||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('En uppgift har ogiltigt format. Ingenting har skrivits över.');
+   if(!t||typeof t.id!=='string'||!t.id||t.id.length>100||ids.has(t.id)||!targetOK(isPlan?t:{scope:'day',date:t.date})||(isPlan&&!['week','month','undated'].includes(t.scope))||typeof t.title!=='string'||!t.title.trim()||t.title.length>140||(t.done!==undefined&&typeof t.done!=='boolean'))throw Error('En uppgift har ogiltigt format. Ingenting har skrivits över.');
    ids.add(t.id);
   }
   return d;
  }
  function planChange(doc,m){
   const op=m.operation, scope=m.scope===undefined?'day':m.scope, source={scope,date:m.date}, id=m.taskId;
-  if(!['add','done','move'].includes(op)||!targetOK(source)||typeof id!=='string'||!id||id.length>100||
-     (op==='add'&&(typeof m.title!=='string'||!m.title.trim()||m.title.length>140))||
+  if(!['add','done','move','rename'].includes(op)||!targetOK(source)||typeof id!=='string'||!id||id.length>100||
+     ((op==='add'||op==='rename'||m.title!==undefined)&&(typeof m.title!=='string'||!m.title.trim()||m.title.length>140))||
      (op==='done'&&typeof m.done!=='boolean')||(op==='move'&&!targetOK(m.target)))throw Error('Uppgiften saknar giltiga uppgifter.');
   const tasks=doc.tasks, planned=doc.plannedTasks||[];
   const daily=tasks.find(t=>t.id===id), deferred=planned.find(t=>t.id===id), task=daily||deferred;
   const from=daily?'day':deferred?.scope;
   if(op!=='add'&&(!task||from!==scope||task.date!==source.date))throw Error('Uppgiften flyttades eller togs bort på en annan enhet.');
+  if(m.expectedTitle!==undefined&&(task?.title!==m.expectedTitle||!!task.done!==m.expectedDone))throw Error('Uppgiften ändrades på en annan enhet. Kontrollera den aktuella texten.');
   if(op==='add'&&task)throw Error('Uppgiftens ID används redan.');
-  if((op==='done'&&!!task.done===m.done)||(op==='move'&&m.target.scope===scope&&m.target.date===source.date))return {data:doc,value:false};
+  if((op==='rename'&&task.title===m.title.trim())||(op==='done'&&!!task.done===m.done)||(op==='move'&&m.target.scope===scope&&m.target.date===source.date))return {data:doc,value:false};
   const patch=(list,record)=>list.map(t=>t.id===id?record:t);
   let a=tasks,b=planned;
-  if(op==='done'){
-   const record={...task,done:m.done};
+  if(op==='done'||op==='rename'){
+   const record={...task,...(op==='done'?{done:m.done}:{}),...(m.title!==undefined?{title:m.title.trim()}:{})};
    if(daily)a=patch(tasks,record);else b=patch(planned,record);
   }else{
    const to=op==='move'?m.target:source;
-   const record=op==='move'?{...task,date:to.date}:{id,date:to.date,title:m.title.trim(),done:false};
+   const record=op==='move'?{...task,date:to.date,...(m.title!==undefined?{title:m.title.trim()}:{})}:{id,date:to.date,title:m.title.trim(),done:false};
    delete record.scope;
    // A moved task no longer belongs to the original timed calendar block.
-   if(op==='move')delete record.blockId;
+   if(op==='move'&&m.expectedTitle===undefined)delete record.blockId;
    if(to.scope!=='day')record.scope=to.scope;
    if(op==='move'&&from===to.scope){if(daily)a=patch(tasks,record);else b=patch(planned,record);}
    else{
@@ -269,7 +277,71 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   try{const C=window.AudioContext||window.webkitAudioContext;if(C){audioCtx=audioCtx||new C();if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{})}}catch{}
  }
  function updateSound(){ui.audio.setAttribute('aria-pressed',String(sound));ui.audio.textContent=sound?'♪ Ljud på':'♪ Ljud av'}
+ let catchTab='late', lastCatch=null;
+ const drafts=new Map();
+ function catchDate(key,base){
+  const weekend=d=>[0,6].includes(asDate(d).getUTCDay());
+  let d=base;
+  if(key==='7')d=shifts(d,7);
+  else for(let i=0;i<Number(key);i++){do{d=shifts(d,1)}while(weekend(d))}
+  while(weekend(d))d=shifts(d,1);
+  return d;
+ }
+ function periodEnd(task){
+  if(task.scope==='week')return shifts(task.date,6);
+  if(task.scope==='month'){const d=asDate(task.date);d.setUTCMonth(d.getUTCMonth()+1,0);return d.toISOString().slice(0,10)}
+  return task.date;
+ }
+ function drawCatch(){
+  if($('catch-panel').hidden)return;
+  const rows=$('catch-rows'),doc=currentDoc(),now=today(),start=shifts(now,-14);
+  $('catch-late').setAttribute('aria-pressed',String(catchTab==='late'));
+  $('catch-undated').setAttribute('aria-pressed',String(catchTab==='undated'));
+  $('catch-undo').hidden=!lastCatch;
+  rows.replaceChildren();
+  if(embedded&&bridgeConnected&&!remote){rows.textContent=sourceError||'Hämtar uppgifter …';return}
+  const items=[...doc.tasks,...(doc.plannedTasks||[])].filter(t=>!t.done&&(catchTab==='undated'?t.scope==='undated':t.scope!=='undated'&&periodEnd(t)>=start&&periodEnd(t)<now)).sort((a,b)=>String(periodEnd(a)).localeCompare(String(periodEnd(b))));
+  if(!items.length){rows.textContent=catchTab==='late'?'Inga ogjorda uppgifter från de senaste 14 dagarna.':'Inga uppgifter utan datum.';return}
+  for(const t of items){
+   const row=el('div','catchRow'),field=el('div','catchText'),input=el('input','text'),actions=el('div','catchActions');
+   const from={scope:t.scope||'day',date:t.date},draft=drafts.get(t.id);
+   input.maxLength=140;input.value=draft?.value??t.title;input.setAttribute('aria-label','Redigera '+t.title);
+   input.oninput=()=>drafts.set(t.id,{base:drafts.get(t.id)?.base??t.title,value:input.value});
+   field.append(el('small','sub',from.scope==='undated'?'Utan datum':targetLabel(from)),input);row.append(field,actions);rows.append(row);
+   const apply=async key=>{
+    if(busy)return;
+    const title=input.value.trim();if(!title){input.reportValidity();input.focus();return}
+    const op=key==='save'?'rename':key==='✓'?'done':'move';
+    const target=key==='?'?{scope:'undated',date:null}:{scope:'day',date:op==='move'?catchDate(key,today()):t.date};
+    const base=drafts.get(t.id)?.base??t.title;
+    if(base!==t.title){$('catch-status').textContent='Texten har ändrats på en annan enhet. Din text finns kvar i fältet. Kontrollera och spara igen. Aktuell text: '+t.title;drafts.set(t.id,{base:t.title,value:input.value});return}
+    setBusy(true);row.inert=true;
+    try{
+     const changed=await perform(op,{...from,taskId:t.id,title,expectedTitle:base,expectedDone:false,done:true,target});
+     drafts.delete(t.id);
+     if(changed)lastCatch={op,from,to:op==='move'?target:from,id:t.id,before:t.title,after:title};
+     $('catch-status').textContent=op==='rename'?'Texten är sparad.':op==='done'?'Markerad som gjord.':key==='?'?'Flyttad till Utan datum.':'Flyttad till '+targetLabel(target)+'.';
+    }catch(e){$('catch-status').textContent=e.message}finally{setBusy(false);render()}
+   };
+   input.required=true;input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply('save')}};
+   const save=el('button','btn quiet','Spara text');save.onclick=()=>apply('save');field.append(save);
+   for(const key of ['✓','0','1','2','3','7','?']){
+    if(key==='?'&&from.scope==='undated')continue;
+    const label=key==='✓'?'Markera som gjord':key==='?'?'Flytta till Utan datum':'Flytta till '+fmtLabel.format(asDate(catchDate(key,now)));
+    const b=el('button','btn',key);b.title=label;b.setAttribute('aria-label',label);b.onclick=()=>apply(key);actions.append(b);
+   }
+  }
+ }
+ $('catch-open').onclick=()=>{const p=$('catch-panel');p.hidden=!p.hidden;$('catch-open').setAttribute('aria-expanded',String(!p.hidden));drawCatch()};
+ for(const tab of ['late','undated'])$('catch-'+tab).onclick=()=>{catchTab=tab;drawCatch()};
+ $('catch-undo').onclick=async()=>{
+  if(!lastCatch||busy)return;
+  const u=lastCatch;setBusy(true);
+  try{await perform(u.op,{...u.to,taskId:u.id,title:u.before,expectedTitle:u.after,expectedDone:u.op==='done',done:false,target:u.from});lastCatch=null;$('catch-status').textContent='Ändringen är ångrad.'}
+  catch(e){$('catch-status').textContent=e.message}finally{setBusy(false);render()}
+ };
  function render(){
+  drawCatch();
   const planning=scope!=='day', plain=planning||listMode;syncPeriod();
    document.body.classList.toggle('list-mode',plain);
   $('map-panel').hidden=plain;$('show-list').setAttribute('aria-pressed',String(listMode));$('show-map').setAttribute('aria-pressed',String(!listMode));
@@ -396,11 +468,11 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   e.preventDefault();if(busy||remote)return;
   const key=ui.key.value.trim();if(!key)return;
   setBusy(true);ui.notice.textContent='Ansluter …';
-  try{await verifyPrivate(key);const result=await retrieve(key);secret=key;remote=result.data;selected=null;page=0;ui.draft.value='';ui.key.value='';notice('Din privata lista är ansluten.');setBusy(false);ui.dlg.close();render()}
+  try{await verifyPrivate(key);const result=await retrieve(key);drafts.clear();lastCatch=null;$('catch-status').textContent='';secret=key;remote=result.data;selected=null;page=0;ui.draft.value='';ui.key.value='';notice('Din privata lista är ansluten.');setBusy(false);ui.dlg.close();render()}
   catch(e){ui.notice.textContent=e.message}
   finally{setBusy(false)}
  });
- ui.disconnect.onclick=()=>{secret='';remote=null;selected=null;page=0;ui.draft.value='';ui.dlg.close();notice('Tillbaka i demoläget.');render()};
+ ui.disconnect.onclick=()=>{drafts.clear();lastCatch=null;$('catch-status').textContent='';secret='';remote=null;selected=null;page=0;ui.draft.value='';ui.dlg.close();notice('Tillbaka i demoläget.');render()};
  ui.refresh.onclick=async ()=>{
   if(!remote||busy)return;setBusy(true);ui.notice.textContent='Hämtar listan …';
   try{await verifyPrivate(secret);remote=(await retrieve(secret)).data;notice('Din lista är uppdaterad.');setBusy(false);ui.dlg.close();render()}
@@ -411,7 +483,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
    const m=e.data;
    if(e.origin!==location.origin||e.source!==parent||m?.channel!==channel)return;
    if(m.type==='snapshot'){
-    if(bridgeConnected!==!!m.connected){selected=null;page=0;ui.draft.value='';notice('')}
+    if(bridgeConnected!==!!m.connected){drafts.clear();lastCatch=null;$('catch-status').textContent='';selected=null;page=0;ui.draft.value='';notice('')}
     bridgeConnected=!!m.connected;bridgePlanning=m.planning===true;sourceError=String(m.error||'');
     remote=m.doc?validate(m.doc):null;
     if(validDate(m.date)){scope='day';date=m.date;cursor=m.date;selected=null;page=0;}
