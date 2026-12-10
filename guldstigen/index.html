@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-IwJFRnGI7GVzq6pKKutBS+z2btKhf/QGgaVYY4u+ark='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-bCc+GHafWfAVcPHuxtI2fGJqjwr5kYrZb63hKWEt+2Y='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -36,13 +36,14 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 .catchRow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.65rem 0;border-bottom:1px solid #dce3d6}.catchText{flex:1 1 16rem;min-width:0}.catchText input{box-sizing:border-box;width:100%}.catchActions{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.catchActions button{min-width:2rem;padding:.4rem}.catchText small{display:block}.catchTabs{display:flex;flex-wrap:wrap;gap:.4rem}#catch-panel{padding:1rem;margin-bottom:.75rem}
 .moveDateRow,.moveMonth,#move-offsets{display:flex;align-items:center;gap:4px}.moveDateRow input{flex:1}.moveMonth{justify-content:space-between}.moveGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px}.moveGrid span{font-size:.8rem;color:var(--muted)}.moveGrid .btn,#move-offsets .btn{min-width:0;padding:4px}.moveGrid [aria-pressed=true]{background:var(--forest);color:white}#move-offsets{flex-wrap:wrap;margin-top:4px}#move-offsets button{flex:1 0 28px}
 .taskWithPen{position:relative;flex:1;min-width:0}.taskWithPen>.taskButton,.taskWithPen>.plainTask{width:100%;padding-right:44px;box-sizing:border-box}.taskPen{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--forest);font-size:1.15rem}.taskPen:hover,.taskPen:focus-visible{background:var(--fern)}.taskEditor{flex:1;min-width:0;display:grid;gap:5px}.taskEditor input{width:100%;box-sizing:border-box}.taskEditorActions{display:flex;gap:5px}.taskEditor .error{color:#893727}
+#undated[aria-pressed=true]{background:var(--forest);color:white}
 </style>
 </head>
 <body><main>
 <section class="intro" aria-labelledby="page-title">
 <div class="introTitle"><h1 id="page-title">Dagens äventyr</h1><p class="eyebrow" id="date-label"></p></div>
 <div class="introControls">
-<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button></div>
+<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button><button id="undated" class="btn round" type="button" aria-label="Uppgifter utan datum" title="Uppgifter utan datum" aria-pressed="false">?</button></div>
 <div id="period-nav" class="daybar" hidden><button class="btn round" id="period-prev" type="button" aria-label="Föregående period">‹</button><input id="period-pick" class="text" aria-label="Välj period"><button class="btn round" id="period-next" type="button" aria-label="Nästa period">›</button><button id="period-now" class="btn quiet" type="button">Nu</button></div>
 <button id="github" class="btn" type="button" aria-haspopup="dialog">GitHub</button></div>
 </section>
@@ -109,7 +110,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <dialog id="move" aria-labelledby="move-title"><form id="move-form">
 <div class="dialogtop"><h2 id="move-title">Flytta uppgift</h2><button class="btn round" id="move-close" type="button" aria-label="Stäng">×</button></div>
 <p id="move-task"></p>
-<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
+<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
 <div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka</small></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
@@ -201,13 +202,13 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  function notice(value,error=false){ui.status.textContent=value;ui.status.classList.toggle('error',error)}
  function setBusy(value){busy=value;for(const box of ui.tasks.querySelectorAll('input'))box.disabled=value;ui.link.disabled=value;ui.refresh.disabled=value;ui.disconnect.disabled=value;$('close').disabled=value;ui.action.disabled=value;ui.add.disabled=value;ui.open.disabled=value;}
  const currentDoc=()=>remote||(embedded&&bridgeConnected?{tasks:[]}:demo);
- const periodDate=(s,d)=>s==='day'?d:s==='week'?weekStart(d):d.slice(0,7)+'-01';
+ const periodDate=(s,d)=>s==='undated'?null:s==='day'?d:s==='week'?weekStart(d):d.slice(0,7)+'-01';
  const here=()=>({scope,date:scope==='day'?date:periodDate(scope,cursor)});
  const view=()=>{const p=here(),d=currentDoc();return p.scope==='day'?d.tasks.filter(t=>t.date===p.date):(d.plannedTasks||[]).filter(t=>t.scope===p.scope&&t.date===p.date)};
  const monthFmt=new Intl.DateTimeFormat('sv-FI',{month:'long',year:'numeric',timeZone:'UTC'});
  const shortDate=new Intl.DateTimeFormat('sv-FI',{day:'numeric',month:'numeric',timeZone:'UTC'});
  function weekText(d){const th=asDate(shifts(d,3)), y=th.getUTCFullYear(), first=new Date(Date.UTC(y,0,1,12));const n=Math.ceil(((th-first)/86400000+1)/7);return 'Vecka '+n+' · '+shortDate.format(asDate(d))+'–'+shortDate.format(asDate(shifts(d,6)))+' '+y;}
- const targetLabel=p=>p.scope==='day'?fmtLabel.format(asDate(p.date)):p.scope==='week'?weekText(p.date):monthFmt.format(asDate(p.date));
+ const targetLabel=p=>p.scope==='undated'?'Utan datum':p.scope==='day'?fmtLabel.format(asDate(p.date)):p.scope==='week'?weekText(p.date):monthFmt.format(asDate(p.date));
  function changeScope(next){if(scope==='day')cursor=date;scope=next;if(next==='day')date=cursor;selected=null;page=0;notice('');render()}
  function periodPick(d){if(!validDate(d))return;cursor=d;selected=null;page=0;notice('');render()}
  function stepPeriod(delta){
@@ -216,8 +217,9 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  }
  function inputTarget(kind,value){const d=kind==='month'?value+'-01':value;return {scope:kind,date:validDate(d)?periodDate(kind,d):''};}
  function syncPeriod(){
-  const planning=scope!=='day', p=here();
-  $('day-nav').hidden=planning;$('period-nav').hidden=!planning;$('display-modes').hidden=planning;
+  const planning=scope==='week'||scope==='month', p=here();
+  $('undated').setAttribute('aria-pressed',String(scope==='undated'));
+  $('day-nav').hidden=planning;$('period-nav').hidden=!planning;$('display-modes').hidden=scope!=='day';
   for(const s of ['day','week','month'])$('scope-'+s).setAttribute('aria-pressed',String(scope===s));
   if(!planning)return;
   const field=$('period-pick'), kind=scope==='month'?'month':'date';if(field.type!==kind)field.type=kind;
@@ -231,8 +233,8 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  }
  function openMove(task,button){
   moving={task,from:here()};moveInvoker=button;
-  $('move-task').textContent=task.title;$('move-scope').value=scope;$('move-error').textContent='';
-  setMoveInput(moving.from.date);$('move').showModal();$('move-scope').focus();
+  $('move-task').textContent=task.title;$('move-scope').value=scope==='undated'?'day':scope;$('move-error').textContent='';
+  setMoveInput(moving.from.date||today());$('move').showModal();$('move-scope').focus();
  }
  let pickerMonth='';
  const dotted=d=>d.split('-').reverse().join('.');
@@ -264,6 +266,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  $('move-picker').onclick=()=>showPicker($('move-calendar').hidden);
  function setMoveInput(d){
   const kind=$('move-scope').value,f=$('move-date'),month=kind==='month';
+  const undated=kind==='undated';f.required=!undated;f.parentElement.hidden=undated;$('move-date-label').hidden=undated;
   f.type=month?'month':'text';f.value=month?d.slice(0,7):dotted(d);
   f.min='2000-01';f.max='2099-12';f.placeholder=month?'':'dd.mm.yyyy';
   $('move-date-label').textContent=month?'Välj månad':kind==='week'?'Välj ett datum i veckan':'Välj datum';
@@ -278,10 +281,10 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   previewMove();
  }
  function moveTarget(){
-  const d=moveISO(),kind=$('move-scope').value;return {scope:kind,date:validDate(d)?periodDate(kind,d):''};
+  const d=moveISO(),kind=$('move-scope').value;return {scope:kind,date:kind==='undated'?null:validDate(d)?periodDate(kind,d):''};
  }
- function previewMove(){const to=moveTarget();$('move-label').textContent=targetOK(to)?(to.scope==='day'?targetLabel(to):targetLabel(to)+' · utan bestämd dag'):''}
- $('move-scope').onchange=()=>{const d=moveISO();setMoveInput(validDate(d)?d:moving.from.date)};
+ function previewMove(){const to=moveTarget();$('move-label').textContent=targetOK(to)?(to.scope==='day'||to.scope==='undated'?targetLabel(to):targetLabel(to)+' · utan bestämd dag'):''}
+ $('move-scope').onchange=()=>{const d=moveISO();setMoveInput(validDate(d)?d:(moving.from.date||today()))};
  $('move-date').oninput=()=>{const d=moveISO();if(validDate(d)){pickerMonth=d.slice(0,7)+'-01';if(!$('move-calendar').hidden)drawMonth()}previewMove()};
  $('move-close').onclick=()=>{if(!busy)$('move').close()};
  $('move').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
@@ -424,15 +427,15 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   const list=view();if(titleEdit&&!list.some(item=>item.id===titleEdit.id))titleEdit=null;
   const same=date===today(), done=list.filter(t=>t.done).length, pageMax=Math.max(0,Math.ceil(list.length/position.length)-1);
   page=Math.max(0,Math.min(page,pageMax));ui.day.value=date;$('prev').disabled=!validDate(shifts(date,-1));$('next').disabled=!validDate(shifts(date,1));
-  $('date-label').textContent=targetLabel(here());$('page-title').textContent=planning?'Planera i '+(scope==='week'?'veckan':'månaden'):same?'Dagens äventyr':'Äventyr för dagen';
-   $('quests-heading').textContent=planning?(scope==='week'?'Veckans uppgifter':'Månadens uppgifter'):'Dagens stopp';
+  $('date-label').textContent=targetLabel(here());$('page-title').textContent=scope==='undated'?'Uppgifter utan datum':planning?'Planera i '+(scope==='week'?'veckan':'månaden'):same?'Dagens äventyr':'Äventyr för dagen';
+   $('quests-heading').textContent=scope==='undated'?'Min lista':planning?(scope==='week'?'Veckans uppgifter':'Månadens uppgifter'):'Dagens stopp';
    $('period-hint').hidden=!planning;$('period-hint').textContent=planning?(unavailable&&!bridgePlanning?'Öppna en ny version av Veckovyn för att använda planeringen.':'Ingen dag är bokad. Flytta en uppgift till en dag när du vill ha den på kartan.'):'';
    $('coins').parentElement.hidden=planning;$('meter').hidden=planning;
-   ui.add.form.querySelector('label').textContent=planning?'Lägg till en uppgift utan dag':'Lägg till ett stopp';
+   ui.add.form.querySelector('label').textContent=scope==='undated'?'Lägg till en uppgift utan datum':planning?'Lägg till en uppgift utan dag':'Lägg till ett stopp';
    ui.tasks.setAttribute('aria-label',planning?'Uppgifter för vald period':'Uppgifter för vald dag');
   const t=list.find(x=>x.id===selected); if(!t)selected=null;
   $('coins').textContent=done;$('meter').max=list.length||1;$('meter').value=done;
-  $('progress-summary').textContent=planning?(list.length?done+' av '+list.length+' uppgifter klara':'Inga uppgifter för den här perioden.'):(list.length?done+' av '+list.length+' stopp klara · '+(done*10)+' poäng':'Du bestämmer var stigen börjar.');
+  $('progress-summary').textContent=planning?(list.length?done+' av '+list.length+' uppgifter klara':(scope==='undated'?'Inga uppgifter utan datum ännu.':'Inga uppgifter för den här perioden.')):(list.length?done+' av '+list.length+' stopp klara · '+(done*10)+' poäng':'Du bestämmer var stigen börjar.');
   const shown=list.slice(page*position.length,(page+1)*position.length);
   ui.pins.replaceChildren(...shown.map((item,i)=>{
    const number=page*position.length+i+1, b=el('button','pin'+(item.done?' isDone':''),item.done?'✓':number);
@@ -473,7 +476,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  function switchDate(d){if(!validDate(d)){ui.day.value=date;return}scope='day';date=d;cursor=d;selected=null;page=0;notice('');render()}
  $('show-map').onclick=()=>{listMode=false;render()};
  $('show-list').onclick=()=>{listMode=true;render()};
- ui.day.addEventListener('change',()=>switchDate(ui.day.value));$('prev').onclick=()=>switchDate(shifts(date,-1));$('next').onclick=()=>switchDate(shifts(date,1));$('today').onclick=()=>switchDate(today());
+ ui.day.addEventListener('change',()=>switchDate(ui.day.value));$('prev').onclick=()=>switchDate(shifts(date,-1));$('next').onclick=()=>switchDate(shifts(date,1));$('today').onclick=()=>switchDate(today());$('undated').onclick=()=>changeScope('undated');
  $('back-page').onclick=()=>{page--;render()};$('next-page').onclick=()=>{page++;render()};
  ui.audio.onclick=()=>{sound=!sound;storeLocal(audioStorage,sound?'on':'off');updateSound();if(sound)unlockSound()};
  const utf8=new TextEncoder(), decode=new TextDecoder('utf-8',{fatal:true});
