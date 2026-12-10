@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-VwHGC7XQ8QO2oWuvrDbA7D1Baz0Ds5OyWF7HcZRhJgw='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-4d1QQyqu4ofqkf5vAfEzjWKeIAC7sE2GJPDdE/HVS20='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -37,13 +37,14 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 .moveDateRow,.moveMonth,#move-offsets{display:flex;align-items:center;gap:4px}.moveDateRow input{flex:1}.moveMonth{justify-content:space-between}.moveGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px}.moveGrid span{font-size:.8rem;color:var(--muted)}.moveGrid .btn,#move-offsets .btn{min-width:0;padding:4px}.moveGrid [aria-pressed=true]{background:var(--forest);color:white}#move-offsets{flex-wrap:wrap;margin-top:4px}#move-offsets button{flex:1 0 28px}
 .taskWithPen{position:relative;flex:1;min-width:0}.taskWithPen>.taskButton,.taskWithPen>.plainTask{width:100%;padding-right:44px;box-sizing:border-box}.taskPen{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--forest);font-size:1.15rem}.taskPen:hover,.taskPen:focus-visible{background:var(--fern)}.taskEditor{flex:1;min-width:0;display:grid;gap:5px}.taskEditor input{width:100%;box-sizing:border-box}.taskEditorActions{display:flex;gap:5px}.taskEditor .error{color:#893727}
 #undated[aria-pressed=true]{background:var(--forest);color:white}
+.datebox{display:inline-flex;align-items:center;padding-left:.55em;border:1px solid #bdc6b3;border-radius:9px;background:var(--paper);white-space:nowrap}.datebox #day{border:0;background:transparent}.datebox span{font-weight:600}
 </style>
 </head>
 <body><main>
 <section class="intro" aria-labelledby="page-title">
 <div class="introTitle"><h1 id="page-title">Dagens äventyr</h1><p class="eyebrow" id="date-label"></p></div>
 <div class="introControls">
-<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button><button id="undated" class="btn round" type="button" aria-label="Uppgifter utan datum" title="Uppgifter utan datum" aria-pressed="false">?</button></div>
+<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><label class="datebox"><span id="weekday" aria-hidden="true"></span><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"></label><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button><button id="undated" class="btn round" type="button" aria-label="Uppgifter utan datum" title="Uppgifter utan datum" aria-pressed="false">?</button></div>
 <div id="period-nav" class="daybar" hidden><button class="btn round" id="period-prev" type="button" aria-label="Föregående period">‹</button><input id="period-pick" class="text" aria-label="Välj period"><button class="btn round" id="period-next" type="button" aria-label="Nästa period">›</button><button id="period-now" class="btn quiet" type="button">Nu</button></div>
 <button id="github" class="btn" type="button" aria-haspopup="dialog">GitHub</button></div>
 </section>
@@ -432,7 +433,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   const unavailable=embedded&&bridgeConnected&&(!remote||(planning&&!bridgePlanning));ui.add.disabled=busy||unavailable;ui.draft.disabled=unavailable;
   const list=view();if(titleEdit&&!list.some(item=>item.id===titleEdit.id))titleEdit=null;
   const same=date===today(), done=list.filter(t=>t.done).length, pageMax=Math.max(0,Math.ceil(list.length/position.length)-1);
-  page=Math.max(0,Math.min(page,pageMax));ui.day.value=date;$('prev').disabled=!validDate(shifts(date,-1));$('next').disabled=!validDate(shifts(date,1));
+  page=Math.max(0,Math.min(page,pageMax));ui.day.value=date;$('weekday').textContent=['sö','må','ti','on','to','fr','lö'][asDate(date).getUTCDay()];$('prev').disabled=!validDate(shifts(date,-1));$('next').disabled=!validDate(shifts(date,1));
   $('date-label').textContent=targetLabel(here());$('page-title').textContent=scope==='undated'?'Uppgifter utan datum':planning?'Planera i '+(scope==='week'?'veckan':'månaden'):same?'Dagens äventyr':'Äventyr för dagen';
    $('quests-heading').textContent=scope==='undated'?'Min lista':planning?(scope==='week'?'Veckans uppgifter':'Månadens uppgifter'):'Dagens stopp';
    $('period-hint').hidden=!planning;$('period-hint').textContent=planning?(unavailable&&!bridgePlanning?'Öppna en ny version av Veckovyn för att använda planeringen.':'Ingen dag är bokad. Flytta en uppgift till en dag när du vill ha den på kartan.'):'';
