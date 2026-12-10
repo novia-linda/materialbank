@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-n0C6mbZ5ZoTnz3UT1s2LKwzgIKIr5AhuVGVMiAChevY='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-IwJFRnGI7GVzq6pKKutBS+z2btKhf/QGgaVYY4u+ark='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -35,6 +35,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 }
 .catchRow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.65rem 0;border-bottom:1px solid #dce3d6}.catchText{flex:1 1 16rem;min-width:0}.catchText input{box-sizing:border-box;width:100%}.catchActions{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.catchActions button{min-width:2rem;padding:.4rem}.catchText small{display:block}.catchTabs{display:flex;flex-wrap:wrap;gap:.4rem}#catch-panel{padding:1rem;margin-bottom:.75rem}
 .moveDateRow,.moveMonth,#move-offsets{display:flex;align-items:center;gap:4px}.moveDateRow input{flex:1}.moveMonth{justify-content:space-between}.moveGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px}.moveGrid span{font-size:.8rem;color:var(--muted)}.moveGrid .btn,#move-offsets .btn{min-width:0;padding:4px}.moveGrid [aria-pressed=true]{background:var(--forest);color:white}#move-offsets{flex-wrap:wrap;margin-top:4px}#move-offsets button{flex:1 0 28px}
+.taskWithPen{position:relative;flex:1;min-width:0}.taskWithPen>.taskButton,.taskWithPen>.plainTask{width:100%;padding-right:44px;box-sizing:border-box}.taskPen{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--forest);font-size:1.15rem}.taskPen:hover,.taskPen:focus-visible{background:var(--fern)}.taskEditor{flex:1;min-width:0;display:grid;gap:5px}.taskEditor input{width:100%;box-sizing:border-box}.taskEditorActions{display:flex;gap:5px}.taskEditor .error{color:#893727}
 </style>
 </head>
 <body><main>
@@ -383,6 +384,36 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   try{await perform(u.op,{...u.to,taskId:u.id,title:u.before,expectedTitle:u.after,expectedDone:u.op==='done',done:false,target:u.from});lastCatch=null;$('catch-status').textContent='Ändringen är ångrad.'}
   catch(e){$('catch-status').textContent=e.message}finally{setBusy(false);render()}
  };
+ let titleEdit=null;
+ function taskWithPen(control,item){
+  const wrap=el('div','taskWithPen'),pen=el('button','taskPen','✎');
+  pen.type='button';pen.title='Redigera uppgift';pen.setAttribute('aria-label','Redigera '+item.title);
+  pen.disabled=busy;pen.onclick=()=>{
+   if(busy)return;
+   titleEdit={id:item.id,from:here(),title:item.title,done:!!item.done,draft:item.title,error:''};
+   render();const input=ui.tasks.querySelector('.taskEditor input');input.focus();input.select();
+  };
+  wrap.append(control,pen);return wrap;
+ }
+ function taskEditor(item){
+  const edit=titleEdit,form=el('form','taskEditor'),input=el('input','text'),actions=el('div','taskEditorActions');
+  input.required=true;input.maxLength=140;input.value=edit.draft;input.disabled=busy;input.setAttribute('aria-label','Uppgiftstext');
+  input.oninput=()=>{edit.draft=input.value;input.setCustomValidity('')};
+  const save=el('button','btn primary','Spara'),cancel=el('button','btn quiet','Avbryt');save.type='submit';cancel.type='button';save.disabled=cancel.disabled=busy;
+  function finish(){titleEdit=null;render();Array.from(ui.tasks.querySelectorAll('.taskPen')).find(p=>p.closest('li').dataset.task===item.id)?.focus()}
+  cancel.onclick=()=>{if(!busy)finish()};input.onkeydown=e=>{if(e.key==='Escape'&&!busy){e.preventDefault();finish()}};
+  form.onsubmit=async e=>{
+   e.preventDefault();if(busy)return;
+   const title=input.value.trim();if(!title){input.setCustomValidity('Skriv en uppgiftstext.');input.reportValidity();return}
+   if(title===edit.title){finish();return}
+   setBusy(true);input.disabled=save.disabled=cancel.disabled=true;
+   try{await perform('rename',{taskId:edit.id,...edit.from,title,expectedTitle:edit.title,expectedDone:edit.done});setBusy(false);finish();notice('Uppgiftstexten är sparad.')}
+   catch(err){setBusy(false);edit.error=err.message;render()}
+  };
+  actions.append(save,cancel);form.append(input,actions);
+  if(edit.error){const error=el('p','error',edit.error);error.setAttribute('role','alert');form.append(error)}
+  return form;
+ }
  function render(){
   drawCatch();
   const planning=scope!=='day', plain=planning||listMode;syncPeriod();
@@ -390,7 +421,8 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   $('map-panel').hidden=plain;$('show-list').setAttribute('aria-pressed',String(listMode));$('show-map').setAttribute('aria-pressed',String(!listMode));
   $('show-map').hidden=false;ui.audio.hidden=plain;
   const unavailable=embedded&&bridgeConnected&&(!remote||(planning&&!bridgePlanning));ui.add.disabled=busy||unavailable;ui.draft.disabled=unavailable;
-  const list=view(), same=date===today(), done=list.filter(t=>t.done).length, pageMax=Math.max(0,Math.ceil(list.length/position.length)-1);
+  const list=view();if(titleEdit&&!list.some(item=>item.id===titleEdit.id))titleEdit=null;
+  const same=date===today(), done=list.filter(t=>t.done).length, pageMax=Math.max(0,Math.ceil(list.length/position.length)-1);
   page=Math.max(0,Math.min(page,pageMax));ui.day.value=date;$('prev').disabled=!validDate(shifts(date,-1));$('next').disabled=!validDate(shifts(date,1));
   $('date-label').textContent=targetLabel(here());$('page-title').textContent=planning?'Planera i '+(scope==='week'?'veckan':'månaden'):same?'Dagens äventyr':'Äventyr för dagen';
    $('quests-heading').textContent=planning?(scope==='week'?'Veckans uppgifter':'Månadens uppgifter'):'Dagens stopp';
@@ -408,17 +440,18 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
    b.setAttribute('aria-pressed',String(item.id===selected));place(b,position[i]);return b;
   }));
   ui.tasks.replaceChildren(...list.map((item,i)=>{
-   const li=el('li','taskLine');
+   const li=el('li','taskLine');li.dataset.task=item.id;
+   if(titleEdit?.id===item.id&&(plain||selected===item.id)){li.append(taskEditor(item));return li}
    if(plain){
     const label=el('label','plainTask'),check=el('input');check.type='checkbox';check.checked=!!item.done;check.disabled=busy||unavailable;
-    const title=el('span','taskName'+(item.done?' isChecked':''),item.title);label.append(check,title);li.append(label,moveButton(item));
+    const title=el('span','taskName'+(item.done?' isChecked':''),item.title);label.append(check,title);li.append(taskWithPen(label,item),moveButton(item));
     check.onchange=()=>saveDone(item,check.checked,true);return li;
    }
    const b=el('button','taskButton'+(item.done?' completed':''));
    b.type='button';b.dataset.id=item.id;b.setAttribute('aria-pressed',String(item.id===selected));
    const icon=el('span','taskIcon',item.done?'✓':i+1);icon.setAttribute('aria-hidden','true');
    b.append(icon,el('span','taskName',item.title));
-   if(item.done)b.setAttribute('aria-label',item.title+', klart');li.append(b,moveButton(item));return li;
+   if(item.done)b.setAttribute('aria-label',item.title+', klart');li.append(item.id===selected?taskWithPen(b,item):b,moveButton(item));return li;
   }));
   const index=t?list.indexOf(t):-1, onPage=shown.findIndex(x=>x.id===selected);
   place(ui.avatar,onPage>=0?position[onPage]:[.09,.84]);
@@ -433,7 +466,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   $('credential').hidden=!!remote;ui.key.required=!remote;ui.link.hidden=!!remote;ui.disconnect.hidden=!remote;ui.refresh.hidden=!remote;
  }
  function select(id,container){
-  const i=view().findIndex(t=>t.id===id);if(i<0)return;selected=id;page=Math.floor(i/position.length);render();animateHop();
+  const i=view().findIndex(t=>t.id===id);if(i<0)return;if(titleEdit?.id!==id)titleEdit=null;selected=id;page=Math.floor(i/position.length);render();animateHop();
   [...container.querySelectorAll('button')].find(b=>b.dataset.id===id)?.focus({preventScroll:true});
  }
  for(const container of [ui.pins,ui.tasks])container.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id,container)});
