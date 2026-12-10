@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-bCc+GHafWfAVcPHuxtI2fGJqjwr5kYrZb63hKWEt+2Y='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-VwHGC7XQ8QO2oWuvrDbA7D1Baz0Ds5OyWF7HcZRhJgw='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -112,7 +112,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <p id="move-task"></p>
 <div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
-<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka</small></div><p class="sub" id="move-label"></p></div>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <script>
 'use strict';
@@ -278,6 +278,12 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
    button.title=(n===7?'En kalendervecka':n===0?'Idag':n+' arbetsdagar')+' · '+dotted(target);button.setAttribute('aria-label',button.title);
    button.onclick=()=>{if(busy)return;setMoveInput(catchDate(key,today()));$('move-form').requestSubmit()};offsets.append(button);
   }
+  if(kind==='day'){
+   const button=el('button','btn','?');button.type='button';button.title='Flytta till Utan datum';
+   button.setAttribute('aria-label',button.title);
+   button.onclick=()=>{if(busy)return;$('move-scope').value='undated';setMoveInput(today());$('move-form').requestSubmit()};
+   offsets.append(button);
+  }
   previewMove();
  }
  function moveTarget(){
@@ -288,7 +294,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  $('move-date').oninput=()=>{const d=moveISO();if(validDate(d)){pickerMonth=d.slice(0,7)+'-01';if(!$('move-calendar').hidden)drawMonth()}previewMove()};
  $('move-close').onclick=()=>{if(!busy)$('move').close()};
  $('move').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
- $('move').addEventListener('close',()=>{moving=null;(moveInvoker?.isConnected?moveInvoker:$('scope-'+scope)).focus({preventScroll:true});moveInvoker=null});
+ $('move').addEventListener('close',()=>{moving=null;(moveInvoker?.isConnected?moveInvoker:$(scope==='undated'?'undated':'scope-'+scope)).focus({preventScroll:true});moveInvoker=null});
  async function perform(op,fields){return embedded&&bridgeConnected?request(op,fields):change(d=>planChange(d,{operation:op,...fields}));}
  $('move-form').onsubmit=async e=>{
   e.preventDefault();if(!moving||busy)return;
