@@ -1093,11 +1093,29 @@ if (embedded) {
       if (m.error) p.reject(Error(m.error));else p.resolve(m.value);
     }
   });
-  const reportHeight = () => post('height', {
-    height: Math.ceil(document.querySelector('main').getBoundingClientRect().height) + 2
-  });
-  new ResizeObserver(reportHeight).observe(document.querySelector('main'));
+  // Let Veckovyn own scrolling once the frame fits the complete list.
+  const main = document.querySelector('main');
+  const root = document.documentElement;
+  main.style.display = 'flow-root'; // include first/last child margins
+  let lastHeight = 0;
+  function reportHeight() {
+    const height = Math.ceil(Math.max(main.getBoundingClientRect().height, main.scrollHeight)) + 2;
+    const available = root.clientHeight;
+    if (!available || height <= 2) {
+      lastHeight = 0;
+      return;
+    }
+    // Keep a scrollable fallback if the host cannot resize the frame.
+    const overflow = available >= height - 2 ? 'hidden' : 'auto';
+    if (root.style.overflowY !== overflow) root.style.overflowY = overflow;
+    if (height !== lastHeight) {
+      lastHeight = height;
+      post('height', { height });
+    }
+  }
+  new ResizeObserver(reportHeight).observe(main);
   window.addEventListener('resize', reportHeight);
+  window.addEventListener('pageshow', reportHeight);
   post('ready');
   reportHeight();
 }
