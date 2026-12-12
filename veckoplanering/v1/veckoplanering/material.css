@@ -43,3 +43,29 @@
 .goldMaterial{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%}
 .matLinkEdit label.matWide{grid-column:1/-1}
 @media(max-width:500px){.matLinkEdit>label:nth-child(2){grid-column:1/-1;grid-row:2}.matLinkEdit>label:first-child{grid-row:1;grid-column:1}.matLinkEdit input[type=text]{grid-row:auto}}
+
+/* Körsbärsdalen — theme scoped to material surfaces */
+#inboxView,#materialDialog{--cherry-ink:#74334f;--cherry-soft:#fff0f3;--cherry-line:#e8cad5;--cherry-deep:#934662}
+#inboxView{background:#fffbfa;border-color:var(--cherry-line);padding:clamp(10px,2vw,20px)}
+.cherryHead{position:relative;border:1px solid var(--cherry-line);border-radius:16px;padding:16px;background:radial-gradient(ellipse at 95% 0%,#f7d9e4 0%,transparent 75%),linear-gradient(125deg,#fff5ef,#fce8ed);gap:14px}
+.cherryTitle{display:flex;gap:11px;align-items:center;min-width:0}
+.cherryBlossom{width:42px;height:42px;flex:none;color:#c77899;filter:drop-shadow(0 2px 2px #bd879b30)}
+#inboxView .cherryKicker{margin:0 0 3px;font-size:10px;font-weight:750;letter-spacing:.10em;color:#83526a}
+#inboxView #matHeading{font-size:clamp(1.5rem,3vw,2.1rem);color:#74334f;overflow-wrap:anywhere}
+.cherrySubtitle{margin:4px 0 0;color:#725365;font-size:13px}
+#inboxView .matTabs{gap:4px;margin:12px 0}
+#inboxView .matTabs button{color:#745166;border-radius:8px;border:1px solid transparent}
+#inboxView .matTabs button[aria-pressed=true],#inboxView .matPrimary,#materialDialog .matPrimary{color:#fff;background:var(--cherry-deep);border-color:var(--cherry-deep)}
+#inboxView :is(input,select),#materialDialog :is(input,textarea,select){border-color:var(--cherry-line)}
+#inboxView summary,#materialDialog h2{color:var(--cherry-ink)}
+#inboxView .matRow{background:#fff;border:1px solid #ecd5dd;border-radius:12px;padding:12px;margin:7px 0}
+#inboxView .matRow h3{color:#502d3c}
+#inboxView .matNext{color:#74334f;background:#fff0f3;border-radius:7px;padding:6px 9px}
+#inboxView .matNote,#materialDialog .matLinkEdit{background:#fff0f3}
+#inboxView .matSmall{color:#725d67}
+#modeInbox,#matCount{color:#74334f;background:#fff0f3;border-color:#e5bdce}
+.topActions .viewtabs #modeInbox[aria-pressed=true]{color:#fff;background:#934662;border-color:#934662}
+#matCount{background:#934662;color:#fff}
+#modeInbox[aria-pressed=true] #matCount{background:#fff;color:#74334f}
+@media(hover:hover){#inboxView .materialIcon:hover:not(.trash),#inboxView .matTabs button[aria-pressed=false]:hover{background:#fff0f3}}
+@media(max-width:500px){.cherryHead{padding:11px;gap:7px}.cherryTitle{gap:8px}.cherryBlossom{width:33px;height:33px}.cherrySubtitle{font-size:12px}#inboxView .matTabs button{padding:6px 9px;min-height:38px}#inboxView .matRow{padding:10px}}

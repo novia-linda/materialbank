@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-revision" content="inbox-1">
+<meta name="app-revision" content="cherry-1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
 <title>Veckovyn · Arbetsplanering</title>
@@ -16,11 +16,11 @@
 <h1 class="visuallyHidden">Veckovyn</h1>
 <section class="panel compactTop" aria-label="Vecka och anslutning">
 <div class="dateGroup" id="weekControls"><button id="prev" aria-label="Föregående vecka">‹</button><button id="weekPick" class="weekPick" aria-haspopup="dialog" aria-label="Välj vecka i kalendern">Välj vecka ▾</button><button id="next" aria-label="Nästa vecka">›</button></div>
-<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" aria-pressed="false">✦ Guldstigen</button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" aria-pressed="false">Inbox <span id="matCount"></span></button></nav>
+<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" aria-pressed="false">✦ Guldstigen</button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" aria-pressed="false">🌸 Körsbärsdalen <span id="matCount"></span></button></nav>
 </div>
 </section>
 <section id="inboxView" class="panel" hidden aria-labelledby="matHeading">
-<div class="matHead"><h2 id="matHeading">Material</h2><div class="matActions" id="matTop"><button class="matPrimary" id="matNew">＋ Ny post</button></div></div>
+<div class="matHead cherryHead"><div class="cherryTitle"><svg class="cherryBlossom" viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" opacity=".85"><ellipse cx="24" cy="13" rx="8" ry="12"/><ellipse cx="24" cy="13" rx="8" ry="12" transform="rotate(72 24 24)"/><ellipse cx="24" cy="13" rx="8" ry="12" transform="rotate(144 24 24)"/><ellipse cx="24" cy="13" rx="8" ry="12" transform="rotate(216 24 24)"/><ellipse cx="24" cy="13" rx="8" ry="12" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="4" fill="#f3c895"/></svg><div><p class="cherryKicker">DITT ARBETE MED AI</p><h2 id="matHeading">Körsbärsdalen</h2><p class="cherrySubtitle">Här samlas det vi skapar tillsammans.</p></div></div><div class="matActions" id="matTop"><button class="matPrimary" id="matNew">＋ Ny post</button></div></div>
 <nav id="matTabs" class="matTabs" aria-label="Materialvyer"></nav>
 <input type="search" id="matSearch" aria-label="Sök material" placeholder="Sök rubrik, kurs, anteckning eller länk …">
 <details id="matDetails"><summary id="matSummary">Filter</summary>
@@ -35,7 +35,7 @@
 <form id="matForm"><div class="matForm" id="matFields"></div><p role="alert" id="matError"></p>
 <div class="matFooter"><button type="button" id="matCancel">Avbryt</button><button type="submit" class="matPrimary" id="matSubmit">Spara</button></div></form>
 </dialog>
-<section id="empty" class="panel"><p id="emptyText">Anslut via GitHub för att visa din privata planering och Inbox. Nyckeln sparas bara i minnet i den här vyn.</p><button id="emptyLog" class="emptyLog" hidden>Logga tid / boka möte</button></section>
+<section id="empty" class="panel"><p id="emptyText">Anslut via GitHub för att visa din privata planering och Körsbärsdalen. Nyckeln sparas bara i minnet i den här vyn.</p><button id="emptyLog" class="emptyLog" hidden>Logga tid / boka möte</button></section>
 <p id="goldSync" class="goldSync" role="status"></p><section id="todoOnly" aria-label="Att göra den här veckan" hidden></section>
 <section id="goldView" aria-label="Guldstigen" hidden><iframe id="goldFrame" title="Guldstigen och att göra-listan" referrerpolicy="no-referrer"></iframe></section>
 <section id="plan" hidden aria-label="Veckoplan">

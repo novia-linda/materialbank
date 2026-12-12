@@ -12,7 +12,8 @@ export const locations = {
 };
 export const statuses = ['Utkast', 'Granska', 'Färdigt', 'Publicerat', 'Ersatt'];
 export const tabs = {
-  inbox: 'Inbox',
+  inbox: 'Nytt',
+  action: 'Åtgärd',
   recent: 'Senaste',
   all: 'Alla',
   star: 'Favoriter',
@@ -57,7 +58,7 @@ export function visible(items, q = {}, now = Date.now()) {
       date = localDate(x.created);
     if (x.deleted && now - Date.parse(x.deleted) >= 30 * day) return false;
     if (q.tab === 'trash' ? f !== 'trash' : f === 'trash') return false;
-    if (q.tab === 'star' ? !x.star : q.tab === 'recent' ? now - Date.parse(x.updated) > 7 * day : !['all', undefined].includes(q.tab) && f !== q.tab) return false;
+    if (q.tab === 'action' ? !x.next?.trim() || !['inbox','all'].includes(f) : q.tab === 'star' ? !x.star : q.tab === 'recent' ? now - Date.parse(x.updated) > 7 * day : !['all', undefined].includes(q.tab) && f !== q.tab) return false;
     if (q.from && date < q.from || q.to && date > q.to || q.site && !x.links.some(l => l.site === q.site)) return false;
     if (['course', 'term', 'kind', 'status', 'author'].some(k => q[k] && q[k] !== x[k])) return false;
     const s = [x.id, x.title, x.description, x.notes, x.next, x.course, x.term, x.kind, x.status, x.author, x.lesson, x.created, x.needed, ...x.links.flatMap(l => [l.site, l.label, l.url])].join(' ').toLowerCase();

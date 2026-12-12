@@ -132,7 +132,7 @@ function row(x) {
   }
   if (x.notes) copy.append(node('p', 'matSmall', 'Min anteckning · ' + x.notes));
   const task = state.todoDoc && [...state.todoDoc.tasks, ...(state.todoDoc.plannedTasks || [])].find(t => t.id === x.taskId);
-  copy.append(node('small', 'matSmall', [x.status, x.author, x.needed && 'Behövs ' + x.needed, f === 'later' && 'Visa igen ' + x.until, f === 'trash' && 'Raderad ' + localDate(x.deleted), x.taskId && 'Guldstigen · ' + (!task ? 'Länkad uppgift' : task.done ? 'Klar' : task.date || 'Utan datum'), x.revision && 'Version ' + x.revision].filter(Boolean).join(' · ')));
+  copy.append(node('small', 'matSmall', [f === 'inbox' && x.revision > 1 && 'Uppdaterad', x.status, x.author, x.needed && 'Behövs ' + x.needed, f === 'later' && 'Visa igen ' + x.until, f === 'trash' && 'Raderad ' + localDate(x.deleted), x.taskId && 'Guldstigen · ' + (!task ? 'Länkad uppgift' : task.done ? 'Klar' : task.date || 'Utan datum'), x.revision && 'Version ' + x.revision].filter(Boolean).join(' · ')));
   for (const l of x.links) links.append(linkIcon(l));
   const change = (patch, message) => save({
     base: x,
@@ -150,10 +150,10 @@ function row(x) {
     actions.append(star);
     if (!x.taskId) actions.append(action('gold', 'Flytta till Guldstigen', () => openDialog('plan', x, save)));
     if (f !== 'later') actions.append(action('later', 'Påminn mig senare', () => openDialog('later', x, save)));
-    if (f !== 'inbox') actions.append(action('restore', 'Till Inbox', () => change({
+    if (f !== 'inbox') actions.append(action('restore', 'Till Nytt', () => change({
       folder: 'inbox',
       until: ''
-    }, 'Tillbaka i Inbox.')));
+    }, 'Tillbaka under Nytt.')));
     if (f !== 'archive') actions.append(action('archive', 'Arkivera', () => change({
       folder: 'archive',
       until: ''
