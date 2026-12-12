@@ -1,0 +1,45 @@
+.materialIcon,.materialLink{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:#485950;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.materialIcon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.materialIcon.gold,.materialIcon.star[aria-pressed=true]{color:#98650d}
+.materialIcon.star[aria-pressed=true] svg{fill:#f4cd74}
+.materialLink{font:750 15px system-ui;background:#f0f1ee;border:1px solid #dfe4de;color:#26382d}
+.materialLink[data-site=Moodle]{color:#974609;background:#fff2df}
+.materialLink[data-site=SharePoint],.materialLink[data-site=OneDrive]{color:#086767;background:#e1f4ef}
+.materialLink[data-site^=GitHub]{background:#eee9f5;color:#4f3968}
+.materialTip{position:fixed;z-index:10000;max-width:min(260px,85vw);overflow-wrap:anywhere;pointer-events:none;background:#203d34;color:white;padding:6px 10px;border-radius:7px;font:13px/1.35 system-ui}
+@media(hover:hover){.materialIcon:hover,.materialLink:hover{background:#e2ede5}.materialIcon.trash:hover{background:#fcece8;color:#ad3122}}
+#inboxView{max-width:1070px;margin:12px auto}
+#inboxView h2,#materialDialog h2{margin:0;font:600 1.65rem Georgia,serif}
+.matLine,.matActions,.matLinks,.matTabs,.matHead{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.matHead,.matLine{justify-content:space-between}
+.matTabs{margin:12px 0;gap:4px}
+.matTabs button{color:#415449;background:transparent;padding:7px 11px;border:0;font-size:14px}
+.matTabs button[aria-pressed=true],.matPrimary{background:#285844;color:white;border:1px solid #285844}
+.matFilters,.matForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.matForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.matFilters label,.matForm label,.matField{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:600}
+.matWide{grid-column:1/-1}
+#inboxView :is(input,select),#materialDialog :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;background:#fff;border:1px solid #cdd7cf;border-radius:9px;color:#21392f;font:16px system-ui}
+#materialDialog textarea{resize:vertical;min-height:78px}
+#inboxView summary{cursor:pointer;padding:9px 0;color:#315d4d;font-weight:600}
+.matRow{padding:16px 4px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 16px;overflow-wrap:anywhere}
+.matCopy{grid-row:span 2}
+.matRow h3{margin:4px 0;font-size:17px}
+.matRow p{margin:4px 0;white-space:pre-line}
+.matSmall{color:#56665b;font-size:13px}
+.matLinks{justify-content:flex-end}
+.matActions{gap:2px;justify-content:flex-end}
+.matNext{color:#295d4b}
+#materialDialog{width:min(650px,95vw);max-height:90dvh;padding:18px;overflow:auto}
+.matLinkEdit{display:grid;grid-template-columns:1fr 1.5fr 40px;gap:5px;margin:8px 0;border-radius:10px;background:#f2f4ee;padding:8px}
+.matLinkEdit input[type=url]{grid-column:1/-1}
+.matFooter{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
+.matNote{display:flex;align-items:center;gap:8px;background:#edf3e9;padding:9px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}
+.matNote:empty{display:none}
+#matCount{background:#285844;color:white;border-radius:20px;padding:1px 6px;font-size:12px}
+#matCount:empty{display:none}
+@media(max-width:720px){.matRow{display:block}.matLinks,.matActions{justify-content:flex-start;margin-top:6px}.matActions{gap:3px}.matFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.matForm{grid-template-columns:minmax(0,1fr)}#inboxView{padding:10px}.matTabs{gap:0}.matTabs button{padding:8px}.matLinkEdit{grid-template-columns:minmax(0,1fr) 40px}.matLinkEdit input[type=text]{grid-column:1/-1;grid-row:2}.matLinkEdit button{grid-row:1;grid-column:2}}
+.taskLine:has(.goldMaterial){flex-wrap:wrap}
+.goldMaterial{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%}
+.matLinkEdit label.matWide{grid-column:1/-1}
+@media(max-width:500px){.matLinkEdit>label:nth-child(2){grid-column:1/-1;grid-row:2}.matLinkEdit>label:first-child{grid-row:1;grid-column:1}.matLinkEdit input[type=text]{grid-row:auto}}
