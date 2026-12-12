@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-revision" content="inbox-1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Veckovyn · Arbetsplanering</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./material.css">
+</head>
+<body>
+<main>
+
+<h1 class="visuallyHidden">Veckovyn</h1>
+<section class="panel compactTop" aria-label="Vecka och anslutning">
+<div class="dateGroup" id="weekControls"><button id="prev" aria-label="Föregående vecka">‹</button><button id="weekPick" class="weekPick" aria-haspopup="dialog" aria-label="Välj vecka i kalendern">Välj vecka ▾</button><button id="next" aria-label="Nästa vecka">›</button></div>
+<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" aria-pressed="false">✦ Guldstigen</button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" aria-pressed="false">Inbox <span id="matCount"></span></button></nav>
+</div>
+</section>
+<section id="inboxView" class="panel" hidden aria-labelledby="matHeading">
+<div class="matHead"><h2 id="matHeading">Material</h2><div class="matActions" id="matTop"><button class="matPrimary" id="matNew">＋ Ny post</button></div></div>
+<nav id="matTabs" class="matTabs" aria-label="Materialvyer"></nav>
+<input type="search" id="matSearch" aria-label="Sök material" placeholder="Sök rubrik, kurs, anteckning eller länk …">
+<details id="matDetails"><summary id="matSummary">Filter</summary>
+<div class="matFilters" id="matFilters"></div>
+<button id="matReset" type="button">Rensa sökning och filter</button></details>
+<div id="matNote" class="matNote" role="status"></div>
+<p class="matSmall" id="matInfo" aria-live="polite"></p>
+<div id="matResults"></div>
+</section>
+<dialog id="materialDialog" aria-labelledby="matTitle">
+<div class="matHead" id="matDialogTop"><h2 id="matTitle"></h2></div>
+<form id="matForm"><div class="matForm" id="matFields"></div><p role="alert" id="matError"></p>
+<div class="matFooter"><button type="button" id="matCancel">Avbryt</button><button type="submit" class="matPrimary" id="matSubmit">Spara</button></div></form>
+</dialog>
+<section id="empty" class="panel"><p id="emptyText">Anslut via GitHub för att visa din privata planering och Inbox. Nyckeln sparas bara i minnet i den här vyn.</p><button id="emptyLog" class="emptyLog" hidden>Logga tid / boka möte</button></section>
+<p id="goldSync" class="goldSync" role="status"></p><section id="todoOnly" aria-label="Att göra den här veckan" hidden></section>
+<section id="goldView" aria-label="Guldstigen" hidden><iframe id="goldFrame" title="Guldstigen och att göra-listan" referrerpolicy="no-referrer"></iframe></section>
+<section id="plan" hidden aria-label="Veckoplan">
+<div class="planbody"><div class="weekviews"><div id="weekgrid" class="weekgrid"></div><div id="list" class="list"></div></div><aside id="budget" class="panel budget" aria-label="Veckans Admin, Digimentor, planering och rättning"></aside></div>
+</section>
+<nav id="weekFooter" class="weekFooter" aria-label="Byt vecka i kalendern" hidden>
+<button id="lowerPrev" aria-label="Föregående vecka"><span class="edgeArrow" aria-hidden="true">←</span><span class="edgeLabel"> Föregående</span></button>
+<button id="lowerPick" class="weekPick" aria-haspopup="dialog" aria-label="Välj vecka i kalendern">Välj vecka ▾</button>
+<button id="lowerNext" aria-label="Nästa vecka"><span class="edgeLabel">Nästa </span><span class="edgeArrow" aria-hidden="true">→</span></button>
+</nav>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="weekExtras" aria-label="Veckosammanfattning och hjälp" hidden>
+<p id="subtitle">Läs och uppdatera din privata veckoplan.</p>
+<p id="summary" class="muted"></p><div id="stats" class="stats"></div><div id="legend" class="legend" aria-label="Teckenförklaring"></div>
+<div class="logbar"><button id="logOpen">Logga tid / boka möte</button><small class="desktop">Dra ett planeringsblock för att flytta det, eller dra i nederkanten för att ändra längden. Dra över tomma kvartar för att logga tid.</small><small class="mobile">Tryck på ett planeringsblock för att ändra dag, tid eller typ.</small></div>
+</section>
+<section id="tableView" class="panel" aria-labelledby="tableTitle" hidden>
+<div class="tableHeader"><div><h2 id="tableTitle">Kalenderregister</h2><p class="muted"><small>Bokningar, deadlines och egna arbetsblock från dina privata veckofiler.</small></p></div></div>
+<div class="filters">
+<label class="field">Kurs<select class="input" id="tableCourse"></select></label>
+<div class="field typeField"><span id="typeLabel">Typ</span><details id="tableType" class="typeMenu"><summary class="input" id="typeToggle" aria-labelledby="typeLabel typeSelected"><span id="typeSelected">Alla typer</span><span aria-hidden="true">▾</span></summary><div id="typeOptions" class="typeOptions" aria-label="Filtrera på en eller flera typer"></div></details></div>
+<label class="field searchField">Sök i titel, kurs eller lektions-ID<input class="input" id="tableSearch" type="search" autocomplete="off"></label>
+<label class="field">Från datum<input class="input" id="tableFrom" type="date"></label>
+<label class="field">Till datum<input class="input" id="tableTo" type="date"></label>
+</div>
+<div class="tableTools"><button id="clearFilter">Rensa filter</button><button id="moodleExport" class="primary" disabled>Exportera Moodle-etikett</button><small id="rowCount" aria-live="polite"></small></div>
+<p id="exportHint" class="muted"><small>Välj en kurs för att exportera dess lektioner, tentor eller deadlines.</small></p>
+<label class="mobileOrder">Sortera <select id="mobileSort" class="input">
+<option value="date:1">Datum, tidigast först</option><option value="date:-1">Datum, senast först</option>
+<option value="time:1">Klockslag, stigande</option><option value="time:-1">Klockslag, fallande</option><option value="title:1">Aktivitet, A–Ö</option><option value="title:-1">Aktivitet, Ö–A</option><option value="course:1">Kurs, A–Ö</option><option value="course:-1">Kurs, Ö–A</option><option value="type:1">Typ, A–Ö</option><option value="type:-1">Typ, Ö–A</option><option value="lessonId:1">Lektions-ID, stigande</option><option value="lessonId:-1">Lektions-ID, fallande</option>
+</select></label>
+<div id="registerCards" class="mobileRegister" aria-label="Kalenderrader"></div>
+<div class="tableScroller" tabindex="0" aria-label="Filtrerbara kalenderrader">
+<table class="regTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+</section>
+<section id="gradeView" class="panel" aria-labelledby="gradeTitle" hidden>
+<div class="gradeHead"><h2 id="gradeTitle">Rättning</h2><p class="muted">Följ rättningen av inlämningar och tentor.</p></div>
+<div class="gradeFilters">
+<label class="field">Kurs<select id="gradeCourse" class="input"><option value="">Alla kurser</option></select></label>
+<label class="field">Datum<select id="gradeWhen" class="input"><option value="past" selected>Passerade</option><option value="next">Alla kommande</option><option value="fortnight">Inom två veckor</option><option value="month">Inom en månad</option><option value="">Alla datum</option></select></label>
+<label class="field">Typ<select id="gradeKind" class="input"><option value="">Inlämningar och tentor</option><option value="deadline">Inlämningar</option><option value="exam">Tentor</option></select></label>
+<label class="field">Status<select id="gradeFilter" class="input"><option value="open" selected>Inte klarmarkerade</option><option value="done">Färdigrättade</option><option value="">Alla statusar</option></select></label>
+</div>
+<small id="gradeCount" role="status"></small><div id="gradeResults" class="gradeResults"></div>
+</section>
+</main>
+<dialog id="gradeDialog" aria-labelledby="gradeDialogTitle">
+<button type="button" class="close" id="gradeClose" aria-label="Stäng">×</button>
+<h2 id="gradeDialogTitle"></h2><p class="muted" id="gradeDate"></p>
+<form id="gradeForm">
+<div class="gradeInputs">
+<label class="field">I gruppen<input id="gradeGroup" class="input" type="number" inputmode="numeric" min="0" max="9999" step="1"></label>
+<label class="field">Inlämnade<input id="gradeSubmitted" class="input" type="number" inputmode="numeric" min="0" max="9999" step="1"></label>
+<label class="field">Rättade<input id="gradeMarked" class="input" type="number" inputmode="numeric" min="0" max="9999" step="1"></label>
+</div>
+<label class="field">Färdigt<select id="gradeEstimate" class="input"><option value="">Räkna från antal</option><option value="0">Ca 0 %</option><option value="25">Ca 25 %</option><option value="50">Ca 50 %</option><option value="75">Ca 75 %</option><option value="100">Ca 100 %</option></select></label>
+<label class="check"><input id="gradeDone" type="checkbox"> Markera som färdigrättad i båda vyerna</label>
+<fieldset class="gradeSchedule">
+<legend>Planera rättning</legend>
+<div class="gradeScheduleFields">
+<label class="field">Datum<input id="gradePlanDate" class="input" type="date" min="2000-01-01" max="2099-12-31"></label>
+<label class="field">Tid (valfritt)<input id="gradePlanTime" class="input" type="time"></label>
+</div>
+<small>Sparas som en uppgift på Guldstigen. Rensa datumet för att ta bort uppgiften där.</small>
+<button id="gradePlanClear" type="button">Ta bort planering</button>
+</fieldset>
+<label class="field">Kommentar på gruppnivå<textarea id="gradeNote" maxlength="600" rows="2" placeholder="T.ex. inväntar åtkomst till två inlämningar"></textarea></label>
+<small>Undvik namn, initialer och andra uppgifter som kan identifiera studerande.</small>
+<p id="gradeMessage" role="status"></p>
+<div class="actions"><button class="primary" id="gradeSave" type="submit">Spara</button></div>
+</form>
+</dialog>
+
+<dialog id="quickTodo" aria-labelledby="quickTodoTitle">
+<button id="quickTodoClose" type="button" class="close" aria-label="Stäng uppgiften">×</button>
+<h2 id="quickTodoTitle">Ny uppgift</h2>
+<p class="muted" id="quickTodoDate"></p>
+<form id="quickTodoForm"><label class="field">Vad vill du göra?<input id="quickTodoText" class="input" type="text" maxlength="140" autocomplete="off" required></label>
+<p id="quickTodoMessage" role="status"></p><div class="actions"><button class="primary" type="submit" id="quickTodoSave">Lägg till uppgift</button></div></form>
+</dialog>
+<dialog id="detail" aria-labelledby="blockTitle">
+<button class="close" id="close" aria-label="Stäng">×</button>
+<span id="blockTag" class="tag"></span><h2 id="blockTitle"></h2>
+<p class="muted" id="blockTime"></p><p id="blockInfo"></p><a id="blockLink" hidden target="_blank" rel="noopener noreferrer">Öppna underlag ↗</a>
+<div id="editor"><div id="planEditor" class="logFields" hidden>
+<label class="field wide">Typ<select class="input" id="editKind"><option value="plan">✎ Planering</option><option value="grading">☑ Rättning</option></select></label>
+<label class="field wide">Dag<select class="input" id="editDay"></select></label>
+<label class="field">Från<select class="input" id="editStart"></select></label>
+<label class="field">Till<select class="input" id="editEnd"></select></label>
+</div><label class="check"><input id="done" type="checkbox"> Markera som gjord</label>
+<label class="field">Egen kommentar<textarea id="comment" maxlength="4000" placeholder="Skriv en anteckning …"></textarea></label>
+<fieldset class="taskEditor" id="blockTasks" hidden><legend>Uppgifter i blocket</legend><p>Du kan bocka av även nya uppgifter här. Nya rader sparas när du trycker på Spara i GitHub.</p><div id="attachedNow"></div><div id="editTaskRows" class="taskInputs"></div><button id="editTaskPlus" class="taskPlus" type="button">＋ Lägg till uppgift</button></fieldset>
+<p id="editMessage" role="status" aria-live="polite"></p>
+<div class="actions"><button id="save" class="primary">Spara i Testdata</button></div></div>
+</dialog>
+<dialog id="logDialog" aria-labelledby="logTitle">
+<button class="close" id="logClose" aria-label="Stäng tidslogg">×</button>
+<div id="logTitle" role="group" aria-label="Typ av kalenderblock" class="entryModes"><button type="button" id="timeMode" aria-pressed="true">Logga tid</button><button type="button" id="meetingMode" aria-pressed="false">Boka möte</button></div>
+<form id="logForm"><div class="logFields">
+<label class="field wide">Dag<select class="input" id="logDay"></select></label>
+<label class="field">Från<select class="input" id="logStart"></select></label>
+<label class="field">Till<select class="input" id="logEnd"></select></label>
+<label class="field wide" id="timeCategory">Kategori<select class="input" id="logType"><option value="admin">Admin</option><option value="digi">Digimentor</option><option value="course">Kursarbete</option></select></label>
+<label class="field wide" hidden id="meetingNameField">Mötets rubrik<input class="input" id="meetingName" maxlength="160" placeholder="Till exempel Renoveraren kommer"></label>
+<label class="field wide" hidden id="meetingCategoryField">Kategori<select class="input" id="meetingCategory"></select></label>
+<div id="courseFields" class="wide logFields" hidden>
+<label class="field wide">Kurs<select class="input" id="logCourse"></select><small class="courseNote" id="courseNote" aria-live="polite"></small></label>
+<label class="field wide" id="customCourseField" hidden>Kursnamn<input id="customCourse" class="input" type="text" maxlength="120" autocomplete="off"></label>
+<label class="field wide">Arbete<select class="input" id="logWork"><option value="plan">Planering</option><option value="grading">Rättning</option></select></label></div>
+<label class="field wide">Kommentar (valfri)<textarea id="logComment" maxlength="4000"></textarea></label>
+<fieldset class="taskEditor"><legend>Uppgifter i blocket</legend><p>Valfritt. Lägg till och bocka av flera uppgifter. De sparas på vald dag i Guldstigen.</p><div id="logTaskRows" class="taskInputs"></div><button id="logTaskPlus" class="taskPlus" type="button">＋ Lägg till uppgift</button></fieldset>
+</div><p id="logMessage" class="warning" role="status" aria-live="polite"></p>
+<div class="actions"><button id="logSave" type="submit" class="primary">Spara i Testdata</button></div>
+</form></dialog>
+<dialog id="moodleDialog" aria-labelledby="moodleTitle">
+<button id="closeMoodle" class="close" aria-label="Stäng Moodle-export">×</button>
+<h2 id="moodleTitle">Moodle-etikett</h2>
+<p class="muted">Granska och avmarkera rader som inte ska visas för studerande. Privata kommentarer och Notion-länkar ingår inte.</p>
+<label class="field">Rubrik för etiketten<input class="input" id="exportTitle" maxlength="160"></label>
+<div id="exportList" aria-label="Rader att exportera"></div>
+<label class="field">HTML för Moodle<textarea id="exportCode" readonly></textarea></label>
+<p id="exportNotice" role="status" aria-live="polite"></p>
+<div class="actions"><button id="downloadMoodle">Ladda ner HTML</button><button class="primary" id="copyMoodle">Kopiera HTML</button></div>
+</dialog>
+<dialog id="calendarDialog" aria-labelledby="calendarTitle">
+<button class="close" id="closeCalendar" aria-label="Stäng kalender">×</button>
+<h2 id="calendarTitle">Välj vecka</h2>
+<div class="calendarHead"><button id="prevMonth" aria-label="Föregående månad">‹</button><strong id="monthHeading" aria-live="polite"></strong><button id="nextMonth" aria-label="Nästa månad">›</button></div>
+<table class="monthGrid" aria-label="Datum och ISO-veckonummer"><thead><tr><th scope="col">V.</th><th scope="col">Mån</th><th scope="col">Tis</th><th scope="col">Ons</th><th scope="col">Tor</th><th scope="col">Fre</th><th scope="col">Lör</th><th scope="col">Sön</th></tr></thead><tbody id="monthDays"></tbody></table>
+<div class="calendarManual"><label class="field"><small>Eller skriv vecka</small><input id="week" class="input" aria-label="Vecka, exempel 2027-W02" maxlength="8" spellcheck="false"></label><button id="show">Visa vecka</button><button class="today" id="weekToday">I dag</button></div>
+<p id="calendarNotice" class="warning" role="status"></p>
+</dialog>
+<dialog id="githubDialog" aria-labelledby="githubTitle">
+<button class="close" id="closeGithub" aria-label="Stäng GitHub-panel">×</button>
+<h2 id="githubTitle">GitHub-anslutning</h2>
+<form class="keyline" id="connect" autocomplete="off">
+<label>Privat GitHub-nyckel (PAT)<input id="token" type="password" class="input" autocomplete="off" spellcheck="false" required></label>
+<button type="submit" class="primary">Anslut</button>
+</form>
+<div id="connected" class="keyline" hidden><button id="reload">Hämta senaste</button><button id="disconnect">Koppla från</button></div>
+<p id="githubMessage" class="muted" role="status" aria-live="polite"></p>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,0 +1,32 @@
+# Veckovyn med privat Inbox
+
+Huvudsidan startar i den tidigare Veckovyn. Växeln laddar v1/veckoplanering som en separat sida. Varje vy ansluts separat till samma privata datalager. Ingen nyckel skickas mellan vyerna. Koppla från i båda eller ladda om hela sidan för att avsluta båda anslutningarna. Vid visningsbyte läses aktuell vy om när den är ansluten. Använd aldrig testlagret med privata användaruppgifter.
+
+## Struktur
+
+| Del | Ansvar |
+|---|---|
+| app.js, state.js, view.js, navigation.js | Start, sessionsdata, visning och byte av flik. Startkoden kopplar ihop funktioner som annars skulle behöva importera varandra. |
+| core/dates.js, core/tasks.js | Gemensamma datumregler, validering och ändring av uppgifter. Används även av fristående Guldstigen. |
+| core/github.js, storage.js | Nätverk, kontroll av datalager, teckenkodning, versionskontroll och gemensam uppdatering av flera filer respektive veckospecifik lagring. |
+| core/grading.js, grading.js | Rättningsregler respektive gränssnitt och sparflöde. |
+| week.js, month.js, calendar.js | Vecka, månadsväljare och kalenderregister. |
+| placement.js, gestures.js, editor.js | Tidskontroller, dra och flytta samt redigering. |
+| timelog.js, courses.js, moodle.js | Tidslogg och möten, kursval samt Moodle-export. |
+| gold.js, ../guldstigen/app.js | Veckovyn hanterar inbäddade ändringar via meddelanden. Fristående Guldstigen använder samma uppgiftsregler. |
+| ui.js och respektive styles.css | Gemensamma visningsfunktioner i Veckovyn och separata stilmallar för apparna. |
+
+Veckofilerna följer schemaVersion 1 i veckoplanering/veckor. Guldstigens uppgifter.json version 1 har tasks för dagar och plannedTasks för vecka, månad och utan datum. Ett ID får förekomma en gång totalt. Omplanering från rättningsfliken slår nu upp planTaskId i båda listorna, återanvänder ID och bevarar status samt extra fält. Ingen automatisk rensning av äldre dubbletter görs.
+
+
+## Inbox
+
+- core/material.js validerar version 1 med items, stabilt id, created och updated i ISO-format. folder anger inbox, all, later eller archive. deleted har företräde. Efter 30 dagar döljs posten och tas bort ur registret vid nästa skrivning. Original och fristående uppgifter berörs inte.
+- core/register.js läser samma version för material och uppgifter. En överföring skriver båda i samma commit. Ett taskId följer materialet och materialLinks följer uppgiften. Uppgiftens text och datum ägs därefter av Guldstigen.
+- inbox.js visar posterna, material-dialog.js hanterar formulär och material-icons.js sköter länkar, tillgängliga namn och hjälptexter.
+
+Registret ligger i det privata datalagret i veckoplanering/inbox/material.json. Uppgifter använder befintliga guldstigen/uppgifter.json. Nya poster får eget ID och ISO-tider. Håll registerfilen under 980 000 byte. Planera uppdelning i årsfiler innan den gränsen nås. Lagring av kasserade poster omfattar även versionshistoriken hos GitHub.
+
+## Kontroller
+
+Kör node --test veckoplanering/tests/*.test.mjs från v1 med Node 24. Använd isolerade data i tester. Webbläsartester för den tidigare demon hör till utvecklingsgrenen. Kontrollera alltid växeln och exakt startfil för produktionsmiljön. Återställ den tidigare växeln med en riktad ändring av huvudsidan om en ny version behöver tas ur drift. Ändra inga privata data vid återställning.
