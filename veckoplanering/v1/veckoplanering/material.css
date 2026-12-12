@@ -116,3 +116,17 @@
   #inboxView #matTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   #inboxView #matHeading{font-size:1.03rem}
 }
+
+.matRow > .matDisclosure {display:none}
+@media(max-width:720px){
+  #inboxView #matResults:has(.matDisclosure){background:white;border-radius:10px;padding:0 8px;display:block}
+  #inboxView .matRow:has(.matDisclosure){border:0;border-bottom:1px solid #eadce1;border-radius:0;padding:9px 5px;margin:0;box-shadow:none;background:transparent}
+  #inboxView .matRow:last-child{border-bottom:0}
+  #inboxView .matDisclosure{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:transparent;border:0;padding:0 4px;color:#502d3c;text-align:left;font:690 16px/1.35 system-ui;overflow-wrap:anywhere;box-shadow:none}
+  .matDisclosure::after{content:"";flex:none;width:8px;height:8px;margin:0 5px 4px;border:solid #786972;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+  .matOpen .matDisclosure::after{transform:rotate(225deg);margin-top:8px}
+  #inboxView .matDisclosure ~ .matCopy > h3,
+  #inboxView .matRow:not(.matOpen) > .matDisclosure ~ *{display:none}
+  #inboxView .matDisclosure ~ * .materialLink{width:44px;height:44px;border:0;border-radius:50%;background:radial-gradient(circle,#e9ece8 12.5px,transparent 13px);color:#485950;font:740 13px/1 system-ui}
+  #inboxView .matDisclosure ~ .matLinks{gap:0}
+}
