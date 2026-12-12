@@ -1,6 +1,6 @@
 import { $, node } from './ui.js';
 import { action } from './material-icons.js';
-import { localDate, locations, statuses, checkLink } from './core/material.js';
+import { localDate, locations, statuses, checkLink } from './core/material.js?v=cherry-2';
 import { weekStart } from './core/dates.js';
 export function control(parent, name, value = '', type = 'text', options = []) {
   const label = node('label', '', name);

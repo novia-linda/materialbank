@@ -1,5 +1,5 @@
 import { api, repo, taskPath, commitFiles, verifyPrivate, decodeFile, retrieve, shaOK } from './github.js';
-import { validate, update } from './material.js';
+import { validate, update } from './material.js?v=cherry-2';
 const file = 'veckoplanering/inbox/material.json';
 export async function readRegister(key, ref = 'main') {
   const data = await api(repo + '/contents/' + file + '?ref=' + ref, key);

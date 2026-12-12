@@ -1,9 +1,9 @@
 import { state } from './state.js';
 import { $, node, lock } from './ui.js';
-import { folder, visible, tabs, localDate } from './core/material.js';
-import { readRegister, saveMaterial } from './core/register.js';
+import { folder, visible, tabs, localDate } from './core/material.js?v=cherry-2';
+import { readRegister, saveMaterial } from './core/register.js?v=cherry-2';
 import { goldSnapshot, paintTodo } from './gold.js';
-import { openDialog, control } from './material-dialog.js';
+import { openDialog, control } from './material-dialog.js?v=cherry-2';
 import { action, linkIcon } from './material-icons.js';
 let items = [],
   tab = 'inbox',
