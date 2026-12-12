@@ -173,7 +173,13 @@ function row(x) {
       $('matNote').append(undo);
     }));
   }
-  r.append(copy, links, actions);
+  const toggle = node('button', 'matDisclosure', x.title);
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.onclick = () => {
+    toggle.setAttribute('aria-expanded', String(r.classList.toggle('matOpen')));
+  };
+  r.append(toggle, copy, links, actions);
   return r;
 }
 export function initInbox() {
