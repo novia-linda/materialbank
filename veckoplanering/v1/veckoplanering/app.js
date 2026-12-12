@@ -24,6 +24,15 @@ initGrading({ buildFilters, renderTable });
 initMonth();
 initMoodle();
 initNavigation();
+// Keep the keyboard and reading order aligned with the visible navigation.
+const compactNav = matchMedia('(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px)');
+function arrangeViewTabs() {
+  const gold = $('modeGold');
+  const before = $(compactNav.matches ? 'modeInbox' : 'modeGrade');
+  if (gold.nextElementSibling !== before) before.parentElement.insertBefore(gold, before);
+}
+arrangeViewTabs();
+compactNav.addEventListener('change', arrangeViewTabs);
 initTimelog();
 const requested = parseWeek(new URL(location.href).searchParams.get('week') || '');
 state.current = requested?.key || calendarWeek(+today);

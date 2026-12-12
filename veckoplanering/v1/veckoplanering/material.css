@@ -71,3 +71,20 @@
 #modeInbox:has(#matCount:not(:empty)) .cherryTabFlower{transform:translate(-3px,2px)}
 @media(hover:hover){#inboxView .materialIcon:hover:not(.trash),#inboxView .matTabs button[aria-pressed=false]:hover{background:#fff0f3}}
 @media(max-width:500px){.cherryHead{padding:11px;gap:7px}.cherryTitle{gap:8px}.cherryBlossom{width:33px;height:33px}.cherrySubtitle{font-size:12px}#inboxView .matTabs button{padding:6px 9px;min-height:38px}#inboxView .matRow{padding:10px}}
+
+/* Compact mobile navigation: keep desktop label and DOM order at desktop widths. */
+.goldTabPaw{display:none}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+  .compactTop .topActions{width:100%;margin-left:0}
+  .topActions .viewtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px 44px;gap:4px;width:100%;flex:1 1 100%;min-width:0;align-items:stretch}
+  .topActions .viewtabs button{box-sizing:border-box;min-width:0;min-height:44px;padding:5px 3px;white-space:nowrap;overflow-wrap:normal}
+  .topActions .viewtabs :is(#modeGold,#modeInbox){width:44px;min-width:44px;min-height:44px;padding:0;line-height:1}
+  .goldTabLabel{display:none}
+  .goldTabPaw{display:inline-block;font-size:19px;line-height:1}
+}
+@media(max-width:350px){
+  .topActions .viewtabs button{font-size:.74rem}
+}
+@media(max-width:300px){
+  .topActions .viewtabs button{white-space:normal;overflow-wrap:anywhere}
+}

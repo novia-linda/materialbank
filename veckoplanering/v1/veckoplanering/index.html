@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-revision" content="cherry-2">
+<meta name="app-revision" content="mobile-nav-1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="stylesheet" href="./styles.css?v=cherry-2">
-<link rel="stylesheet" href="./material.css?v=cherry-2">
+<link rel="stylesheet" href="./material.css?v=mobile-nav-1">
 </head>
 <body>
 <main>
@@ -16,7 +16,7 @@
 <h1 class="visuallyHidden">Veckovyn</h1>
 <section class="panel compactTop" aria-label="Vecka och anslutning">
 <div class="dateGroup" id="weekControls"><button id="prev" aria-label="Föregående vecka">‹</button><button id="weekPick" class="weekPick" aria-haspopup="dialog" aria-label="Välj vecka i kalendern">Välj vecka ▾</button><button id="next" aria-label="Nästa vecka">›</button></div>
-<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" aria-pressed="false">✦ Guldstigen</button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" type="button" aria-label="Körsbärsdalen" title="Körsbärsdalen" aria-pressed="false"><span class="cherryTabFlower" aria-hidden="true">🌸</span><span id="matCount"></span></button></nav>
+<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" type="button" aria-label="Guldstigen" title="Guldstigen" aria-pressed="false"><span class="goldTabLabel" aria-hidden="true">✦ Guldstigen</span><span class="goldTabPaw" aria-hidden="true">🐾</span></button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" type="button" aria-label="Körsbärsdalen" title="Körsbärsdalen" aria-pressed="false"><span class="cherryTabFlower" aria-hidden="true">🌸</span><span id="matCount"></span></button></nav>
 </div>
 </section>
 <section id="inboxView" class="panel" hidden aria-labelledby="matHeading">
@@ -179,5 +179,5 @@
 <p id="githubMessage" class="muted" role="status" aria-live="polite"></p>
 </dialog>
 
-<script type="module" src="./app.js?v=cherry-2"></script>
+<script type="module" src="./app.js?v=mobile-nav-1"></script>
 </body></html>
