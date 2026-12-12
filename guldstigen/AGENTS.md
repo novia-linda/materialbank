@@ -1,0 +1,1 @@
+Läs ../veckoplanering/README.md och följ ../veckoplanering/AGENTS.md för den gemensamma koden. Testa både fristående och inbäddad vy. Behåll kontroll av avsändare och ursprung i kommunikationen mellan vyerna.

@@ -1,0 +1,156 @@
+import fixture from './fixture.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// Minimal elements for module startup and event wiring. No layout or browser APIs tested.
+class Element {
+  children = [];
+  value = '';
+  dataset = {};
+  handlers = {};
+  parentElement = {};
+  attributes = {};
+  style = {
+    setProperty() {},
+    removeProperty() {}
+  };
+  classList = {
+    add() {},
+    remove() {},
+    toggle() {},
+    contains() {
+      return false;
+    }
+  };
+  addEventListener(event, fn) {
+    this.handlers[event] = fn;
+  }
+  append(...nodes) {
+    this.children.push(...nodes);
+  }
+  replaceChildren(...nodes) {
+    this.children = nodes;
+  }
+  setAttribute(k, v) {
+    this.attributes[k] = v;
+  }
+  hasAttribute(k) {
+    return k in this.attributes;
+  }
+  removeAttribute(k) {
+    delete this.attributes[k];
+  }
+  closest() {
+    return new Element();
+  }
+  querySelector() {
+    return new Element();
+  }
+  querySelectorAll() {
+    return [];
+  }
+  showModal() {
+    this.open = true;
+  }
+  close() {
+    this.open = false;
+  }
+  get options() {
+    return this.children;
+  }
+  get selectedOptions() {
+    return this.children.filter(n => n.value === this.value);
+  }
+  focus() {}
+}
+function mount(name) {
+  const html = readFileSync(new URL('../../' + name + '/index.html', import.meta.url), 'utf8');
+  const entries = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), m => [m[1], new Element()]));
+  const get = id => {
+    assert.ok(entries.has(id), 'Unknown element ' + id);
+    return entries.get(id);
+  };
+  if (name === 'guldstigen') get('add-btn').form = get('add-form');
+  globalThis.document = Object.assign(new Element(), {
+    documentElement: new Element(),
+    body: new Element(),
+    getElementById: get,
+    createElement: () => new Element(),
+    createElementNS: () => new Element()
+  });
+  globalThis.location = new URL('http://localhost/' + name + '/?week=2026-W51');
+  globalThis.window = globalThis.parent = new Element();
+  globalThis.matchMedia = () => ({
+    matches: false
+  });
+  globalThis.requestAnimationFrame = () => {};
+  globalThis.fetch = () => {
+    throw Error('Unexpected request');
+  };
+  return get;
+}
+test('Veckovyn starts and changes views with a sample week', async () => {
+  const get = mount('veckoplanering');
+  await import('../app.js');
+  const {
+    state
+  } = await import('../state.js');
+  assert.equal(get('week').value, '2026-W51');
+  get('weekPick').onclick();
+  assert.ok(get('calendarDialog').open);
+  get('closeCalendar').onclick();
+  get('modeGold').onclick();
+  assert.equal(get('goldView').hidden, false);
+  get('modeWeek').onclick();
+  assert.equal(get('goldView').hidden, true);
+  state.token = 'dummy';
+  const {
+    week,
+    todo,
+    request
+  } = fixture();
+  (await import('../core/github.js')).useTestData(request);
+  await (await import('../navigation.js')).load();
+  assert.equal(state.data.blocks.length, 1);
+  get('logOpen').onclick();
+  get('meetingMode').onclick();
+  assert.equal(get('meetingCategoryField').hidden, false);
+  get('meetingName').value = 'Möte';
+  get('logDay').value = '2026-12-15';
+  await get('logForm').handlers.submit({
+    preventDefault() {}
+  });
+  assert.equal(week.blocks.length, 2, get('logMessage').textContent);
+  await get('modeTable').onclick();
+  assert.equal(get('tableView').hidden, false);
+  get('tableCourse').value = 'TEST';
+  get('tableCourse').handlers.input();
+  get('moodleExport').onclick();
+  assert.match(get('exportCode').value, /Provexempel/);
+  get('modeGrade').onclick();
+  assert.equal(get('gradeView').hidden, false);
+  get('gradeResults').children[0].children[0].onclick();
+  get('gradePlanDate').value = '2026-12-15';
+  await get('gradeForm').handlers.submit({
+    preventDefault() {}
+  });
+  assert.equal(todo.tasks.length, 1, get('gradeMessage').textContent);
+  assert.equal(todo.tasks[0].id, 'one');
+  assert.equal(todo.plannedTasks.length, 0);
+  assert.equal(week.blocks[0].grading.planDate, '2026-12-15');
+  get('disconnect').onclick();
+  assert.equal(state.token, '');
+  assert.equal(state.data, null);
+});
+test('Guldstigen starts in demo mode and accepts undated tasks', async () => {
+  const get = mount('guldstigen');
+  await import('../../guldstigen/app.js');
+  get('undated').onclick();
+  assert.equal(get('page-title').textContent, 'Uppgifter utan datum');
+  get('new-task').value = 'Test';
+  await get('add-form').handlers.submit({
+    preventDefault() {}
+  });
+  assert.match(get('progress-summary').textContent, /0 av 1/);
+});
