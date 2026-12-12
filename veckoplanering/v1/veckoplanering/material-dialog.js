@@ -62,7 +62,7 @@ function editFields(p, x) {
   data.status = control(p, 'Materialstatus', x.status, 'select', statuses);
   data.needed = control(p, 'Behövs senast', x.needed, 'date');
   data.author = control(p, 'Skapad av', x.author);
-  data.folder = control(p, 'Placera i', x.folder, 'select', [['inbox', 'Inbox · behöver åtgärd'], ['all', 'Enbart historik'], ['archive', 'Arkiv'], ...(x.folder === 'later' ? [['later', 'Senare']] : [])]);
+  data.folder = control(p, 'Placera i', x.folder, 'select', [['inbox', 'Nytt · okvitterat'], ['all', 'Enbart historik'], ['archive', 'Arkiv'], ...(x.folder === 'later' ? [['later', 'Senare']] : [])]);
   for (const [key, name] of Object.entries({
     description: 'Beskrivning',
     next: 'Nästa arbetsmoment',
@@ -117,7 +117,7 @@ function planFields(p, x) {
 }
 function snoozeFields(p) {
   const tomorrow = localDate(Date.parse(localDate() + 'T12:00Z') + 86400000);
-  const date = control(p, 'Visa åter i Inboxen', tomorrow, 'date');
+  const date = control(p, 'Visa åter under Nytt', tomorrow, 'date');
   date.min = tomorrow;
   date.required = true;
   return () => ({
