@@ -9,6 +9,25 @@
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="stylesheet" href="./styles.css?v=cherry-2">
 <link rel="stylesheet" href="./material.css?v=cherry-compact-1">
+<style>
+.topActions .mobileGlyph{display:none}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+ .compactTop .topActions{--menuGap:clamp(3px,calc(7vw - 19.4px),8px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--menuGap);box-sizing:border-box;padding:4px;background:#f8f8f3;border:1px solid #dce1d7;border-radius:15px}
+ .compactTop .topActions .viewtabs{grid-column:2/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--menuGap);width:100%;margin:0;padding:0}
+ .compactTop .topActions .viewtabs #modeGold{order:1}
+ .compactTop .topActions .viewtabs #modeInbox{order:2}
+ .compactTop .topActions #githubOpen,.compactTop .topActions .viewtabs button[id][aria-pressed]{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;width:100%;height:44px;padding:0;border:1px solid #d2dbcf;border-radius:15px;background:#fffefa;color:#365342;box-shadow:none}
+ .compactTop .topActions .viewtabs button[id][aria-pressed=true]{border-color:#bbccbd;box-shadow:inset -2px -3px 0 #365342}
+ .topActions .menuText{display:none}
+ .topActions .mobileGlyph{display:block;font:750 16px system-ui}
+ .topActions svg.mobileGlyph{width:23px;height:23px;pointer-events:none}
+ .topActions .goldTabPaw,.topActions .cherryTabFlower{font-size:21px}
+ .topActions .goldTabPaw{filter:grayscale(1)}
+ .topActions #modeInbox #matCount{background:#365342;color:#fff;top:2px;right:2px;font:700 10px/13px system-ui;min-width:13px;padding:0 1px;border-radius:12px}
+ .topActions #githubDot{margin:0 4px 0 0}
+}
+</style>
 </head>
 <body>
 <main>
@@ -16,7 +35,7 @@
 <h1 class="visuallyHidden">Veckovyn</h1>
 <section class="panel compactTop" aria-label="Vecka och anslutning">
 <div class="dateGroup" id="weekControls"><button id="prev" aria-label="Föregående vecka">‹</button><button id="weekPick" class="weekPick" aria-haspopup="dialog" aria-label="Välj vecka i kalendern">Välj vecka ▾</button><button id="next" aria-label="Nästa vecka">›</button></div>
-<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span>GitHub</button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true">Veckovy</button><button id="modeTable" aria-pressed="false">Tabellvy</button><button id="modeGold" type="button" aria-label="Guldstigen" title="Guldstigen" aria-pressed="false"><span class="goldTabLabel" aria-hidden="true">✦ Guldstigen</span><span class="goldTabPaw" aria-hidden="true">🐾</span></button><button id="modeGrade" aria-pressed="false">Rättning</button><button id="modeInbox" type="button" aria-label="Körsbärsdalen" title="Körsbärsdalen" aria-pressed="false"><span class="cherryTabFlower" aria-hidden="true">🌸</span><span id="matCount"></span></button></nav>
+<div class="topActions"><button id="githubOpen" aria-haspopup="dialog" aria-label="Anslut till GitHub"><span id="githubDot" class="connectDot" aria-hidden="true"></span><span class="menuText">GitHub</span><span class="mobileGlyph" aria-hidden="true">G</span></button><nav class="viewtabs" aria-label="Välj vy"><button id="modeWeek" aria-pressed="true" aria-label="Veckovy" title="Veckovy"><span class="menuText">Veckovy</span><svg class="mobileGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><circle cx="12" cy="15.5" r="2"/></svg></button><button id="modeTable" aria-pressed="false" aria-label="Tabellvy" title="Tabellvy"><span class="menuText">Tabellvy</span><svg class="mobileGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 5v14M3 10h18M3 15h18"/></svg></button><button id="modeGold" type="button" aria-label="Guldstigen" title="Guldstigen" aria-pressed="false"><span class="goldTabLabel" aria-hidden="true">✦ Guldstigen</span><span class="goldTabPaw" aria-hidden="true">🐾</span></button><button id="modeGrade" aria-pressed="false" aria-label="Rättning" title="Rättning"><span class="menuText">Rättning</span><svg class="mobileGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></button><button id="modeInbox" type="button" aria-label="Körsbärsdalen" title="Körsbärsdalen" aria-pressed="false"><span class="cherryTabFlower" aria-hidden="true">🌸</span><span id="matCount"></span></button></nav>
 </div>
 </section>
 <section id="inboxView" class="panel" hidden aria-labelledby="matHeading">
