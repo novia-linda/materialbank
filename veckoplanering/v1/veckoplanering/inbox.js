@@ -4,7 +4,7 @@ import { folder, visible, tabs, localDate } from './core/material.js?v=cherry-2'
 import { readRegister, saveMaterial } from './core/register.js?v=cherry-2';
 import { goldSnapshot, paintTodo } from './gold.js';
 import { openDialog, control } from './material-dialog.js?v=cherry-2';
-import { action, linkIcon } from './material-icons.js';
+import { action, linkIcon } from './material-icons.js?v=cherry-compact-1';
 let items = [],
   tab = 'inbox',
   sequence = 0;
@@ -52,7 +52,7 @@ function draw() {
     text: $('matSearch').value
   });
   const extra = tab === 'trash' ? ' · Kan återställas i 30 dagar' : tab === 'recent' ? ' · Senaste sju dagarna' : '';
-  $('matInfo').textContent = (rows.length === 1 ? '1 post' : rows.length + ' poster') + extra;
+  $('matInfo').textContent = tabs[tab] + ' · ' + (rows.length === 1 ? '1 post' : rows.length + ' poster') + extra;
   $('matResults').replaceChildren(...rows.map(row));
   if (!rows.length) $('matResults').append(node('p', 'matSmall', active || $('matSearch').value ? 'Inga träffar. Prova att rensa filtren.' : tab === 'inbox' ? 'Inga obehandlade poster. Sök i Alla för att hitta material.' : 'Här finns inga poster ännu.'));
 }
@@ -177,14 +177,16 @@ function row(x) {
   return r;
 }
 export function initInbox() {
+  const tabIcons = { inbox: 'inbox', action: 'checklist', recent: 'history', all: 'list', star: 'star', later: 'later', archive: 'archive', trash: 'trash' };
   for (const [key, name] of Object.entries(tabs)) {
-    const b = node('button', '', name);
-    b.dataset.tab = key;
-    b.onclick = () => {
+    const b = action(tabIcons[key], name, () => {
       tab = key;
       $('matNote').replaceChildren();
       draw();
-    };
+    });
+    b.classList.add('matTab');
+    b.dataset.tab = key;
+    b.setAttribute('aria-pressed', String(key === tab));
     $('matTabs').append(b);
   }
   for (const [key, label] of Object.entries(labels)) {
@@ -197,13 +199,17 @@ export function initInbox() {
     $('matNote').replaceChildren();
     refreshInbox();
   }));
-  $('matNew').onclick = () => openDialog('edit', {
+  const newButton = action('plus', 'Ny post', () => openDialog('edit', {
     id: crypto.randomUUID(),
     author: 'Linda',
     folder: 'inbox',
     status: 'Utkast',
     links: []
-  }, save);
+  }, save));
+  newButton.id = 'matNew';
+  newButton.classList.add('matPrimary');
+  newButton.append(node('span', 'matNewLabel', 'Ny post'));
+  $('matNew').replaceWith(newButton);
   $('matSearch').oninput = () => {
     if (tab === 'inbox' && $('matSearch').value.trim()) tab = 'all';
     draw();

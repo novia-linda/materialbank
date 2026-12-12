@@ -1,4 +1,4 @@
-import { initInbox } from './inbox.js?v=cherry-2';
+import { initInbox } from './inbox.js?v=cherry-compact-1';
 import { buildFilters, initCalendar, renderTable } from './calendar.js';
 import { calendarWeek, parseWeek } from './core/dates.js';
 import { initEditor, open, persistBlock } from './editor.js';

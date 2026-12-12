@@ -1,5 +1,9 @@
 import { locations, checkLink } from './core/material.js';
 const shapes = {
+  inbox: 'M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5',
+  checklist: 'M10 6h11 M10 12h11 M10 18h11 M3 6l1.5 1.5L7 4 M3 12l1.5 1.5L7 10 M3 18l1.5 1.5L7 16',
+  history: 'M4 4v6h6 M4 10a9 9 0 1 1 2 9 M12 7v5l4 2',
+  list: 'M4 5h16 M4 12h16 M4 19h16 M4 5v.01 M4 12v.01 M4 19v.01',
   edit: 'M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4',
   trash: 'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
   archive: 'M3 4h18v5H3z M5 9v11h14V9 M10 13h4',

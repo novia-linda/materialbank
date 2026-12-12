@@ -88,3 +88,31 @@
 @media(max-width:300px){
   .topActions .viewtabs button{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Körsbärsdalen: use the same line icons for material views as for card actions. */
+#inboxView #matTabs{display:flex;gap:4px;margin:9px 0}
+#inboxView #matTabs .matTab{color:#485950;background:transparent;border:1px solid transparent;border-radius:9px;padding:0;width:44px;height:44px;min-height:44px}
+#inboxView #matTabs .matTab[aria-pressed=true]{color:var(--cherry-ink);background:#f8e2ea;border-color:#d9a9bb}
+#inboxView #matTabs .matTab[aria-pressed=true] svg{fill:none}
+#inboxView #matTabs .matTab:focus-visible,#inboxView #matTop .materialIcon:focus-visible{outline:2px solid var(--cherry-deep);outline-offset:2px}
+#inboxView #matTop{gap:4px;margin:0;flex-wrap:nowrap}
+#inboxView #matNew{width:auto;min-width:40px;padding:0 12px;gap:6px}
+#inboxView #matNew svg{flex:none}
+#inboxView #matInfo{margin:5px 0 8px}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+  #inboxView{padding:8px}
+  #inboxView .cherryHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:7px 8px;gap:6px;border-radius:12px}
+  #inboxView .cherryTitle{gap:6px}
+  #inboxView .cherryBlossom{width:25px;height:25px}
+  #inboxView #matHeading{font-size:clamp(1.03rem,4.9vw,1.35rem);line-height:1.15;overflow-wrap:normal}
+  #inboxView .cherryKicker,#inboxView .cherrySubtitle,#inboxView .matNewLabel{display:none}
+  #inboxView #matTop{justify-content:flex-end;gap:1px}
+  #inboxView #matTop .materialIcon{width:40px;height:40px;min-height:40px;padding:0}
+  #inboxView #matTabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:6px 0}
+  #inboxView #matTabs .matTab{width:100%;min-width:0;height:44px;min-height:44px}
+  #inboxView #matSummary{padding:6px 0}
+}
+@media(max-width:350px){
+  #inboxView #matTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #inboxView #matHeading{font-size:1.03rem}
+}
