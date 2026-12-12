@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 // Minimal elements for module startup and event wiring. No layout or browser APIs tested.
 class Element {
+  tagName='INPUT';
   children = [];
   value = '';
   dataset = {};
@@ -76,7 +77,7 @@ function mount(name) {
     documentElement: new Element(),
     body: new Element(),
     getElementById: get,
-    createElement: () => new Element(),
+    createElement: tag => Object.assign(new Element(),{tagName:tag.toUpperCase()}),
     createElementNS: () => new Element()
   });
   globalThis.location = new URL('http://localhost/' + name + '/?week=2026-W51');
@@ -139,6 +140,14 @@ test('Veckovyn starts and changes views with a sample week', async () => {
   assert.equal(todo.tasks[0].id, 'one');
   assert.equal(todo.plannedTasks.length, 0);
   assert.equal(week.blocks[0].grading.planDate, '2026-12-15');
+  await get('modeInbox').onclick();
+  assert.equal(get('inboxView').hidden,false);
+  assert.equal(get('matCount').textContent,'3',get('matNote').textContent);
+  assert.equal(get('matResults').children.length,3);
+  get('matSearch').value='processförbättring';
+  get('matSearch').oninput();
+  assert.equal(get('matResults').children[0].className,'matRow');
+  assert.equal(get('matResults').children.length,1);
   get('disconnect').onclick();
   assert.equal(state.token, '');
   assert.equal(state.data, null);

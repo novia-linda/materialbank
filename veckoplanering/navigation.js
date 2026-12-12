@@ -1,3 +1,4 @@
+import { refreshInbox,clearInbox } from './inbox.js';
 import { $, lock, status } from './ui.js';
 import { state } from './state.js';
 import { calendarWeek, dayMs, parseWeek } from './core/dates.js';
@@ -42,7 +43,8 @@ function connected(v) {
   $('githubOpen').setAttribute('aria-label', v ? 'GitHub anslutet, hantera anslutning' : 'Anslut till GitHub');
   $('githubOpen').title = v ? 'GitHub anslutet' : 'Anslut till GitHub';
   if (v && $('githubDialog').open) $('githubDialog').close();
-  if (v) refreshTodo(true);else {
+  if (v) {refreshTodo(true);refreshInbox()}else {
+    clearInbox();
     resetTodo();
     state.missingWeek = null;
     state.courseCache = null;
@@ -61,6 +63,7 @@ function clearPlan(msg) {
 }
 async function load() {
   if (state.busy) return;
+  if(state.mode==='inbox'){try{await assertPrivate();connected(true)}catch(err){state.token='';connected(false);status(explain(err,'access'),true)}syncView();return}
   if (state.mode === 'table' || state.mode === 'grade') return loadTable();
   if (state.mode === 'gold') return loadGold();
   const p = parseWeek($('week').value);
@@ -123,6 +126,7 @@ function setMode(m) {
     status('Anslut till GitHub för att visa dina privata veckofiler.');
     return;
   }
+  if(m==='inbox'){status('');return refreshInbox()}
   if (m === 'table') {
     if (!state.loadedTable) return loadTable();
     renderTable();
@@ -178,6 +182,7 @@ function initNavigation() {
       pickWeek($('week').value);
     }
   });
+  $('modeInbox').onclick=()=>setMode('inbox');
   $('modeGrade').onclick = () => setMode('grade');
   $('modeGold').onclick = () => setMode('gold');
   $('modeWeek').onclick = () => setMode('week');

@@ -1,3 +1,4 @@
+import {linkIcon} from '../veckoplanering/material-icons.js';
 import { assertPlan, planChange, targetOK } from '../veckoplanering/core/tasks.js';
 import { validPlanDate, weekStart } from '../veckoplanering/core/dates.js';
 import { retrieve, saveTasks, verifyPrivate } from '../veckoplanering/core/github.js';
@@ -800,6 +801,12 @@ function render() {
       li.append(taskEditor(item));
       return li;
     }
+    function appendLinks(){
+      if(!Array.isArray(item.materialLinks)||!item.materialLinks.length)return;
+      const group=el('div','goldMaterial');
+      for(const link of item.materialLinks)group.append(linkIcon(link));
+      li.append(group);
+    }
     if (plain) {
       const label = el('label', 'plainTask'),
         check = el('input');
@@ -809,6 +816,7 @@ function render() {
       const title = el('span', 'taskName' + (item.done ? ' isChecked' : ''), item.title);
       label.append(check, title);
       li.append(taskWithPen(label, item), moveButton(item));
+      appendLinks();
       check.onchange = () => saveDone(item, check.checked, true);
       return li;
     }
@@ -821,6 +829,7 @@ function render() {
     b.append(icon, el('span', 'taskName', item.title));
     if (item.done) b.setAttribute('aria-label', item.title + ', klart');
     li.append(item.id === selected ? taskWithPen(b, item) : b, moveButton(item));
+    appendLinks();
     return li;
   }));
   const index = t ? list.indexOf(t) : -1,

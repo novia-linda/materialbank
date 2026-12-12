@@ -22,11 +22,13 @@ function goldSnapshot() {
       id,
       date,
       title,
+      materialLinks,
       done
     }) => ({
       id,
       date,
       title,
+      materialLinks,
       done: !!done
     })),
     plannedTasks: (state.todoDoc.plannedTasks || []).map(({
@@ -34,12 +36,14 @@ function goldSnapshot() {
       scope,
       date,
       title,
+      materialLinks,
       done
     }) => ({
       id,
       scope,
       date,
       title,
+      materialLinks,
       done: !!done
     }))
   } : null;

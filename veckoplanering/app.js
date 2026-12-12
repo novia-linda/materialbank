@@ -1,3 +1,4 @@
+import { initInbox } from './inbox.js';
 import { buildFilters, initCalendar, renderTable } from './calendar.js';
 import { calendarWeek, parseWeek } from './core/dates.js';
 import { initEditor, open, persistBlock } from './editor.js';
@@ -17,6 +18,7 @@ initWeek({ open });
 initGestures({ openLog, persistBlock });
 initCalendar({ clearPlan, connected, load });
 initEditor();
+initInbox();
 initGold({ connected, paintAttached });
 initGrading({ buildFilters, renderTable });
 initMonth();
