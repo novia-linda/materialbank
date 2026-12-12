@@ -63,9 +63,11 @@
 #inboxView .matNext{color:#74334f;background:#fff0f3;border-radius:7px;padding:6px 9px}
 #inboxView .matNote,#materialDialog .matLinkEdit{background:#fff0f3}
 #inboxView .matSmall{color:#725d67}
-#modeInbox,#matCount{color:#74334f;background:#fff0f3;border-color:#e5bdce}
-.topActions .viewtabs #modeInbox[aria-pressed=true]{color:#fff;background:#934662;border-color:#934662}
-#matCount{background:#934662;color:#fff}
-#modeInbox[aria-pressed=true] #matCount{background:#fff;color:#74334f}
+/* Compact blossom navigation with the same background and active state as the other tabs. */
+.topActions .viewtabs #modeInbox{position:relative;box-sizing:border-box;width:44px;min-width:44px;padding:0;white-space:nowrap;line-height:1}
+.cherryTabFlower{font-size:19px;display:inline-block;line-height:1}
+#modeInbox #matCount{position:absolute;right:2px;top:1px;min-width:12px;padding:1px 3px;font-size:10px;line-height:12px;text-align:center;background:#365342;color:#fff}
+#modeInbox[aria-pressed=true] #matCount{background:#fff;color:#365342}
+#modeInbox:has(#matCount:not(:empty)) .cherryTabFlower{transform:translate(-3px,2px)}
 @media(hover:hover){#inboxView .materialIcon:hover:not(.trash),#inboxView .matTabs button[aria-pressed=false]:hover{background:#fff0f3}}
 @media(max-width:500px){.cherryHead{padding:11px;gap:7px}.cherryTitle{gap:8px}.cherryBlossom{width:33px;height:33px}.cherrySubtitle{font-size:12px}#inboxView .matTabs button{padding:6px 9px;min-height:38px}#inboxView .matRow{padding:10px}}
