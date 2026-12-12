@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body><main>
+<section class="intro" aria-labelledby="page-title">
+<div class="introTitle"><h1 id="page-title">Dagens äventyr</h1><p class="eyebrow" id="date-label"></p></div>
+<div class="introControls">
+<div id="day-nav" class="daybar" aria-label="Välj dag"><button id="prev" class="btn round" type="button" aria-label="Föregående dag">‹</button><label class="datebox"><span id="weekday" aria-hidden="true"></span><input id="day" aria-label="Välj datum" type="date" min="2000-01-01" max="2099-12-31"></label><button id="next" class="btn round" type="button" aria-label="Nästa dag">›</button><button id="today" class="btn quiet" type="button">I dag</button><button id="undated" class="btn round" type="button" aria-label="Uppgifter utan datum" title="Uppgifter utan datum" aria-pressed="false">?</button></div>
+<div id="period-nav" class="daybar" hidden><button class="btn round" id="period-prev" type="button" aria-label="Föregående period">‹</button><input id="period-pick" class="text" aria-label="Välj period"><button class="btn round" id="period-next" type="button" aria-label="Nästa period">›</button><button id="period-now" class="btn quiet" type="button">Nu</button></div>
+<button id="github" hidden class="btn" type="button" aria-haspopup="dialog">GitHub</button></div>
+</section>
+<div class="planToolbar">
+<nav id="display-modes" class="views"  aria-label="Visning av uppgifter"><button id="show-map" class="btn" type="button" aria-pressed="true">✦ Karta</button><button id="show-list" class="btn" type="button" aria-pressed="false">✓ Att göra</button></nav>
+<nav class="scopeNav" aria-label="Planeringsnivå"><button class="btn" type="button" id="scope-day">Dag</button><button class="btn" type="button" id="scope-week">Vecka</button><button class="btn" type="button" id="scope-month">Månad</button></nav>
+<button id="catch-open" class="btn" aria-expanded="false" aria-controls="catch-panel">Fånga upp</button>
+<button id="audio" class="btn quiet" type="button" aria-label="Ljud" aria-pressed="true">♪ Ljud på</button>
+</div>
+<section class="card" id="catch-panel" hidden aria-label="Fånga upp uppgifter">
+<div class="catchTabs"><button class="btn" id="catch-late">Senaste 14 dagarna</button><button class="btn" id="catch-undated">Utan datum</button></div>
+<p class="sub">Redigera texten och tryck Enter för att spara, eller välj en åtgärd direkt.</p>
+<div id="catch-rows"></div><p id="catch-status" role="status"></p><button class="btn quiet" id="catch-undo" hidden>Ångra</button></section>
+<div class="layout">
+<section id="map-panel" class="card" aria-label="Äventyrskarta">
+<div class="land" id="land">
+<svg class="world" viewBox="0 0 600 375" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <pattern id="water" width="35" height="26" patternUnits="userSpaceOnUse"><path d="M2 15h12m-3 4h14m5-15h3" fill="none" stroke="#b3cfc4" stroke-width="1.4" stroke-linecap="round" opacity=".65"/></pattern>
+ <pattern id="specks" width="30" height="25" patternUnits="userSpaceOnUse"><path d="M3 7h3m14 12h4" stroke="#527758" opacity=".2" stroke-width="1.5" stroke-linecap="round"/></pattern>
+ <g id="pine"><ellipse cx="0" cy="5" rx="11" ry="3" fill="#496a48" opacity=".18"/><path d="M-1-9h3V5h-3z" fill="#7e643e"/><path d="M0-30 11-13h-4l7 11h-28l7-11h-4z" fill="#487451"/><path d="M0-30v28h-14l7-11h-4z" fill="#5f8757"/></g>
+ <g id="shrub"><circle cx="-7" cy="0" r="6" fill="#779964"/><circle cx="1" cy="-4" r="8" fill="#8aab72"/><circle cx="8" cy="0" r="6" fill="#729864"/><path d="M-7 1v2m9-8v2m6 3v2" stroke="#d8e2ae" stroke-width="2" stroke-linecap="round"/></g>
+ <g id="flower"><path d="M0 1v8m-2-3 2 2 3-3" fill="none" stroke="#517a4e" stroke-width="1.4"/><circle r="3" fill="#fff2bc"/><circle r="1.2" fill="#d28840"/></g>
+ <g id="stone"><path d="m-8 2 3-6 8-2 6 7-3 4h-13z" fill="#9aa48c"/><path d="m-8 2 3-6 8-2 3 3-8 1-2 4z" fill="#bac0a5"/></g>
+ <g id="sparkle"><path d="M0-5 1 0 6 1 1 2 0 7-1 2-6 1-1 0z" fill="#fff0c1"/></g>
+</defs>
+<path fill="#dce7d3" d="M0 0h600v375H0z"/><path fill="url(#water)" d="M0 0h600v375H0z"/>
+<circle cx="510" cy="64" r="32" fill="#fff0be" opacity=".95"/><circle cx="510" cy="64" r="42" fill="none" stroke="#f9f1c8" opacity=".85"/>
+<path d="M12 302q15-42 49-53 17-16 38-36 17-21 59-33 15-14 42-36 24-23 67-22 22-21 58-27 25-18 55-21 44-23 89-13 38 1 64 28 29 13 33 47 15 25 7 52-6 26-41 43-15 21-48 29-26 26-79 30-42 19-82 17-45 20-85 19-55 23-105 12-56 18-92-3-22-9-29-33z" fill="#517b66" opacity=".26"/>
+<path d="M10 286q15-42 49-53 17-16 38-36 17-21 59-33 15-14 42-36 24-23 67-22 22-21 58-27 25-18 55-21 44-23 89-13 38 1 64 28 29 13 33 47 15 25 7 52-6 26-41 43-15 21-48 29-26 26-79 30-42 19-82 17-45 20-85 19-55 23-105 12-56 18-92-3-22-9-29-33z" fill="#b8cb91" stroke="#729b73" stroke-width="3"/>
+<path d="M17 286q15-38 47-47 18-16 39-38 19-23 56-31 15-12 43-36 27-22 68-22 19-21 56-28 25-18 55-21 41-22 86-13 33 1 58 27 29 13 34 44 15 26 6 51-7 22-39 38-17 21-47 28-30 28-77 32-44 18-82 16-42 20-85 19-56 23-105 12-51 17-85-3-20-8-28-28z" fill="url(#specks)" stroke="#d1dbad" stroke-width="2"/>
+<path d="M44 309c22 18 52 3 78 3S155 294 189 274 237 263 261 225s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#8ba577" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+<path d="M44 304c22 18 52 3 78 3S155 289 189 269 237 258 261 220s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#ead7a9" stroke-width="19" stroke-linecap="round"/>
+<path d="M44 304c22 18 52 3 78 3S155 289 189 269 237 258 261 220s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#b59565" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 10" opacity=".7"/>
+<g transform="translate(456 206)"><path d="M-47-11q12-15 35-12 11-12 32-7 29 4 34 19 2 11-21 13-20 12-41 8-20 7-36-2-8-7-3-19" fill="#91ad87"/><path d="M-43-9q11-13 33-11 13-13 32-7 25 4 28 17 2 8-21 10-21 11-39 6-19 8-33-2-6-4 0-13" fill="#8fbdb6"/><path d="M-25-11h15m-7 5h9m24-10h13M2 0h12" stroke="#d0e4d4" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(293 151)"><ellipse cx="0" cy="7" rx="27" ry="8" fill="#53764b" opacity=".24"/><path d="M-21-12h43V8h-43z" fill="#e7ba7c"/><path d="M-25-11-3-34l30 23z" fill="#9c593b"/><path d="M-25-11-3-34l3 4-18 19z" fill="#bb7951"/><path d="M0-7h9v15H0z" fill="#795940"/><path d="M-15-7h8v7h-8z" fill="#f7e6b4"/><path d="M13-27h6v10h-6z" fill="#995d44"/></g>
+<g transform="translate(480 99)"><path d="M-2 8v-28" stroke="#725638" stroke-width="3"/><path d="M0-22h19l-5 6 5 6H0z" fill="#c8754e"/><circle cx="9" cy="-16" r="2.5" fill="#fee49a"/></g>
+<use href="#pine" x="79" y="262"/><use href="#pine" x="96" y="244"/><use href="#pine" x="114" y="252"/><use href="#pine" x="173" y="215"/><use href="#pine" x="190" y="200"/><use href="#pine" x="209" y="193"/><use href="#pine" x="209" y="314"/><use href="#pine" x="237" y="294"/><use href="#pine" x="298" y="271"/><use href="#pine" x="315" y="270"/><use href="#pine" x="369" y="117"/><use href="#pine" x="389" y="99"/><use href="#pine" x="410" y="94"/><use href="#pine" x="495" y="169"/><use href="#pine" x="515" y="166"/><use href="#pine" x="533" y="153"/><use href="#pine" x="548" y="124"/>
+<use href="#shrub" x="60" y="276"/><use href="#shrub" x="126" y="280"/><use href="#shrub" x="226" y="213"/><use href="#shrub" x="249" y="284"/><use href="#shrub" x="341" y="241"/><use href="#shrub" x="369" y="213"/><use href="#shrub" x="444" y="83"/><use href="#shrub" x="524" y="188"/>
+<use href="#flower" x="75" y="332"/><use href="#flower" x="85" y="329"/><use href="#flower" x="159" y="237"/><use href="#flower" x="165" y="246"/><use href="#flower" x="322" y="165"/><use href="#flower" x="330" y="170"/><use href="#flower" x="404" y="197"/><use href="#flower" x="413" y="202"/><use href="#flower" x="469" y="161"/><use href="#stone" x="144" y="328"/><use href="#stone" x="339" y="251"/><use href="#stone" x="438" y="237"/>
+<use href="#sparkle" x="103" y="126"/><use href="#sparkle" x="123" y="143"/><use href="#sparkle" x="557" y="61"/><use href="#sparkle" x="574" y="78"/><use href="#sparkle" x="531" y="263"/>
+</svg>
+<div class="mapBadge" aria-hidden="true">✦ &nbsp; Skogsstigen</div><div id="pins"></div>
+<div id="avatar" class="avatar" aria-hidden="true"><svg viewBox="0 0 64 49"><ellipse cx="33" cy="44" rx="22" ry="4" fill="#354c33" opacity=".26"/><path d="M21 33c-2 8-12 6-15-1-1-3 1-7 3-5 3 4 7 3 11 2" fill="#d69a4c" stroke="#795432" stroke-width="2"/><path d="M17 34c0-8 9-13 18-11 9 1 12 5 10 14l-4 6h-7l-1-4-9 1-2 3h-6z" fill="#e8b565" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M34 26c-2-4-1-12 4-15 8-5 17 0 17 7l6 5-2 6-10 3c-7 3-14 0-15-6z" fill="#f1c579" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M39 13c-6-1-9 6-8 10s5 7 8 5c3-3 4-12 0-15z" fill="#c58745" stroke="#795432" stroke-width="1.7"/><path d="M36 29c2 3 6 6 13 5l-8 7-6-4z" fill="#62815c" stroke="#34543c" stroke-width="1.4"/><circle cx="49" cy="19" r="2" fill="#312b24"/><path d="M57 22h4v3h-4z" fill="#312b24"/><path d="M49 27q5 2 9-1" fill="none" stroke="#795432" stroke-width="1.1"/></svg></div>
+</div>
+<div class="mapFoot"><p>Tryck på ett stopp för att gå dit.</p><div class="pages" id="pages" hidden><button class="btn round" id="back-page" type="button" aria-label="Föregående del av stigen">‹</button><span id="page-count"></span><button class="btn round" id="next-page" type="button" aria-label="Nästa del av stigen">›</button></div></div>
+</section>
+<section class="card panel" aria-labelledby="quests-heading">
+<div class="totals"><h2 id="quests-heading">Dagens stopp</h2><div class="coins"><span class="medal" aria-hidden="true">✦</span><span id="coins">0</span><small>mynt</small></div></div>
+<p id="period-hint" class="sub periodHint" hidden></p><progress class="meter" id="meter" max="1" value="0" aria-label="Dagens framsteg"></progress><p id="progress-summary" class="sub"></p>
+<div class="selected"><p class="eyebrow" id="spot-label">Vid start</p><h3 id="spot-title"></h3><p class="sub" id="spot-detail"></p><button class="btn primary" id="complete" type="button" hidden></button></div>
+<ul class="tasks" id="tasks" aria-label="Uppgifter för vald dag"></ul>
+<form id="add-form" class="add"><label for="new-task">Lägg till ett stopp</label><div class="fieldrow"><input class="text" id="new-task" type="text" maxlength="140" autocomplete="off" required placeholder="Till exempel: Planera lektionen"><button class="btn" id="add-btn" type="submit">+ Lägg till</button></div></form><p id="inline-status" class="inlineStatus" role="status"></p>
+</section>
+</div>
+
+<footer class="footer"><span class="chip" id="mode">Demoläge</span><span id="source">Låtsasuppgifter. Ändringar i demon stannar i den här webbläsaren.</span></footer>
+</main>
+<dialog id="connect" aria-labelledby="connect-title"><form id="connect-form" autocomplete="off"><div class="dialogtop"><h2 id="connect-title">Privat GitHub-lista</h2><button class="btn round" id="close" type="button" aria-label="Stäng">×</button></div>
+<p>Din riktiga lista läses och sparas i <strong>novia-linda/data</strong>. Den publika sidan innehåller bara spelet och exempeluppgifter.</p>
+<div id="credential"><label for="pat">Finmaskig GitHub-nyckel (PAT)</label><input class="text" id="pat" disabled type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required><p>Välj bara det privata repot och ge <strong>Contents: Read and write</strong>. Använd samma nyckel som i Veckovyn om den har de rättigheterna. Nyckeln sparas inte. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noreferrer noopener">GitHubs guide</a>.</p></div>
+<div class="dialogactions"><button class="btn" id="disconnect" type="button" hidden>Tillbaka till demo</button><button class="btn" id="refresh" type="button" hidden>Uppdatera listan</button><button class="btn primary" id="connect-btn" type="submit">Koppla GitHub</button></div><p class="dialogStatus" id="connection-status" role="status"></p>
+</form></dialog>
+<dialog id="move" aria-labelledby="move-title"><form id="move-form">
+<div class="dialogtop"><h2 id="move-title">Flytta uppgift</h2><button class="btn round" id="move-close" type="button" aria-label="Stäng">×</button></div>
+<p id="move-task"></p>
+<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
+<div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
+<div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
