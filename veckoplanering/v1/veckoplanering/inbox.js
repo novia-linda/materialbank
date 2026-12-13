@@ -40,12 +40,16 @@ function updateFilters() {
     if (values.includes(old)) input.value = old;
   }
 }
+function updateFilterSummary(active = 0) {
+  const name = tab === 'inbox' ? 'Inbox' : tabs[tab];
+  $('matSummary').textContent = 'Filter · ' + name + (active ? ' (' + active + ')' : '');
+}
 function draw() {
   badge();
   for (const b of $('matTabs').children) b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
   const q = Object.fromEntries(Object.entries(filters).map(([k, field]) => [k, field.value]));
   const active = Object.values(q).filter(Boolean).length;
-  $('matSummary').textContent = active ? 'Filter (' + active + ')' : 'Filter';
+  updateFilterSummary(active);
   const rows = visible(items, {
     ...q,
     tab,
@@ -60,6 +64,7 @@ export function clearInbox() {
   sequence++;
   items = [];
   tab = 'inbox';
+  updateFilterSummary();
   $('matCount').textContent = '';
   $('matSearch').value = '';
   $('matResults').replaceChildren();
@@ -183,6 +188,7 @@ function row(x) {
   return r;
 }
 export function initInbox() {
+  updateFilterSummary();
   const tabIcons = { inbox: 'inbox', action: 'checklist', recent: 'history', all: 'list', star: 'star', later: 'later', archive: 'archive', trash: 'trash' };
   for (const [key, name] of Object.entries(tabs)) {
     const b = action(tabIcons[key], name, () => {
