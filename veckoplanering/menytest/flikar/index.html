@@ -1,0 +1,109 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Veckovyn · Menytest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#263e32;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 12px 30px}
+h1{font:bold 27px Georgia;margin:5px 0 15px}button{color:inherit;background:none;border:0;border-radius:12px;min-width:0;font-family:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 3px;cursor:pointer;touch-action:manipulation}button:active{background:#e5eedc}button:focus-visible{outline:2px solid #996f2c}svg{width:21px;height:21px;flex-shrink:0}header,.row,nav,.pick{display:flex;align-items:center;gap:4px}header{justify-content:space-between;font-size:13px;font-weight:600;color:#516859}header button{width:44px}
+nav,.pick button,#nums button{background:#fffefa;border:1px solid #d5dccf}
+nav{padding:4px;border-radius:18px}nav button,.row button{flex:1}nav button[aria-pressed=true]{box-shadow:inset -2px -3px #385443;border:1px solid #cad6c6}
+.pick{margin:10px 0 16px;justify-content:space-between}.pick button{width:44px;font-size:25px}.pick b{font-size:15px}
+.row{gap:1px;color:#42574b}.row .wide{flex:2.45;font-size:14px;white-space:nowrap}.row .on,.v0 .row button:first-child,.v0 .row button:nth-last-child(2){background:#e3ecdc;color:#294936}.bar{padding:3px;border-radius:15px}
+.v0,.v4{border:1px solid #d7ddce;background:#fffef9}.v1 .on{background:#fae3ec;color:#81405b;box-shadow:inset 0 0 0 1px #e3b2c4}.v1{background:#fffbfa}.v2 .row{background:#e3ecdc;border-radius:22px}.v2 .wide{background:#fffefa;border:1px solid #d2dccc;border-radius:24px}.v3 .row .on{background:transparent;box-shadow:inset 0 -3px #44604b}.v3{border-bottom:1px solid #cad3c6}.v4 .row:first-child{background:linear-gradient(120deg,#f9f4dc,#f3e5b7);border-radius:11px}.v5 .row{background:#315642;border-radius:15px;color:#fffefa}.v5 .on{background:#ffffff24;color:white}
+#status{font-size:14px;color:#48634e;line-height:1.45;margin:10px 4px}article{padding:13px;margin:6px 0;background:#fffefa;border:1px solid #dde1d6;border-radius:14px;line-height:1.4}article small{display:block;color:#546a5c;margin-bottom:3px}.event{background:#dce9df;border-left:4px solid #73927d;border-radius:7px}.event:nth-child(2){background:#f8eaca;border-color:#c49c50}h2{font:bold 21px Georgia;margin:15px 3px 8px}#nums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:18px 0 10px}#nums [aria-pressed=true]{background:#325540;color:white}
+p,details,a,#saved{font-size:14px;line-height:1.5;color:#516659}summary{cursor:pointer;padding:12px 0;font-weight:bold}
+#sheet{border:0;border-radius:20px;background:#fffefa;color:#284635;width:min(92vw,360px);padding:16px}#sheet button{width:100%;margin:3px 0}#sheet h2{text-align:center}#sheet button[aria-pressed=true]{background:#e4eedf}dialog::backdrop{background:#13291f55}#sheet button:last-child{border-top:1px solid #dce5d8}#legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}#legend div{display:flex;align-items:center;gap:6px}
+@media(max-width:365px){main{padding-inline:7px}nav button{font-size:13px;gap:3px}.row .wide{font-size:13px}svg{width:19px;height:19px}}
+#picker{width:min(94vw,385px);padding:12px;border:1px solid #ced8ca;background:#fffefa;color:#284637;border-radius:22px;max-height:92dvh;overflow:auto}#picker button{padding:0;min-height:44px;width:100%;font-size:16px;border-radius:22px;flex:auto}#picker .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center}#picker small{font-size:11px;padding:12px 0;color:#55715c}#picker .months{display:grid;grid-template-columns:1fr 44px 44px;align-items:center;padding-left:8px}#picker .months button{font-size:26px}#picker .foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid #dfe5dc;padding-top:10px;margin-top:8px}#picker .foot button{background:#e8efdf;font-size:15px}#picker .foot button:first-child{background:transparent;border:1px solid #ccd5c9}#picker [aria-current=date]{box-shadow:inset 0 0 0 2px #c3913d}#picker [aria-pressed=true],#picker .foot button:last-child{background:#325743;color:white}#picker::backdrop{background:#22392955}.row .wide{flex:0 0 101px;font-size:13px}@media(max-width:350px){.row .wide{flex-basis:88px;font-size:12px}nav button{font-size:12px}} </style>
+<main><header>VECKOVYN · MOBILTEST<button id="star" aria-label="Markera favorit"></button></header><h1>Tre flikar, sex menyer</h1>
+<nav></nav><div class="pick"><button id="prev" aria-label="Föregående variant">‹</button><b id="name"></b><button id="next" aria-label="Nästa variant">›</button></div>
+<div class="bar"></div><div id="status" role="status"></div><div id="cards"></div><div id="nums"></div><div id="saved"></div><details><summary>Vad betyder ikonerna?</summary><div id="legend"></div></details><p>Prova menyerna med exempeldata. Stjärnan sparar valet tills du laddar om. Inget bokas, sparas i Veckovyn eller skickas till Moodle.</p><a href="../21-30/?v=bf9126">Guldstigen · prova kalendern i 24</a></main>
+<dialog id="sheet" aria-label="Meny"></dialog><dialog id="picker" aria-label="Välj datum"></dialog>
+<script>
+function calendar(initial,save){
+ const el=document.getElementById('picker'),now=new Date();
+ let chosen=new Date(initial),month=new Date(initial.getFullYear(),initial.getMonth(),1,12);
+ const same=(a,b)=>a.toDateString()===b.toDateString();
+ function paint(){
+ const y=month.getFullYear(),m=month.getMonth(),offset=(month.getDay()+6)%7;
+ let html='<div class="months"><strong aria-live="polite">'+month.toLocaleDateString('sv-SE',{month:'long',year:'numeric'})+'</strong><button data-m="-1" aria-label="Föregående månad">‹</button><button data-m="1" aria-label="Nästa månad">›</button></div><div class="days">'+['MÅN','TIS','ONS','TOR','FRE','LÖR','SÖN'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset);
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+ const a=new Date(y,m,d,12);html+='<button data-d="'+d+'" aria-label="'+a.toLocaleDateString('sv-SE',{dateStyle:'long'})+'" aria-pressed="'+same(a,chosen)+'" '+(same(a,now)?'aria-current="date"':'')+'>'+d+'</button>'}
+ el.innerHTML=html+'</div><div class="foot"><button data-a="reset">Nollställ</button><button data-a="today">I dag</button><button data-a="ok" aria-label="Bekräfta datum">✓</button></div>'
+ }
+ el.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {m,d,a}=b.dataset;
+ if(m)month.setMonth(month.getMonth()+Number(m));
+ if(d)chosen=new Date(month.getFullYear(),month.getMonth(),Number(d),12);
+ if(a==='reset'){chosen=new Date(initial);month=new Date(chosen.getFullYear(),chosen.getMonth(),1,12)}
+ if(a==='today'||a==='ok'){el.close();save(a==='today'?new Date():chosen,a==='today');return}
+ paint();if(m)el.querySelector('[data-m="'+m+'"]').focus()
+ };
+ paint();el.showModal()
+}
+const $=s=>document.querySelector(s),tabs=['Veckovy','Tabellvy','Rättning'],names=['Mittdatum','Tunna ikoner','Ljus kapsel','Öppen rad','Två nivåer','Skogsgrön'];
+const layouts=[['T<X>AO','CYKSEO','CYKJO'],['<X>TLB','CYKSEZ','CYKJZ'],['<X>AO','CYFO','CYJO'],['T<X>LB','YCKSO','YJCKO'],['<X>T|LB','CYE|KSZ','CYJ|KZ'],['<X>O','CYO','CJO']];
+const labels={W:'Veckovy',H:'Tabellvy',R:'Rättning',T:'I dag','<':'Föregående vecka','>':'Nästa vecka',X:'Välj vecka',A:'Lägg till',L:'Logga tid',B:'Boka möte',C:'Kurs',Y:'Datum',K:'Typ',S:'Sortera',J:'Status',E:'Exportera Moodle-etikett',Z:'Rensa filter',F:'Filter',O:'Fler val'};
+const paths={W:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M14 15.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0',H:'M3 5h18v14H3zM3 10h18M3 15h18M10 5v14',R:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 6-7',T:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v4m0 12v4M2 12h4m12 0h4M11 12h2','<':'M15 5l-7 7 7 7','>':'M9 5l7 7-7 7',A:'M12 4v16M4 12h16',L:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',B:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M12 13v5m-2.5-2.5h5',C:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',K:'M3 3h10l9 9-10 10-9-9zM8 7a1 1 0 1 0 .1 0',S:'M7 4v16l-4-4m4 4 4-4M17 20V4l-4 4m4-4 4 4',E:'M4 13v7h16v-7M12 15V3L7 8m5-5 5 5',Z:'M4 4v6h6M4 10a8.5 8.5 0 1 1 2 9',F:'M3 5h18l-7 8v6l-4 2v-8z',O:'M4 12h.3M12 12h.3M20 12h.3',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z'};
+paths.Y=paths.W;paths.J=paths.R;
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='O'?3.5:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+let tab=0,v=0,date=new Date(),fav=new Set(),filters=[{},{},{}];
+const code=()=>['V','T','R'][tab]+(v+1),shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),mon=()=>shift(date,1-(date.getDay()||7)),fmt=d=>d.getDate()+'.'+(d.getMonth()+1)+'.';
+function week(){let thu=shift(mon(),3);return 1+Math.floor((Date.UTC(thu.getFullYear(),thu.getMonth(),thu.getDate())-Date.UTC(thu.getFullYear(),0,1))/604800000)}
+const options={C:['Alla kurser','BIS','IT-verktyg','Affärssystem'],Y:['Alla datum','Passerade','Kommande'],K:['Alla typer','Inlämning','Tentamen','Lektion'],S:['Tidigast först','Senast först','Kurs A–Ö'],J:['Alla statusar','Ej klara','Klara']};
+const data=[[-4,'BIS','Inlämning','Excel BI','Ej klara'],[-2,'IT-verktyg','Tentamen','Access','Klara'],[1,'Affärssystem','Inlämning','Projektarbete','Ej klara'],[3,'BIS','Tentamen','Power BI Desktop','Ej klara'],[4,'IT-verktyg','Lektion','Frågestund','']];
+function rows(){
+ const f=filters[tab];let r=data.filter(([n,c,k,t,j])=>(tab!==2||j)&&(!f.C||f.C===c)&&(!f.Y||(f.Y==='Passerade'?n<0:n>=0))&&(!f.K||f.K===k)&&(!f.J||f.J===j));
+ if(f.S==='Senast först')r.reverse();if(f.S==='Kurs A–Ö')r.sort((a,b)=>a[1].localeCompare(b[1],'sv'));return r
+}
+function draw(){
+ const layout=layouts[v][tab],f=filters[tab],id=code();
+ $('nav').innerHTML=tabs.map((s,n)=>'<button data-tab="'+n+'" aria-pressed="'+(tab===n)+'">'+icon('WHR'[n])+s+'</button>').join('');
+ $('#name').textContent=id+' · '+names[v];$('.bar').className='bar v'+v;
+ $('.bar').innerHTML=layout.split('|').map(row=>'<div class="row">'+Array.from(row,k=>{
+ const wide='XY'.includes(k)||k==='J'&&!row.includes('Y'),txt=k==='X'?'V '+week():k==='Y'?f.Y||'Alla datum':k==='J'?f.J||'Status':'';
+ return '<button data-k="'+k+'" title="'+labels[k]+'" aria-label="'+labels[k]+' '+txt+'" class="'+(wide?'wide ':'')+(f[k]||k==='A'?'on':'')+'">'+(wide?txt+' ▾':icon(k))+'</button>'}).join('')+'</div>').join('');
+ $('#nums').innerHTML=names.map((s,n)=>'<button data-v="'+n+'" aria-pressed="'+(v===n)+'">'+id[0]+(n+1)+'</button>').join('');
+ $('#star').innerHTML=icon('star');$('#star').style.color=fav.has(id)?'#ac6b16':'inherit';$('#star').setAttribute('aria-pressed',fav.has(id));if(fav.has(id))$('#star svg').style.fill='#f6d174';
+ $('#saved').textContent=fav.size?'Favoriter: '+[...fav].join(' · '):'';
+ $('#legend').innerHTML=Array.from(['TXALBO','CYKSFEZO','CYKJZO'][tab],k=>'<div>'+icon(k)+labels[k]+'</div>').join('');
+ if(!tab){
+ const m=mon();$('#status').textContent=fmt(m)+' – '+fmt(shift(m,6))+' '+shift(m,6).getFullYear();
+ $('#cards').innerHTML='<h2>Måndag '+fmt(m)+'</h2>'+['IT-verktyg · Grupp B','Projektmöte','IT-verktyg · Grupp A'].map((s,i)=>'<article class="event"><small>'+['08:30–10:30','11:00–12:00','12:30–15:30'][i]+'</small><b>'+s+'</b></article>').join('')
+ }else{
+ const r=rows();$('#status').textContent=[f.C||'Alla kurser',f.Y||'Alla datum',f.K,f.J,f.S,r.length+' rader'].filter(Boolean).join(' · ');
+ $('#cards').innerHTML=r.map(([n,c,k,t,j])=>'<article><small>'+fmt(shift(new Date(),n))+' · '+k+(tab===2?' · '+j:'')+'</small><b>'+c+' · '+t+'</b></article>').join('')||'<p>Inga träffar. <button data-k="Z">Rensa filter</button></p>'
+ }}
+
+const sheet=$('#sheet');
+function popup(title,body){sheet.innerHTML='<h2>'+title+'</h2>'+body+'<button data-close>Stäng</button>';sheet.showModal()}
+function act(k){
+ if(sheet.open)sheet.close();
+ const f=filters[tab];
+ if(k==='X')return calendar(date,d=>{date=d;draw()});
+ if(k==='T')date=new Date();
+ if(k==='<'||k==='>')date=shift(date,k==='<'?-7:7);
+ if(k==='Z')filters[tab]={};
+ if(k==='A'||k==='F'||k==='O'){
+ let keys=k==='A'?'LB':k==='F'?'KSZ':Array.from(['TLB','CYKSEZ','CYKJZ'][tab]).filter(x=>!layouts[v][tab].includes(x)).join('');
+ if(!keys)keys=tab?'Z':'TLB';
+ return popup(labels[k],Array.from(keys,x=>'<button data-k="'+x+'">'+icon(x)+labels[x]+'</button>').join(''))
+ }
+ if(options[k])return popup(labels[k],options[k].map((s,i)=>tab===2&&s==='Lektion'?'':'<button data-opt="'+k+'" data-i="'+i+'" aria-pressed="'+((f[k]||options[k][0])===s)+'">'+s+'</button>').join(''));
+ if('LBE'.includes(k))return popup(labels[k],'<p>'+(k==='E'?(f.C?f.C+' · '+rows().length+' rader för Moodle':'Välj först en kurs i bokmenyn.'):'Här öppnas formuläret i Veckovyn. I testet sparas inget.')+'</p>');
+ draw()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.k)return act(d.k);
+ if(d.close!==undefined)return sheet.close();
+ if(d.opt){sheet.close();if(+d.i)filters[tab][d.opt]=options[d.opt][+d.i];else delete filters[tab][d.opt]}
+ else if(d.tab!==undefined)tab=+d.tab;
+ else if(d.v!==undefined)v=+d.v;
+ else if(b.id==='prev'||b.id==='next')v=(v+(b.id==='next'?1:5))%6;
+ else if(b.id==='star'){const c=code();if(fav.has(c))fav.delete(c);else fav.add(c)}
+ else return;
+ draw()
+});
+draw()
+</script></html>
