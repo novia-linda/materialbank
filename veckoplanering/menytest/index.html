@@ -1,0 +1,149 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Guldstigen · 20 mobilmenyer</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#263e32;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:510px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 10px 24px}
+h1{font:bold 26px Georgia;margin:4px 0 12px}button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;border-radius:10px;min-height:44px;min-width:0;padding:0 6px}
+button{display:flex;align-items:center;justify-content:center;flex:1;position:relative;font-weight:650}button:active{background:#e2ebdb}button:focus-visible,select:focus-visible{outline:2px solid #aa6b19}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+.pick,.row,.top{display:flex;align-items:center}.top{justify-content:space-between;font-size:13px;font-weight:600;color:#526459}
+.pick{gap:5px;margin-bottom:12px}.pick button,select,.top button{background:#fffefa;border:1px solid #d5dccf;font-weight:600}.pick button{flex:0 0 43px}select{flex:1;font-size:15px}.top button{flex:none;padding:0 12px;gap:6px}
+#sample{margin:0 -2px}.bar{color:#46584e}.row{gap:2px}.row .date{flex:0 0 62px;white-space:nowrap;gap:5px;line-height:1.2;font-size:15px;font-variant-numeric:tabular-nums;color:#284b39}
+.row .wide{flex:0 0 108px}.date svg{width:16px}.row .head{margin-right:auto;white-space:nowrap;flex:1 0 auto;font:bold 20px Georgia;color:#244333;padding:0 6px}
+.row button{padding:0 2px}.row button[aria-pressed=true]{background:#e2ebdc;color:#264e3a;box-shadow:inset 0 0 0 1px #b5c8ae}
+.pane{padding:3px;background:#fffef9;border:1px solid #d8dfd1;border-radius:16px}
+.tint .row:first-child{background:linear-gradient(115deg,#edf2df,#dbe7d4);border:1px solid #cbd9bf;border-radius:12px}
+.gold .row:first-child{background:linear-gradient(115deg,#fff8e4,#f6e5bb);border-radius:12px}
+.line button[aria-pressed=true]{box-shadow:inset 0 -3px #385942;background:#ffffffa8}
+.dot button[aria-pressed=true]{background:transparent;box-shadow:none}.dot button[aria-pressed=true]:after{content:'';position:absolute;bottom:2px;width:5px;height:5px;background:#97641c;border-radius:50%}
+.pill button[aria-pressed=true]{border-radius:35px;background:#325441;color:white;box-shadow:none}
+.sun button[aria-pressed=true]{background:#ffefc6;color:#805212;box-shadow:inset 0 0 0 1px #e1c47e}
+.edge button[aria-pressed=true]{background:#fffef9;box-shadow:inset -2px -3px #3a5542}
+.split .row+.row{border-top:1px solid #dce1d7}.chip .date{background:#fffdf6;border:1px solid #dedecf;border-radius:22px}
+.group .period{background:#e3e9de;border-radius:0}.group .D{border-radius:12px 0 0 12px}.group .M{border-radius:0 12px 12px 0}
+#forest{position:relative;overflow:hidden;border:1px solid #ced8c3;border-radius:18px;margin:9px 0;background:#dee7d4}.world{width:100%;height:auto}.dog{position:absolute;width:10%;left:4%;bottom:19%}.dog svg{width:100%;height:auto}
+#forest b{position:absolute;top:8px;left:8px;letter-spacing:1px;font-size:11px;color:#40563d;background:#fff9e6;border:1px solid #789574;border-radius:6px;padding:6px 9px}
+#hint{font-size:14px;min-height:38px;margin:8px 0;color:#465c50;line-height:1.4}
+#list{border-radius:14px;padding:15px;background:#fffdf6;margin-top:8px}#list p{border-top:1px solid #e3e6dc;margin-bottom:0;padding-top:12px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:15px;padding:12px 0}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#grid button{background:white;border:1px solid #d7ddce;font-size:14px}#grid .selected{background:#365842;color:white}
+#star[aria-pressed=true]{background:#fbeac0;color:#92580e}#star[aria-pressed=true] svg{fill:#efbe52}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}#keys div{display:flex;align-items:center;gap:8px}
+dialog{border:1px solid #c2d0ba;border-radius:16px;background:#fffef9;color:#284335}dialog::backdrop{background:#1b332f55}dialog button{width:100%;padding:0 14px}input{font-size:16px;min-height:44px}
+@media(max-width:355px){.row .head{font-size:16px}.row .date{font-size:13px;flex-basis:54px}.row .wide{flex-basis:94px}.row{gap:0}main{padding-inline:7px}.pick button{flex-basis:38px}select{font-size:13px}}
+</style><main><div class="top">MOBILTEST · 20 FÖRSLAG<button id="star" aria-label="Markera favorit"></button></div><h1>Guldstigens meny</h1>
+<div class="pick"><button id="prev" aria-label="Förra förslaget">‹</button><select aria-label="Välj förslag"></select><button id="next" aria-label="Nästa förslag">›</button></div>
+<div id="sample"><div class="bar"></div><div id="forest"><svg class="world" viewBox="0 0 600 375" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <pattern id="water" width="35" height="26" patternUnits="userSpaceOnUse"><path d="M2 15h12m-3 4h14m5-15h3" fill="none" stroke="#b3cfc4" stroke-width="1.4" stroke-linecap="round" opacity=".65"/></pattern>
+ <pattern id="specks" width="30" height="25" patternUnits="userSpaceOnUse"><path d="M3 7h3m14 12h4" stroke="#527758" opacity=".2" stroke-width="1.5" stroke-linecap="round"/></pattern>
+ <g id="pine"><ellipse cx="0" cy="5" rx="11" ry="3" fill="#496a48" opacity=".18"/><path d="M-1-9h3V5h-3z" fill="#7e643e"/><path d="M0-30 11-13h-4l7 11h-28l7-11h-4z" fill="#487451"/><path d="M0-30v28h-14l7-11h-4z" fill="#5f8757"/></g>
+ <g id="shrub"><circle cx="-7" cy="0" r="6" fill="#779964"/><circle cx="1" cy="-4" r="8" fill="#8aab72"/><circle cx="8" cy="0" r="6" fill="#729864"/><path d="M-7 1v2m9-8v2m6 3v2" stroke="#d8e2ae" stroke-width="2" stroke-linecap="round"/></g>
+ <g id="flower"><path d="M0 1v8m-2-3 2 2 3-3" fill="none" stroke="#517a4e" stroke-width="1.4"/><circle r="3" fill="#fff2bc"/><circle r="1.2" fill="#d28840"/></g>
+ <g id="stone"><path d="m-8 2 3-6 8-2 6 7-3 4h-13z" fill="#9aa48c"/><path d="m-8 2 3-6 8-2 3 3-8 1-2 4z" fill="#bac0a5"/></g>
+ <g id="sparkle"><path d="M0-5 1 0 6 1 1 2 0 7-1 2-6 1-1 0z" fill="#fff0c1"/></g>
+</defs>
+<path fill="#dce7d3" d="M0 0h600v375H0z"/><path fill="url(#water)" d="M0 0h600v375H0z"/>
+<circle cx="510" cy="64" r="32" fill="#fff0be" opacity=".95"/><circle cx="510" cy="64" r="42" fill="none" stroke="#f9f1c8" opacity=".85"/>
+<path d="M12 302q15-42 49-53 17-16 38-36 17-21 59-33 15-14 42-36 24-23 67-22 22-21 58-27 25-18 55-21 44-23 89-13 38 1 64 28 29 13 33 47 15 25 7 52-6 26-41 43-15 21-48 29-26 26-79 30-42 19-82 17-45 20-85 19-55 23-105 12-56 18-92-3-22-9-29-33z" fill="#517b66" opacity=".26"/>
+<path d="M10 286q15-42 49-53 17-16 38-36 17-21 59-33 15-14 42-36 24-23 67-22 22-21 58-27 25-18 55-21 44-23 89-13 38 1 64 28 29 13 33 47 15 25 7 52-6 26-41 43-15 21-48 29-26 26-79 30-42 19-82 17-45 20-85 19-55 23-105 12-56 18-92-3-22-9-29-33z" fill="#b8cb91" stroke="#729b73" stroke-width="3"/>
+<path d="M17 286q15-38 47-47 18-16 39-38 19-23 56-31 15-12 43-36 27-22 68-22 19-21 56-28 25-18 55-21 41-22 86-13 33 1 58 27 29 13 34 44 15 26 6 51-7 22-39 38-17 21-47 28-30 28-77 32-44 18-82 16-42 20-85 19-56 23-105 12-51 17-85-3-20-8-28-28z" fill="url(#specks)" stroke="#d1dbad" stroke-width="2"/>
+<path d="M44 309c22 18 52 3 78 3S155 294 189 274 237 263 261 225s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#8ba577" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+<path d="M44 304c22 18 52 3 78 3S155 289 189 269 237 258 261 220s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#ead7a9" stroke-width="19" stroke-linecap="round"/>
+<path d="M44 304c22 18 52 3 78 3S155 289 189 269 237 258 261 220s69-17 101-51 53-37 85-44 66 2 80-33" fill="none" stroke="#b59565" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 10" opacity=".7"/>
+<g transform="translate(456 206)"><path d="M-47-11q12-15 35-12 11-12 32-7 29 4 34 19 2 11-21 13-20 12-41 8-20 7-36-2-8-7-3-19" fill="#91ad87"/><path d="M-43-9q11-13 33-11 13-13 32-7 25 4 28 17 2 8-21 10-21 11-39 6-19 8-33-2-6-4 0-13" fill="#8fbdb6"/><path d="M-25-11h15m-7 5h9m24-10h13M2 0h12" stroke="#d0e4d4" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(293 151)"><ellipse cx="0" cy="7" rx="27" ry="8" fill="#53764b" opacity=".24"/><path d="M-21-12h43V8h-43z" fill="#e7ba7c"/><path d="M-25-11-3-34l30 23z" fill="#9c593b"/><path d="M-25-11-3-34l3 4-18 19z" fill="#bb7951"/><path d="M0-7h9v15H0z" fill="#795940"/><path d="M-15-7h8v7h-8z" fill="#f7e6b4"/><path d="M13-27h6v10h-6z" fill="#995d44"/></g>
+<g transform="translate(480 99)"><path d="M-2 8v-28" stroke="#725638" stroke-width="3"/><path d="M0-22h19l-5 6 5 6H0z" fill="#c8754e"/><circle cx="9" cy="-16" r="2.5" fill="#fee49a"/></g>
+<use href="#pine" x="79" y="262"/><use href="#pine" x="96" y="244"/><use href="#pine" x="114" y="252"/><use href="#pine" x="173" y="215"/><use href="#pine" x="190" y="200"/><use href="#pine" x="209" y="193"/><use href="#pine" x="209" y="314"/><use href="#pine" x="237" y="294"/><use href="#pine" x="298" y="271"/><use href="#pine" x="315" y="270"/><use href="#pine" x="369" y="117"/><use href="#pine" x="389" y="99"/><use href="#pine" x="410" y="94"/><use href="#pine" x="495" y="169"/><use href="#pine" x="515" y="166"/><use href="#pine" x="533" y="153"/><use href="#pine" x="548" y="124"/>
+<use href="#shrub" x="60" y="276"/><use href="#shrub" x="126" y="280"/><use href="#shrub" x="226" y="213"/><use href="#shrub" x="249" y="284"/><use href="#shrub" x="341" y="241"/><use href="#shrub" x="369" y="213"/><use href="#shrub" x="444" y="83"/><use href="#shrub" x="524" y="188"/>
+<use href="#flower" x="75" y="332"/><use href="#flower" x="85" y="329"/><use href="#flower" x="159" y="237"/><use href="#flower" x="165" y="246"/><use href="#flower" x="322" y="165"/><use href="#flower" x="330" y="170"/><use href="#flower" x="404" y="197"/><use href="#flower" x="413" y="202"/><use href="#flower" x="469" y="161"/><use href="#stone" x="144" y="328"/><use href="#stone" x="339" y="251"/><use href="#stone" x="438" y="237"/>
+<use href="#sparkle" x="103" y="126"/><use href="#sparkle" x="123" y="143"/><use href="#sparkle" x="557" y="61"/><use href="#sparkle" x="574" y="78"/><use href="#sparkle" x="531" y="263"/>
+</svg><div class="dog"><svg viewBox="0 0 64 49"><ellipse cx="33" cy="44" rx="22" ry="4" fill="#354c33" opacity=".26"/><path d="M21 33c-2 8-12 6-15-1-1-3 1-7 3-5 3 4 7 3 11 2" fill="#d69a4c" stroke="#795432" stroke-width="2"/><path d="M17 34c0-8 9-13 18-11 9 1 12 5 10 14l-4 6h-7l-1-4-9 1-2 3h-6z" fill="#e8b565" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M34 26c-2-4-1-12 4-15 8-5 17 0 17 7l6 5-2 6-10 3c-7 3-14 0-15-6z" fill="#f1c579" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M39 13c-6-1-9 6-8 10s5 7 8 5c3-3 4-12 0-15z" fill="#c58745" stroke="#795432" stroke-width="1.7"/><path d="M36 29c2 3 6 6 13 5l-8 7-6-4z" fill="#62815c" stroke="#34543c" stroke-width="1.4"/><circle cx="49" cy="19" r="2" fill="#312b24"/><path d="M57 22h4v3h-4z" fill="#312b24"/><path d="M49 27q5 2 9-1" fill="none" stroke="#795432" stroke-width="1.1"/></svg></div><b>✦　SKOGSSTIGEN</b></div><div id="list" hidden></div></div>
+<div id="hint" role="status"></div><div id="grid"></div><details><summary>Vad betyder ikonerna?</summary><div id="keys"></div></details><p style="font-size:13px;color:#59695d">Prototyp med exempeldatum. Favoriterna finns kvar tills sidan laddas om. Inga ändringar görs i din planering.</p>
+<dialog><form method="dialog"></form></dialog></main><script>
+const variants=[
+['Skogsbryn','H<x>T|KL DVM ?FS','tint pane'],
+['Körsbärsstil','H<x>S|KLDVM?FT','tint pane'],
+['Mittdatum','<X>T?|KLDVMFS','pane split'],
+['På en rad','<x>KLDVMO','line'],
+['Gyllene rad','HFS|<x>KLDVMO','gold sun'],
+['Små prickar','T<X>?|KLDVMFS','dot'],
+['Kalenderflikar','<X>FS|KLDVMT?','group pane'],
+['Solsken','<X>T?|DVMKLFS','sun gold'],
+['Två lägen','KL<X>|DVMFT?S','pill pane'],
+['Veckans rytm','<x>DVM|KLT?FS','group chip'],
+['Tunn kant','H<x>T|KLDVM?FS','edge pane'],
+['Bara ikoner','<X>T?|KLdvmFS','pane split'],
+['Blad & rutor','KL<X>|dvmT?FS','tint line'],
+['Lätt som luft','<x>KLdvmO','dot'],
+['Guldknappar','T<X>O|KLdvm?','gold sun pane'],
+['Datum först','X<>T?|KLDVMFS','chip split'],
+['Tumgrepp','DVMKLFS|T<X>?','line pane'],
+['Kompakt stig','KLxDVMO','pane edge'],
+['Minimalt','<x>QRO','tint pill'],
+['Grön glänta','<X>TO|KLDVM?','tint pane edge']
+].map(([n,s,c])=>[n,s.replaceAll(' ','').replace('ab','x'),c]);
+const labels={'<':'Föregående','>':'Nästa',K:'Karta',L:'Att göra',D:'Dag',V:'Vecka',M:'Månad',T:'I dag','?':'Utan datum',F:'Fånga upp',S:'Ljud',O:'Fler val',X:'Välj datum',d:'Dag',v:'Vecka',m:'Månad',Q:'Välj karta eller lista',R:'Välj tidsperiod'};
+const paths={'<':'M15 5l-7 7 7 7','>':'M9 5l7 7-7 7',K:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17',L:'M2 5l2 2 3-4m3 2h11M2 12l2 2 3-4m3 2h11M2 19l2 2 3-4m3 2h11',T:'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',F:'M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l4 2',S:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6',O:'M4 12h.5m7.3 0h.5m7.3 0h.5',star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4L7 14.5l-5-5 7-1z'};
+const cal='M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18';
+paths.d=cal+'M14 15.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0';paths.v=cal+'M7 14h10m-10 3h6';paths.m=cal+'M9 10v11m6-11v11M3 15.5h18';
+const icon=k=>paths[k]?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='O'?3.5:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>':k;
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),fav=new Set();
+let i=1,date=new Date(2026,11,13,12),period='D',mode='K',sound=true;
+const today=()=>new Date(2026,11,13,12);
+function dateText(short){
+ if(period==='?')return short?'?':'Utan datum';
+ if(period==='M')return date.toLocaleDateString('sv-SE',short?{month:'short'}:{month:'short',year:'numeric'}).replace('.','');
+ if(period==='V'){let d=new Date(date);d.setDate(d.getDate()+4-(d.getDay()||7));return 'V '+Math.ceil(((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000+1)/7)}
+ return (short?'':['Sö','Må','Ti','On','To','Fr','Lö'][date.getDay()]+' ')+date.getDate()+(short?'.'+(date.getMonth()+1):' '+['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'][date.getMonth()]);
+}
+function button(k){
+ if(k==='H')return '<span class="head">Guldstigen</span>';
+ const key=k.toUpperCase(),isDate=key==='X',active=key===period||key===mode||key==='S'&&sound;
+ const label=isDate?'Välj datum · '+date.toLocaleDateString('sv-SE'):labels[k];
+ const val=isDate?dateText(k==='x'):k==='Q'?icon(mode):k==='R'?period:icon(k==='S'&&!sound?'mute':k);
+ return '<button data-key="'+k+'" title="'+label+'" aria-label="'+label+'" class="'+(isDate?'date '+(k==='X'?'wide':''):('DVM'.includes(key)?'period ':'')+key)+'" '+('KLDVM?S'.includes(key)?'aria-pressed="'+active+'"':'')+'>'+val+'</button>'
+}
+
+function draw(msg){
+ const [name,layout,style]=variants[i];
+ $('select').value=i;$('.bar').className='bar '+style;
+ $('.bar').innerHTML=layout.split('|').map(row=>'<div class="row">'+Array.from(row,button).join('')+'</div>').join('');
+ $('#star').innerHTML=icon('star')+' '+(fav.size||'');$('#star').setAttribute('aria-pressed',fav.has(i));
+ $('#grid').innerHTML=variants.map((v,n)=>'<button data-index="'+n+'" class="'+(n===i?'selected':'')+'">'+pad(n+1)+(fav.has(n)?' ★':'')+'</button>').join('');
+ $('#hint').textContent=msg||[labels[mode],labels[period],dateText(false)].join(' · ');
+ $('#forest').hidden=mode!=='K';$('#list').hidden=mode==='K';
+ $('#list').innerHTML='<b>Att göra · '+dateText(false)+'</b><p>○　Förbered en lektion</p><p>○　Planera nästa vecka</p>';
+}
+const dialog=$('dialog'),form=$('form');
+function menu(keys){
+ form.innerHTML=Array.from(keys,k=>'<button type="button" data-key="'+k+'">'+labels[k]+'</button>').join('')+'<button>Stäng</button>';
+ dialog.showModal();
+}
+function act(k){
+ if(dialog.open)dialog.close();
+ const key=k.toUpperCase();
+ if(key==='X'){
+ form.innerHTML='<label>Välj datum <input type="date" value="'+date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'"></label><button>Stäng</button>';
+ $('input').onchange=e=>{if(e.target.value){date=new Date(e.target.value+'T12:00');if(period==='?')period='D';dialog.close();draw()}};
+ return dialog.showModal()
+ }
+ if(key==='O')return menu(Array.from('<>KLDVMT?FS').filter(x=>!variants[i][1].toUpperCase().includes(x)&&!(x==='K'&&variants[i][1].includes('Q'))&&!(x==='L'&&variants[i][1].includes('Q'))&&!('DVM'.includes(x)&&variants[i][1].includes('R'))).join(''));
+ if(key==='Q')return menu('KL');
+ if(key==='R')return menu('DVM');
+ if(key==='S'){sound=!sound;return draw('Ljud '+(sound?'på':'av')+' · tyst förhandsvisning')}
+ if(key==='F')return draw('Fånga upp · Här skulle du se ogjorda uppgifter.');
+ if(key==='T'){date=today();period='D'}
+ if('DVM?'.includes(key))period=key;
+ if('KL'.includes(key))mode=key;
+ if('<>'.includes(key)){const d=key==='>'?1:-1;if(period==='?')period='D';if(period==='M')date.setMonth(date.getMonth()+d,1);else date.setDate(date.getDate()+d*(period==='V'?7:1))}
+ draw()
+}
+function choose(n){i=(n+20)%20;draw()}
+$('select').innerHTML=variants.map(([s],n)=>'<option value="'+n+'">'+pad(n+1)+' · '+s+'</option>').join('');
+$('select').onchange=e=>choose(+e.target.value);
+$('#prev').onclick=()=>choose(i-1);$('#next').onclick=()=>choose(i+1);
+$('#star').onclick=()=>{if(fav.has(i))fav.delete(i);else fav.add(i);draw('Favoriter: '+(Array.from(fav,n=>pad(n+1)).join(', ')||'inga'))};
+$('#grid').onclick=e=>{if(e.target.dataset.index!==undefined)choose(+e.target.dataset.index)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b){e.preventDefault();act(b.dataset.key)}});
+$('#keys').innerHTML=Array.from('KLDVMdvmT?FSO',k=>'<div>'+icon(k)+' '+labels[k]+'</div>').join('');
+draw()
+</script></html>
