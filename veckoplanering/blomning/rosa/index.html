@@ -1,0 +1,43 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f6ef"><title>Körsbärsdalen · Fyra varianter av tvåan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#304c40;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom))}header,.bar,.sample,button{display:flex;align-items:center}header,.bar{justify-content:space-between}header{font-weight:650;font-size:14px}small{font-size:13px;font-weight:500;color:#52675b}h1{font: bold 29px Georgia,serif;margin:10px 0 14px;letter-spacing:-.7px}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #d6ddd4;background:#fffefa;min-height:48px;border-radius:15px;justify-content:center;gap:8px}button:active{opacity:.76}button:focus-visible{outline:3px solid #ac6481}#scene{display:block;width:100%;position:relative;overflow:hidden;border:1px solid #edcdd7;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#fffdf7,#fbe5e7 77%,#f6d4df);padding:0}#big{height:clamp(148px,27vh,255px);display:grid;place-items:center}#big svg{width:clamp(112px,20vh,188px);overflow:visible;filter:drop-shadow(0 6px 6px #91476923)}.sample{margin:0 10px 10px;border-radius:12px;gap:8px;padding:8px;border:1px solid #e8cad5;background:radial-gradient(ellipse at 95% 0%,#f7d9e4,transparent 75%),linear-gradient(125deg,#fff5ef,#fce8ed);color:#74334f;font:bold 19px Georgia,serif}#mini,#mini svg{width:25px;height:25px;overflow:visible}#mini{filter:drop-shadow(0 2px 2px #bd879b30)}.sample b{margin-left:auto;background:#934662;color:white;font:26px/38px Arial;width:38px;border-radius:10px}.sample i{font:22px Arial;color:#43574c;width:30px}.bar{margin:14px 0}.bar strong{font: bold 21px Georgia;color:#74334f}#replay{background:#345747;color:white;padding:0 14px;font-weight:600;font-size:14px;border:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}nav button{justify-content:start;padding:9px;font-weight:600;font-size:15px;min-height:58px}nav span{font-size:13px;font-variant-numeric:tabular-nums;background:#eef0e9;padding:7px;border-radius:10px}button[aria-pressed=true]{background:#f9e3eb;border-color:#c6819c;color:#74334f}button[aria-pressed=true] span{background:#934662;color:white}p{font-size:14px;line-height:1.45;margin:12px 0;color:#52675b}@media(max-width:365px){main{padding-inline:10px}nav button{font-size:13px;padding:5px;gap:5px}.sample{font-size:16px;gap:5px}.bar strong{font-size:18px}}
+</style><main><header>Veckovyn <small>02 · Ett blad i taget</small></header><h1>Körsbärsdalen</h1>
+<button id="scene" aria-label="Spela upp blomningen igen"><span id="big"></span><span class="sample" aria-hidden="true"><span id="mini"></span>Körsbärsdalen<b>＋</b><i>⟳</i></span></button>
+<div class="bar"><strong id="name" aria-live="polite"></strong><button id="replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>Spela igen</button></div>
+<nav aria-label="Välj blomning"></nav><p>Tryck på en variant för att se den igen. Den lilla blomman i rubriken har samma storlek som i Veckovyn.</p></main><script>
+const names=['Medsols','Sol­fjäder','Spiral','Mjuka vågor'], ids=['2A','2B','2C','2D'];
+const q=s=>document.querySelector(s);
+const flower='<svg aria-hidden="true" viewBox="-24 -24 48 48"><g fill="#c77899" opacity=".85">'+'<ellipse rx="7" ry="7"/>'.repeat(5)+'<circle r="7"/></g><circle class="gold" r="0" fill="#f3c895"/></svg>';
+const flowers=['#big','#mini'].map(id=>{const el=q(id);el.innerHTML=flower;return el.firstChild});
+let current=0,frame;
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t));
+function draw(svg,t,n){
+ const delay=[172,210,185,235][n], duration=[650,530,730,610][n];
+ const time=t-380;
+ svg.querySelectorAll('ellipse').forEach((el,i)=>{
+  const order=n===1?[0,1,3,4,2][i]:i;
+  const u=clamp((time-delay*order)/duration),v=ease(u),wave=Math.sin(Math.PI*v);
+  let angle=i*72, width=7+v, length=7+5*v, distance=11*v;
+  if(n===1){width-=2.7*wave;angle+=(i===0?0:i<3?-32:32)*(1-v)}
+  if(n===2){angle-=100*(1-v);width-=1.7*wave;distance+=1.2*wave}
+  if(n===3){const pulse=Math.sin(Math.PI*u)**2;
+    width+=1.5*pulse;length+=2*pulse;distance+=2.6*pulse}
+  el.setAttribute('rx',width);el.setAttribute('ry',length);
+  el.setAttribute('transform','rotate('+angle+') translate(0 '+(-distance)+')');
+ });
+ const finish=4*delay+duration;
+ svg.querySelector('g circle').setAttribute('r',7*(1-ease((time-finish+420)/420)));
+ svg.querySelector('.gold').setAttribute('r',4*ease((time-finish+200)/390));
+}
+function play(n,still=false){
+cancelAnimationFrame(frame);current=n;
+q('#name').textContent=ids[n]+' · '+names[n];
+document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
+let start;
+function tick(now){if(start===undefined)start=now;const t=still?0:now-start;flowers.forEach(svg=>draw(svg,t,n));if(!still&&t<2250)frame=requestAnimationFrame(tick)}
+tick(performance.now());
+}
+names.forEach((s,i)=>{const btn=document.createElement('button');btn.innerHTML='<span>'+ids[i]+'</span>'+s;btn.onclick=()=>play(i);q('nav').append(btn)});
+q('#scene').onclick=q('#replay').onclick=()=>play(current);
+play(0);
+</script></html>
