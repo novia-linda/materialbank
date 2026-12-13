@@ -28,9 +28,71 @@
  .topActions #githubDot{margin:0 4px 0 0}
 }
 </style>
+<style>
+main.welcome-active{max-width:100%;padding:clamp(10px,2.4vw,20px) 12px 22px;margin-inline:auto}
+main.welcome-active > :not(#welcomeView):not(dialog):not(#status){display:none!important}
+main.welcome-active > #status{margin:8px auto 0;max-width:390px;text-align:center}
+main.welcome-active > #status:empty{display:none}
+#welcomeView{width:min(100%,410px);margin:0 auto;text-align:center;color:#294f3e;border:1px solid #d9ded5;border-radius:24px;overflow:hidden;background:#fffdf5;box-shadow:0 6px 20px #294f3e0b}
+.welcomeIntro{display:block;margin:0;padding:17px 12px 12px;background:#fffdf5}
+.welcomeIntro h1{font:bold clamp(32px,9vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 6px}
+.welcomeIntro p{font-size:13px;color:#62776a;letter-spacing:.025em;margin:0}
+.welcomeLandscape{display:block;width:100%;height:auto;max-height:min(59vh,535px);background:#F8E1E6}
+.welcomeActions{padding:15px 20px 14px}
+#welcomeConnect{width:100%;min-height:52px;border:1px solid #294f3e;border-radius:14px;background:#294f3e;color:#fffdf5;font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}
+#welcomeConnect:hover:not(:disabled){background:#365b48}
+#welcomeConnect svg{width:20px;height:20px;flex:none}
+.welcomeActions p{font-size:11px;color:#62776a;margin:9px 0 0}
+.welcomeRunningDog{display:none}
+#welcomeView.welcome-motion .welcomeRunningDog{display:inline}
+#welcomeView.welcome-motion .welcomeStillDog{display:none}
+#welcomeView.welcome-motion .welcomeDogHop{animation:welcomeHop .6s ease-in-out 10}
+@keyframes welcomeHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){
+ #welcomeView.welcome-motion .welcomeRunningDog{display:none}
+ #welcomeView.welcome-motion .welcomeStillDog{display:inline}
+ #welcomeView.welcome-motion .welcomeDogHop{animation:none}
+}
+@media(max-height:550px) and (orientation:landscape){.welcomeLandscape{max-height:50vh}}
+</style>
 </head>
 <body>
 <main>
+<section id="welcomeView" hidden aria-labelledby="welcomeTitle"><header class="welcomeIntro"><h1 id="welcomeTitle">Veckovyn</h1><p>Guldstigen &amp; Körsbärsdalen</p></header><svg class="welcomeLandscape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476" role="img" aria-label="Körsbärsträd i en grön dal. En gyllene stig leder uppåt, med en liten golden retriever på väg.">
+<defs>
+ <linearGradient id="welcomeSky" x2=".16" y2="1"><stop stop-color="#F8E1E6"/><stop offset="1" stop-color="#FAEBCF"/></linearGradient>
+ <g id="welcomeDog">
+  <path d="M-24 0 Q-40 -5 -42 -24 Q-40 -28 -35 -22 Q-28 -10 -18 -11" fill="none" stroke="#B8793D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-20 2 Q-26 16 -23 25 L-13 25 Q-9 23 -13 21 L-16 13 L-5 4 M16 -1 Q20 12 18 23 L28 23 Q33 22 28 18 L26 3" fill="#B8793D"/>
+  <path d="M-30 -9 Q-31 -20 -17 -24 Q1 -27 15 -20 L29 -27 Q39 -24 35 -10 Q27 7 6 9 Q-22 14 -30 -9Z" fill="#DDA45F"/>
+  <path d="M-21 3 Q-22 15 -18 25 L-7 25 Q-3 23 -8 20 L-11 11 L0 5 M12 4 Q12 15 10 24 L21 24 Q26 23 21 19 L21 5" fill="#E9B977"/>
+  <path d="M15 -20 Q18 -36 32 -39 Q45 -39 48 -26 L55 -21 Q59 -16 52 -12 L38 -11 Q33 -4 28 -6 Q18 -10 15 -20" fill="#E9B977"/>
+  <path d="M23 -34 Q15 -35 16 -19 Q15 -11 24 -12 Q32 -15 31 -30 Q28 -36 23 -34" fill="#BB8045"/>
+  <circle cx="41" cy="-25" r="2.25" fill="#24392E"/><ellipse cx="54" cy="-18" rx="3.5" ry="2.8" fill="#24392E"/>
+  <path d="M34 -13 L39 -7" stroke="#87405D" stroke-width="3.3" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="360" height="476" fill="url(#welcomeSky)"/>
+<circle cx="267" cy="85" r="45" fill="#F8D99D"/>
+<path d="M0 211 Q71 128 165 215 Q255 120 360 187 V476 H0Z" fill="#B5CBB1"/>
+<path d="M0 267 Q113 193 210 270 Q306 212 360 219 V476 H0Z" fill="#668775"/>
+<path d="M0 347 Q101 294 188 332 Q272 271 360 322 V476 H0Z" fill="#4D755F"/>
+<path d="M0 398 Q88 347 177 386 Q279 343 360 374 V476 H0Z" fill="#365B48"/>
+<path fill="#F3D59A" d="M61 476 C119 430 231 413 229 368 C229 345 170 333 165 312 C158 291 198 274 205 254 L214 251 C213 277 181 295 188 309 C199 329 266 336 269 368 C274 424 180 453 156 476Z"/>
+<path d="M67 276 Q72 214 76 175 M71 222 Q48 200 40 188 M73 212 Q95 184 104 166" fill="none" stroke="#294F3E" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(68 168) scale(0.88)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#D18CA6" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#D18CA6" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#D18CA6" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#D18CA6" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#D18CA6" transform="rotate(288)"/><circle r="10" fill="#F9F5E9"/></g><g transform="translate(34 192) scale(0.62)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(288)"/><circle r="10" fill="#F3D59A"/></g><g transform="translate(103 200) scale(0.62)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(288)"/><circle r="10" fill="#F9F5E9"/></g><g transform="translate(75 219) scale(0.5)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#CF819D" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#CF819D" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#CF819D" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#CF819D" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#CF819D" transform="rotate(288)"/><circle r="10" fill="#F3D59A"/></g><g transform="translate(19 152) scale(0.36)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(288)"/><circle r="10" fill="#F9F5E9"/></g><g transform="translate(109 150) scale(0.42)"><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(0)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="18" ry="27" fill="#E7B4C6" transform="rotate(288)"/><circle r="10" fill="#F3D59A"/></g>
+<g fill="#D8E1C7" opacity=".88"><ellipse cx="19" cy="385" rx="9" ry="3" transform="rotate(-26 19 385)"/><ellipse cx="37" cy="378" rx="8" ry="3" transform="rotate(28 37 378)"/><ellipse cx="305" cy="426" rx="11" ry="3" transform="rotate(-20 305 426)"/><ellipse cx="323" cy="418" rx="8" ry="3" transform="rotate(20 323 418)"/><ellipse cx="294" cy="314" rx="6" ry="2" transform="rotate(-17 294 314)"/></g>
+<g fill="#E7B4C6"><circle cx="24" cy="325" r="3"/><circle cx="34" cy="337" r="2"/><circle cx="319" cy="372" r="3"/><circle cx="327" cy="383" r="2"/></g>
+<g class="welcomeStillDog" transform="translate(209 291) scale(.56)"><use href="#welcomeDog"/></g>
+<g class="welcomeRunningDog">
+ <g transform="translate(112 455)">
+  <animateMotion id="welcomeDogMotion" begin="indefinite" dur="6s" fill="freeze" path="M0 0 C37 -28 137 -46 134 -87 C132 -116 65 -127 65 -144 Q65 -162 98 -197"/>
+  <g class="welcomeDogScale"><animateTransform id="welcomeDogScale" attributeName="transform" type="scale" begin="indefinite" dur="6s" values=".86;.78;.63;.49" keyTimes="0;.36;.7;1" fill="freeze"/>
+   <g class="welcomeDogHop"><use href="#welcomeDog"/></g>
+  </g>
+ </g>
+</g>
+</svg><div class="welcomeActions"><button id="welcomeConnect" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m12-9h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Logga in på GitHub</button><p>Din nyckel sparas bara under den här sessionen.</p></div></section>
 
 <h1 class="visuallyHidden">Veckovyn</h1>
 <section class="panel compactTop" aria-label="Vecka och anslutning">
@@ -199,4 +261,5 @@
 </dialog>
 
 <script type="module" src="./app.js?v=cherry-compact-1"></script>
+<script type="module" src="./welcome.js?v=1"></script>
 </body></html>
