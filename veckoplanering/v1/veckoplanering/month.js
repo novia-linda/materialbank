@@ -1,7 +1,7 @@
 import { state, today } from './state.js';
 import { calendarWeek, dayMs, parseWeek } from './core/dates.js';
 import { $, node } from './ui.js';
-import { pickWeek, reflectWeek } from './navigation.js';
+import { pickWeek, reflectWeek } from './navigation.js?v=shared-1';
 
 let pickerMonth = 0;
 function showCalendar() {

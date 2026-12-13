@@ -1,13 +1,13 @@
-import { initInbox } from './inbox.js?v=cherry-compact-1';
+import { initInbox } from './inbox.js?v=shared-1';
 import { buildFilters, initCalendar, renderTable } from './calendar.js';
 import { calendarWeek, parseWeek } from './core/dates.js';
 import { initEditor, open, persistBlock } from './editor.js';
 import { initGestures } from './gestures.js';
 import { initGold } from './gold.js';
 import { initGrading } from './grading.js';
-import { initMonth } from './month.js';
+import { initMonth } from './month.js?v=shared-1';
 import { initMoodle } from './moodle.js';
-import { clearPlan, connected, initNavigation, load, reflectWeek } from './navigation.js';
+import { clearPlan, connected, initNavigation, load, reflectWeek } from './navigation.js?v=shared-1';
 import { state, today } from './state.js';
 import { initTimelog, openLog, paintAttached } from './timelog.js';
 import { $ } from './ui.js';
