@@ -36,7 +36,7 @@ dialog{border:1px solid #c2d0ba;border-radius:16px;background:#fffef9;color:#284
 .n6 .R,.n6 .Q{background:#e2ebdb}.n7 .Q{border-right:1px solid #c5d2c2;border-radius:0}.n9 .row:first-child{background:#f0f3e7;border-radius:12px}
 .n0 .date,.n4 .date{flex-basis:76px}.n1 .wide,.n3 .wide{flex-basis:100px}
 @media(max-width:365px){.folds .R:after,.folds .Q:after{margin-left:3px}.n1 .wide,.n3 .wide{flex-basis:88px}.n0 .date,.n4 .date{flex-basis:64px}}
-.stack{font-size:10px;letter-spacing:1px;line-height:1.15}.stack b{display:block;font-size:16px;letter-spacing:0}</style><main><div class="top">MOBILTEST · 21–30<button id="star" aria-label="Markera favorit"></button></div><h1>Guldstigens meny</h1>
+.stack{font-size:10px;letter-spacing:1px;line-height:1.15}.stack b{display:block;font-size:16px;letter-spacing:0}#picker{width:min(94vw,385px);padding:12px;border:1px solid #ced8ca;background:#fffefa;color:#284637;border-radius:22px;max-height:92dvh;overflow:auto}#picker button{padding:0;min-height:44px;width:100%;font-size:16px;border-radius:22px;flex:auto}#picker .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center}#picker small{font-size:11px;padding:12px 0;color:#55715c}#picker .months{display:grid;grid-template-columns:1fr 44px 44px;align-items:center;padding-left:8px}#picker .months button{font-size:26px}#picker .foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid #dfe5dc;padding-top:10px;margin-top:8px}#picker .foot button{background:#e8efdf;font-size:15px}#picker .foot button:first-child{background:transparent;border:1px solid #ccd5c9}#picker [aria-current=date]{box-shadow:inset 0 0 0 2px #c3913d}#picker [aria-pressed=true],#picker .foot button:last-child{background:#325743;color:white}#picker::backdrop{background:#22392955}</style><main><div class="top">MOBILTEST · 21–30<button id="star" aria-label="Markera favorit"></button></div><h1>Guldstigens meny</h1>
 <div class="pick"><button id="prev" aria-label="Förra förslaget">‹</button><select aria-label="Välj förslag"></select><button id="next" aria-label="Nästa förslag">›</button></div>
 <div id="sample"><div class="bar"></div><div id="forest"><svg class="world" viewBox="0 0 600 375" preserveAspectRatio="none" aria-hidden="true">
 <defs>
@@ -65,7 +65,30 @@ dialog{border:1px solid #c2d0ba;border-radius:16px;background:#fffef9;color:#284
 <use href="#sparkle" x="103" y="126"/><use href="#sparkle" x="123" y="143"/><use href="#sparkle" x="557" y="61"/><use href="#sparkle" x="574" y="78"/><use href="#sparkle" x="531" y="263"/>
 </svg><div class="dog"><svg viewBox="0 0 64 49"><ellipse cx="33" cy="44" rx="22" ry="4" fill="#354c33" opacity=".26"/><path d="M21 33c-2 8-12 6-15-1-1-3 1-7 3-5 3 4 7 3 11 2" fill="#d69a4c" stroke="#795432" stroke-width="2"/><path d="M17 34c0-8 9-13 18-11 9 1 12 5 10 14l-4 6h-7l-1-4-9 1-2 3h-6z" fill="#e8b565" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M34 26c-2-4-1-12 4-15 8-5 17 0 17 7l6 5-2 6-10 3c-7 3-14 0-15-6z" fill="#f1c579" stroke="#795432" stroke-width="2" stroke-linejoin="round"/><path d="M39 13c-6-1-9 6-8 10s5 7 8 5c3-3 4-12 0-15z" fill="#c58745" stroke="#795432" stroke-width="1.7"/><path d="M36 29c2 3 6 6 13 5l-8 7-6-4z" fill="#62815c" stroke="#34543c" stroke-width="1.4"/><circle cx="49" cy="19" r="2" fill="#312b24"/><path d="M57 22h4v3h-4z" fill="#312b24"/><path d="M49 27q5 2 9-1" fill="none" stroke="#795432" stroke-width="1.1"/></svg></div><b>✦　SKOGSSTIGEN</b></div><div id="list" hidden></div></div>
 <div id="hint" role="status"></div><div id="grid"></div><div class="refs">Jämför med</div><div id="refs"></div><details><summary>Vad betyder ikonerna?</summary><div id="keys"></div></details><p style="font-size:13px;color:#59695d">Prototyp med exempeldatum. Favoriterna finns kvar tills sidan laddas om. Inga ändringar görs i din planering.</p>
-<dialog><form method="dialog"></form></dialog></main><script>
+<dialog><form method="dialog"></form></dialog></main><dialog id="picker" aria-label="Välj datum"></dialog><script>
+function calendar(initial,save){
+ const el=document.getElementById('picker'),now=new Date();
+ let chosen=new Date(initial),month=new Date(initial.getFullYear(),initial.getMonth(),1,12);
+ const same=(a,b)=>a.toDateString()===b.toDateString();
+ function paint(){
+ const y=month.getFullYear(),m=month.getMonth(),offset=(month.getDay()+6)%7;
+ let html='<div class="months"><strong aria-live="polite">'+month.toLocaleDateString('sv-SE',{month:'long',year:'numeric'})+'</strong><button data-m="-1" aria-label="Föregående månad">‹</button><button data-m="1" aria-label="Nästa månad">›</button></div><div class="days">'+['MÅN','TIS','ONS','TOR','FRE','LÖR','SÖN'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset);
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+ const a=new Date(y,m,d,12);html+='<button data-d="'+d+'" aria-label="'+a.toLocaleDateString('sv-SE',{dateStyle:'long'})+'" aria-pressed="'+same(a,chosen)+'" '+(same(a,now)?'aria-current="date"':'')+'>'+d+'</button>'}
+ el.innerHTML=html+'</div><div class="foot"><button data-a="reset">Nollställ</button><button data-a="today">I dag</button><button data-a="ok" aria-label="Bekräfta datum">✓</button></div>'
+ }
+ el.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {m,d,a}=b.dataset;
+ if(m)month.setMonth(month.getMonth()+Number(m));
+ if(d)chosen=new Date(month.getFullYear(),month.getMonth(),Number(d),12);
+ if(a==='reset'){chosen=new Date(initial);month=new Date(chosen.getFullYear(),chosen.getMonth(),1,12)}
+ if(a==='today'||a==='ok'){el.close();save(a==='today'?new Date():chosen,a==='today');return}
+ paint();if(m)el.querySelector('[data-m="'+m+'"]').focus()
+ };
+ paint();el.showModal()
+}
+
 const variants=[
 ['Litet datum','<x>QRO','tint folds'],
 ['Veckodag','<X>QRO','tint chip folds'],
@@ -88,8 +111,8 @@ const cal='M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18'
 paths.d=cal+'M14 15.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0';paths.v=cal+'M7 14h10m-10 3h6';paths.m=cal+'M9 10v11m6-11v11M3 15.5h18';
 const icon=k=>paths[k]?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='O'?3.5:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>':k;
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),fav=new Set();
-let i=0,date=new Date(2026,11,13,12),period='D',mode='K',sound=true;
-const today=()=>new Date(2026,11,13,12);
+let i=3,date=new Date(),period='D',mode='K',sound=true;
+const today=()=>new Date();
 function dateText(short){
  if(period==='?')return short?'?':'Utan datum';
  if(period==='M')return date.toLocaleDateString('sv-SE',short?{month:'short'}:{month:'short',year:'numeric'}).replace('.','');
@@ -123,6 +146,7 @@ function menu(keys){
 function act(k){
  if(dialog.open)dialog.close();
  const key=k.toUpperCase();
+ if(key==='X'&&numbers[i]===24)return calendar(date,(day,isToday)=>{date=day;if(isToday||period==='?')period='D';draw()});
  if(key==='X'){
  form.innerHTML='<label>Välj datum <input type="date" value="'+date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'"></label><button>Stäng</button>';
  $('input').onchange=e=>{if(e.target.value){date=new Date(e.target.value+'T12:00');if(period==='?')period='D';dialog.close();draw()}};
