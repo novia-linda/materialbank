@@ -1,0 +1,44 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f6ef"><title>Körsbärsdalen · Sex blomningar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#304c40;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:480px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom))}header,.bar,.sample,button{display:flex;align-items:center}header,.bar{justify-content:space-between}header{font-weight:650;font-size:14px}small{font-size:13px;font-weight:500;color:#52675b}h1{font: bold 29px Georgia,serif;margin:10px 0 14px;letter-spacing:-.7px}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #d6ddd4;background:#fffefa;min-height:48px;border-radius:15px;justify-content:center;gap:8px}button:active{opacity:.76}button:focus-visible{outline:3px solid #ac6481}#scene{display:block;width:100%;position:relative;overflow:hidden;border:1px solid #edcdd7;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#fffdf7,#fbe5e7 77%,#f6d4df);padding:0}#big{height:clamp(148px,27vh,255px);display:grid;place-items:center}#big svg{width:clamp(112px,20vh,188px);overflow:visible;filter:drop-shadow(0 6px 6px #91476923)}.sample{margin:0 10px 10px;border-radius:12px;gap:8px;padding:8px;border:1px solid #e8cad5;background:radial-gradient(ellipse at 95% 0%,#f7d9e4,transparent 75%),linear-gradient(125deg,#fff5ef,#fce8ed);color:#74334f;font:bold 19px Georgia,serif}#mini,#mini svg{width:25px;height:25px;overflow:visible}#mini{filter:drop-shadow(0 2px 2px #bd879b30)}.sample b{margin-left:auto;background:#934662;color:white;font:26px/38px Arial;width:38px;border-radius:10px}.sample i{font:22px Arial;color:#43574c;width:30px}.bar{margin:14px 0}.bar strong{font: bold 21px Georgia;color:#74334f}#replay{background:#345747;color:white;padding:0 14px;font-weight:600;font-size:14px;border:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}nav button{justify-content:start;padding:9px;font-weight:600;font-size:15px;min-height:54px}nav span{font-size:13px;font-variant-numeric:tabular-nums;background:#eef0e9;padding:7px;border-radius:10px}button[aria-pressed=true]{background:#f9e3eb;border-color:#c6819c;color:#74334f}button[aria-pressed=true] span{background:#934662;color:white}p{font-size:14px;line-height:1.45;margin:12px 0;color:#52675b}@media(max-width:365px){main{padding-inline:10px}nav button{font-size:13px;padding:5px;gap:5px}.sample{font-size:16px;gap:5px}.bar strong{font-size:18px}}
+</style><main><header>Veckovyn <small>Blomningstest</small></header><h1>Körsbärsdalen</h1>
+<button id="scene" aria-label="Spela upp blomningen igen"><span id="big"></span><span class="sample" aria-hidden="true"><span id="mini"></span>Körsbärsdalen<b>＋</b><i>⟳</i></span></button>
+<div class="bar"><strong id="name" aria-live="polite"></strong><button id="replay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>Spela igen</button></div>
+<nav aria-label="Välj blomning"></nav><p>Välj en variant. Titta på den lilla blomman i rubriken för att se hur den blir i Veckovyn.</p></main><script>
+const names=['Mjuk knopp','Ett i taget','Virvel','Vårskutt','Guldglimt','Vårvind'];
+const q=s=>document.querySelector(s),all=(f,n=5)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const flower='<svg aria-hidden="true" viewBox="-24 -24 48 48"><g fill="#c77899" opacity=".85">'+all(()=>'<ellipse cy="-11" rx="8" ry="12"/>')+'</g><g class="bud"><path fill="#b76083" d="M0 9Q-14 3 0-11Q14 3 0 9"/><path fill="#edacc0" d="M-1 8Q-12 0 0-11Q5-3-1 8"/><path fill="#739279" d="M0 10Q-7 9-8 2L0 7 8 2Q7 9 0 10"/></g><circle r="4" fill="#f3c895"/>'+all(()=>'<path class="spark" fill="#c48b37" d="M0-4Q.4-.4 3 0Q.4.4 0 4Q-.4.4-3 0Q-.4-.4 0-4"/>',3)+all(()=>'<ellipse class="leaf" fill="#dc90ac" rx="2.1" ry="3.7"/>',2)+'</svg>';
+const flowers=['#big','#mini'].map(id=>{const el=q(id);el.innerHTML=flower;return el.firstChild});
+let current=0,frame;
+const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),tr=(el,s)=>el.setAttribute('transform',s);
+function draw(svg,t,n){
+const b=svg.querySelector('.bud'),open=ease((t-150)/380);
+b.setAttribute('opacity',1-open);tr(b,'scale('+(0.76+.34*ease(t/240))+')');
+svg.querySelectorAll('g ellipse').forEach((el,i)=>{
+ const p=clamp((t-170-(n===1?i*172:0))/[1100,650,1150,770,820,870][n]),v=ease(p);
+ const a=72*i+(n===2?-185*(1-v):n===5?Math.sin(p*Math.PI*2)*22:0);
+ const r=n===3?1-Math.pow(1-p,3)*Math.cos(10*p):v;
+ tr(el,'rotate('+a+') scale('+(n===0?v*v:r)+' '+r+')');
+});
+tr(svg.querySelector('circle'),'scale('+ease((t-(n===1?1100:650))/440)+')');
+svg.querySelectorAll('.spark').forEach((el,i)=>{
+ const p=clamp((t-830-175*i)/590);
+ tr(el,'rotate('+(28+108*i)+') translate(0 '+(-12-12*p)+') scale('+(n===4?Math.sin(Math.PI*p):0)+')');
+});
+svg.querySelectorAll('.leaf').forEach((el,i)=>{
+ const p=clamp((t-765-250*i)/980);
+ tr(el,'translate('+(11+12*p+4*Math.sin(p*6+i))+' '+(-8+35*p)+') rotate('+360*p+') scale('+(n===5?Math.sin(Math.PI*p):0)+')');
+});
+}
+function play(n,still=false){
+cancelAnimationFrame(frame);current=n;
+q('#name').textContent='0'+(n+1)+' · '+names[n];
+document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
+let start;
+function tick(now){if(start===undefined)start=now;const t=still?2100:now-start;flowers.forEach(svg=>draw(svg,t,n));if(t<2050)frame=requestAnimationFrame(tick)}
+tick(performance.now());
+}
+names.forEach((s,i)=>{const btn=document.createElement('button');btn.innerHTML='<span>0'+(i+1)+'</span>'+s;btn.onclick=()=>play(i);q('nav').append(btn)});
+q('#scene').onclick=q('#replay').onclick=()=>play(current);
+play(0,matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script></html>
