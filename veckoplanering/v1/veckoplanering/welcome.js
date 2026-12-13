@@ -6,7 +6,7 @@ const login = document.getElementById('welcomeConnect');
 const github = document.getElementById('githubOpen');
 const main = welcome.closest('main');
 const replay = document.getElementById('welcomeReplay');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Explicit motion exception for Noomi only.
 let pending = 0;
 let shown = false;
 
@@ -15,9 +15,9 @@ function stop() {
   welcome.classList.remove('welcome-motion');
 }
 
-function play(manual = false) {
+function play() {
   stop();
-  if (!shown || document.hidden || (reduced.matches && !manual)) return;
+  if (!shown || document.hidden) return;
   // Wait for the newly visible frame to paint, including on iOS resume.
   pending = requestAnimationFrame(() => {
     pending = requestAnimationFrame(() => {
@@ -46,10 +46,9 @@ function showWelcome() {
   window.scrollTo(0, 0);
 }
 
-replay.addEventListener('click', () => play(true));
+replay.addEventListener('click', () => play());
 window.addEventListener('pageshow', () => play());
 document.addEventListener('visibilitychange', () => play());
-reduced.addEventListener('change', () => play());
 window.addEventListener('message', event => {
   if (event.source === window.parent && event.origin === location.origin && event.data === 'weekly-active') play();
 });
