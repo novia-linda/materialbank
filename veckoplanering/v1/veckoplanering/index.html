@@ -48,17 +48,14 @@ main.welcome-active > #status:empty{display:none}
 #welcomeView.welcome-motion .welcomeStillDog{display:none}
 #welcomeView.welcome-motion .welcomeDogHop{animation:welcomeHop .6s ease-in-out 10}
 @keyframes welcomeHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){
- #welcomeView.welcome-motion .welcomeRunningDog{display:none}
- #welcomeView.welcome-motion .welcomeStillDog{display:inline}
- #welcomeView.welcome-motion .welcomeDogHop{animation:none}
-}
+#welcomeReplay{display:block;width:100%;border:0;border-radius:0;padding:0;background:#f8e1e6;touch-action:manipulation}
+#welcomeReplay:focus-visible{outline-offset:-4px}
 @media(max-height:550px) and (orientation:landscape){.welcomeLandscape{max-height:50vh}}
 </style>
 </head>
 <body>
 <main>
-<section id="welcomeView" hidden aria-labelledby="welcomeTitle"><header class="welcomeIntro"><h1 id="welcomeTitle">Veckovyn</h1><p>Guldstigen &amp; Körsbärsdalen</p></header><svg class="welcomeLandscape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476" role="img" aria-label="Körsbärsträd i en grön dal. En gyllene stig leder uppåt, med en liten golden retriever på väg.">
+<section id="welcomeView" hidden aria-labelledby="welcomeTitle"><header class="welcomeIntro"><h1 id="welcomeTitle">Veckovyn</h1><p>Guldstigen &amp; Körsbärsdalen</p></header><button id="welcomeReplay" type="button" aria-label="Spela hundens promenad längs Guldstigen igen" title="Spela igen"><svg class="welcomeLandscape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476" role="img" aria-label="Körsbärsträd i en grön dal. En gyllene stig leder uppåt, med en liten golden retriever på väg.">
 <defs>
  <linearGradient id="welcomeSky" x2=".16" y2="1"><stop stop-color="#F8E1E6"/><stop offset="1" stop-color="#FAEBCF"/></linearGradient>
  <g id="welcomeDog">
@@ -92,7 +89,7 @@ main.welcome-active > #status:empty{display:none}
   </g>
  </g>
 </g>
-</svg><div class="welcomeActions"><button id="welcomeConnect" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m12-9h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Logga in på GitHub</button><p>Din nyckel sparas bara under den här sessionen.</p></div></section>
+</svg></button><div class="welcomeActions"><button id="welcomeConnect" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m12-9h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Logga in på GitHub</button><p>Din nyckel sparas bara under den här sessionen.</p></div></section>
 
 <h1 class="visuallyHidden">Veckovyn</h1>
 <section class="panel compactTop" aria-label="Vecka och anslutning">
@@ -261,5 +258,5 @@ main.welcome-active > #status:empty{display:none}
 </dialog>
 
 <script type="module" src="./app.js?v=shared-1"></script>
-<script type="module" src="./welcome.js?v=1"></script>
+<script type="module" src="./welcome.js?v=2"></script>
 </body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-revision" content="rattning-3-planering">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-krK9vgi3CcqVhn3oGuw9OxMOZdKJyDQZ55wE+Qvc5pQ='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-WSgzkTovO/zPt3yraGYrke3J6DeQHPeXF16La5S5ukE='">
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-06.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-06.png">
@@ -1698,7 +1698,7 @@ document.addEventListener('close',refitAfterInput,true);
       showHint('Öppnar nya Veckovyn …');
       if (!frame.hasAttribute('src') || frame.dataset.failed) {
         delete frame.dataset.failed;
-        frame.src = './v1/veckoplanering/index.html?v=shared-1';
+        frame.src = './v1/veckoplanering/index.html?v=stig-2';
       }
       timeout = setTimeout(checkPreview, 20000);
     }
