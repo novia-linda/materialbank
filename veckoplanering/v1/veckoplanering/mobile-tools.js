@@ -5,16 +5,14 @@ import { openEntry } from './timelog.js';
 import { clearTableFilters, attachTableMenu } from './calendar.js';
 import { clearGradeFilters, attachGradeMenu } from './grading.js';
 import { openExport } from './moodle.js';
-import {control,sparkle,paws} from './compact-ui.js';
+import { control } from './compact-ui.js';
+import { initAnimations, flipWeek } from './animations.js';
 import {state} from './state.js';
 const $=id=>document.getElementById(id);
 function bar(label){
  const row=document.createElement('nav');
  row.className='quick-row';row.setAttribute('aria-label',label);
  return row;
-}
-function watch(el,fn){
- new MutationObserver(fn).observe(el,{attributes:true,attributeFilter:['hidden']});
 }
 function weekTools(){
  const row=bar('Veckoval och bokning');
@@ -36,12 +34,7 @@ function weekTools(){
   if(!key||key===last)return;
   pick.textContent=label(key);
   pick.setAttribute('aria-label','Välj vecka, '+key);
-  if(last&&pick.offsetWidth&&pick.animate){
-   const page=document.createElement('span');page.className='old-week';
-   page.textContent=label(last);page.setAttribute('aria-hidden','true');pick.append(page);
-   const anim=page.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}],{duration:760,easing:'ease-in-out'});
-   anim.onfinish=()=>page.remove();
-  }
+  if(last)flipWeek(pick,label(last));
   last=key;
  });
 }
@@ -99,42 +92,4 @@ function filters(grade){
  panel.classList.add('quick-ready');
 }
 weekTools();filters(false);filters(true);
-let goldOpen=false;
-watch($('goldView'),()=>{
- const active=!$('goldView').hidden;
- if(active&&!goldOpen)paws($('goldView'));
- goldOpen=active;
-});
-
-// Clockwise blossom 2A: all five petals start inside a single disc.
-const blossom=document.querySelector('.cherryBlossom');
-const ease=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t)};
-let raf;
-function bloom(){
-
- if($('inboxView').hidden){cancelAnimationFrame(raf);blossom.removeAttribute('data-open');return}
- if(blossom.hasAttribute('data-open'))return;
- blossom.setAttribute('data-open','');
- const start=performance.now();
- function frame(now){
-  const t=now-start-380;
-  blossom.querySelectorAll('ellipse').forEach((el,i)=>{
-   const v=ease((t-172*i)/650);
-   el.setAttribute('cy',0);
-   el.setAttribute('rx',7+v);el.setAttribute('ry',7+5*v);
-   el.setAttribute('transform','rotate('+72*i+') translate(0 '+(-11*v)+')');
-  });
-  blossom.querySelector('g circle').setAttribute('r',7*(1-ease((t-918)/420)));
-  blossom.querySelector('.gold').setAttribute('r',4*ease((t-1138)/390));
-  if(t<1540)raf=requestAnimationFrame(frame);
- }
- frame(start);
-}
-watch($('inboxView'),bloom);bloom();
-
-// A successful save rebuilds both layouts. Target the visible copy by stable ID.
-document.addEventListener('week-task-completed',({detail:id})=>{
- const boxes=document.querySelectorAll('.todoTask input:checked');
- const target=Array.from(boxes).find(box=>box.dataset.taskId===id && box.getClientRects().length);
- if(target)sparkle(target);
-});
+initAnimations($);

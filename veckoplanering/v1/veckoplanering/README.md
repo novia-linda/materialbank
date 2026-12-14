@@ -35,6 +35,15 @@ Registret ligger i det privata datalagret i veckoplanering/inbox/material.json. 
 - Guldstigens app.js skickar funktioner och visningsläge till mobile-gold.js. Fristående läge behöver inte mobilmenyn.
 - Före publicering: kontrollera mobil och dator i webbläsare med testdata. Prova veckobyte, tidslogg, bokning, filter, export, kart-/listbyte, periodpilar, I dag och ljud. Node-testerna använder simulerade element och verifierar inte layout eller Safari.
 
+## C4 · Guldstigen
+
+- guldstigen/app.js samordnar vy, val och sparande. Koppla in funktioner här; undvik import från app.js tillbaka in i en delmodul.
+- calendar.js beräknar perioder och arbetsdagar. move.js äger flyttdialogen. capture.js äger Fånga upp, utkast och ångring.
+- tasks.js visar listan och redigerar rubriker. Kartan och stopplaceringarna finns i map.js. Regler för själva datat ligger kvar i veckoplanering/core/tasks.js.
+- bridge.js sköter meddelanden, svar och höjdanpassning för inbäddning. storage.js hanterar enbart lokal demodata och ljudval. GitHub-anrop går fortfarande via core/github.js.
+- rewards.js visar Noomis hopp, mynt och glitter. audio.js ansvarar för ljud. Veckovyns animations.js samlar tassar, blomning, veckoblad och glitter. Startsidans Noomi finns kvar i welcome.js.
+- Testa både fristående och inbäddat läge. Utöver Node-tester: kontrollera i Safari att höjd, skroll, fokus, animationer och ljud fungerar efter vybyte och flytt. Simulerade DOM-element ersätter inte detta.
+
 ## Kontroller
 
 Kör node --test veckoplanering/tests/*.test.mjs från v1 med Node 24. Använd isolerade data i tester. Webbläsartester för den tidigare demon hör till utvecklingsgrenen. Kontrollera alltid växeln och exakt startfil för produktionsmiljön. Återställ den tidigare växeln med en riktad ändring av huvudsidan om en ny version behöver tas ur drift. Ändra inga privata data vid återställning.
