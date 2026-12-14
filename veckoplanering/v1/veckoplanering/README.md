@@ -1,6 +1,6 @@
 # Veckovyn med privat Inbox
 
-Huvudsidan startar i den tidigare Veckovyn. Växeln laddar v1/veckoplanering som en separat sida. Varje vy ansluts separat till samma privata datalager. Ingen nyckel skickas mellan vyerna. Koppla från i båda eller ladda om hela sidan för att avsluta båda anslutningarna. Vid visningsbyte läses aktuell vy om när den är ansluten. Använd aldrig testlagret med privata användaruppgifter.
+Huvudsidan startar i den nya Veckovyn. Växeln kan fortfarande öppna den tidigare versionen. Nya Veckovyn laddas som en separat sida. Varje vy ansluts separat till samma privata datalager. Ingen nyckel skickas mellan vyerna. Koppla från i båda eller ladda om hela sidan för att avsluta båda anslutningarna. Vid visningsbyte läses aktuell vy om när den är ansluten. Använd aldrig testlagret med privata användaruppgifter.
 
 ## Struktur
 
@@ -43,6 +43,28 @@ Registret ligger i det privata datalagret i veckoplanering/inbox/material.json. 
 - bridge.js sköter meddelanden, svar och höjdanpassning för inbäddning. storage.js hanterar enbart lokal demodata och ljudval. GitHub-anrop går fortfarande via core/github.js.
 - rewards.js visar Noomis hopp, mynt och glitter. audio.js ansvarar för ljud. Veckovyns animations.js samlar tassar, blomning, veckoblad och glitter. Startsidans Noomi finns kvar i welcome.js.
 - Testa både fristående och inbäddat läge. Utöver Node-tester: kontrollera i Safari att höjd, skroll, fokus, animationer och ljud fungerar efter vybyte och flytt. Simulerade DOM-element ersätter inte detta.
+
+## C5 · Stilmallar och releaser
+
+| Fil | Ansvar |
+|---|---|
+| styles.css | Grundlayout, veckoplan, tabell och rättning |
+| material-shared.css | Ikoner, länkar och hjälptexter som båda apparna använder |
+| material.css | Körsbärsdalens rosa tema och materialdialog |
+| navigation.css | Huvudmenyn och variant 23 på mobil |
+| welcome.css | Ingångssidan inklusive Noomi |
+| compact.css | Kompakta verktygsrader på mobil |
+| animations.css | Visuella effekter som används av båda apparna |
+| guldstigen/styles.css, mobile-gold.css | Stigen och dess egna verktyg och kalender |
+
+Ladda grundstilen först och mer specifika komponentstilar därefter. Behåll befintliga brytpunkter och kaskad; gamla grundregler som skrivs över har inte tagits bort på måfå. Inga avsiktliga visuella förändringar i C5. Undvik nya omfattande inline-stilar och samla nya komponentregler i rätt fil.
+
+### Versionshantering
+
+- Använd en enda kanonisk relativ import per modul, utan individuella versionsparametrar. Annars kan webbläsaren skapa dubbla instanser av samma modul.
+- Publicera en komplett sammanhållen kopia av båda apparna i en ny, versionsnamngiven katalog för varje release. Byt därefter huvudsidan till den nya katalogen, inklusive CSP-kontroll. Återanvänd inte en tidigare publicerad versionskatalog som cache-strategi.
+- Projekt C publiceras först under en separat testadress. Testversionen använder tre fiktiva veckor och demouppgifter i minnet och får inte begära riktiga nycklar, anropa det privata datalagret eller dela lokal lagring med ordinarie Guldstigen.
+- Behåll ordinarie version och återställningsgren tills visuella kontroller och användarens provning har godkänts. En framtida release till ordinarie app är en separat ändring.
 
 ## Kontroller
 

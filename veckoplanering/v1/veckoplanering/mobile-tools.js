@@ -1,5 +1,5 @@
-import { shift } from './navigation.js?v=shared-1';
-import { showCalendar, goToToday } from './month.js?v=shared-1';
+import { shift } from './navigation.js';
+import { showCalendar, goToToday } from './month.js';
 import { attachWeekMenu } from './week-menu.js';
 import { openEntry } from './timelog.js';
 import { clearTableFilters, attachTableMenu } from './calendar.js';

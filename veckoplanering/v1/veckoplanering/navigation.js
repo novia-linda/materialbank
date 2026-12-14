@@ -1,5 +1,5 @@
 import { syncWeekMenu } from './week-menu.js';
-import { refreshInbox,clearInbox } from './inbox.js?v=shared-1';
+import { refreshInbox,clearInbox } from './inbox.js';
 import { $, lock, status } from './ui.js';
 import { state } from './state.js';
 import { calendarWeek, dayMs, parseWeek } from './core/dates.js';

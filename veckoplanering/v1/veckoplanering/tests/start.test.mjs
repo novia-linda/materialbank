@@ -140,7 +140,7 @@ test('Mobil: låsning, knoppens startläge och glitter på rätt uppgifts-ID', a
   get('weekControls').after = row => {bar=row};
   const {state} = await import('../state.js');
   const {lock} = await import('../ui.js');
-  const {reflectWeek} = await import('../navigation.js?v=shared-1');
+  const {reflectWeek} = await import('../navigation.js');
   state.current='2026-W51';
   reflectWeek(state.current);
   const menus={};

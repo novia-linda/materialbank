@@ -31,3 +31,25 @@ test('Mobilmenyer använder inte simulerade klick eller syntetiska ändringshän
     assert.doesNotMatch(source, /\.(click|dispatchEvent)\s*\(/);
   }
 });
+
+test('Alla lokala CSS- och modulreferenser använder en kanonisk sökväg', () => {
+  for (const app of ['veckoplanering','guldstigen']) {
+    const root=new URL('../../'+app+'/',import.meta.url);
+    const html=readFileSync(new URL('index.html',root),'utf8');
+    assert.doesNotMatch(html,/<style[\s>]/);
+    for (const [, href] of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)) {
+      const url=new URL(href,root);
+      assert.equal(url.search,'');
+      assert.ok(readFileSync(url,'utf8').trim());
+    }
+    const seen=new Set();
+    function walk(url) {
+      assert.equal(url.search,'');
+      if(seen.has(url.href))return;
+      seen.add(url.href);
+      for(const [,path] of readFileSync(url,'utf8').matchAll(/^import .* from ['"]([^'"]+)['"]/gm))
+        walk(new URL(path,url));
+    }
+    for(const [,src] of html.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"/g))walk(new URL(src,root));
+  }
+});
