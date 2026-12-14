@@ -1,3 +1,4 @@
+import { syncWeekMenu } from './week-menu.js';
 import { state } from './state.js';
 import { $ } from './ui.js';
 
@@ -7,7 +8,7 @@ function syncView() {
     week = state.mode === 'week',
     grade = state.mode === 'grade';
   for (const [id, pressed] of [['modeWeek', week], ['modeTable', table], ['modeGold', gold], ['modeGrade', grade],['modeInbox',inbox]]) $(id).setAttribute('aria-pressed', String(pressed));
-  $('weekControls').hidden = !week;
+  syncWeekMenu();
   $('weekFooter').hidden = !week || !state.token;
   $('plan').hidden = !week || !state.data;
   $('weekExtras').hidden = !week || !state.data;

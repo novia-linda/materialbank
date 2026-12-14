@@ -1,3 +1,10 @@
+import { shift } from './navigation.js?v=shared-1';
+import { showCalendar, goToToday } from './month.js?v=shared-1';
+import { attachWeekMenu } from './week-menu.js';
+import { openEntry } from './timelog.js';
+import { clearTableFilters, attachTableMenu } from './calendar.js';
+import { clearGradeFilters, attachGradeMenu } from './grading.js';
+import { openExport } from './moodle.js';
 import {control,sparkle,paws} from './compact-ui.js';
 import {state} from './state.js';
 const $=id=>document.getElementById(id);
@@ -6,47 +13,37 @@ function bar(label){
  row.className='quick-row';row.setAttribute('aria-label',label);
  return row;
 }
-function watch(el,fn,attr='hidden'){
- new MutationObserver(fn).observe(el,attr?{attributes:true,attributeFilter:[attr]}:{childList:true,subtree:true,characterData:true});
+function watch(el,fn){
+ new MutationObserver(fn).observe(el,{attributes:true,attributeFilter:['hidden']});
 }
 function weekTools(){
- const old=$('weekControls'),row=bar('Veckoval och bokning');
- const pick=control(null,'Välj vecka',()=>$('weekPick').click());
- const open=mode=>{
-   $('logOpen').click();
-   if($('logDialog').open)$(mode).click();
- };
- const log=control('L','Logga tid',()=>open('timeMode'));
- const meet=control('B','Boka möte',()=>open('meetingMode'));
- const today=()=>$('weekToday').click();
+ const row=bar('Veckoval och bokning');
+ const pick=control(null,'Välj vecka',showCalendar);
+ const log=control('L','Logga tid',()=>openEntry());
+ const meet=control('B','Boka möte',()=>openEntry({meeting:true}));
+ const prev=control('<','Föregående vecka',()=>shift(-1));
+ const next=control('>','Nästa vecka',()=>shift(1));
+ const today=control('T','I dag',goToToday);
  row.id='quickWeek';
- row.append(control('<','Föregående vecka',()=>$('prev').click()),pick,
-  control('>','Nästa vecka',()=>$('next').click()),control('T','I dag',today),log,meet);
- old.after(row);
- function sync(){
-  row.hidden=old.hidden;
-  for(const [index,id] of ['prev','weekPick','next','weekToday'].entries()){
-   row.children[index].disabled=$(id).disabled;
-  }
-  log.disabled=meet.disabled=$('logOpen').disabled || ($('plan').hidden&&$('emptyLog').hidden);
- }
+ row.append(prev,pick,next,today,log,meet);
+ $('weekControls').after(row);
  let last;
- function week(){
-  const key=$('weekPick').textContent.split(' ')[0];
-  const text=key.replace(/^\d{4}-W0?/,'V ');
-  pick.textContent=text+' ▾';
+ const label=key=>key.replace(/^\d{4}-W0?/,'V ')+' ▾';
+ attachWeekMenu(({key,visible,disabled,logDisabled})=>{
+  row.hidden=!visible;
+  for(const button of [prev,pick,next,today])button.disabled=disabled;
+  log.disabled=meet.disabled=logDisabled;
+  if(!key||key===last)return;
+  pick.textContent=label(key);
   pick.setAttribute('aria-label','Välj vecka, '+key);
-  if(last&&text!==last&&pick.offsetWidth&&pick.animate){
+  if(last&&pick.offsetWidth&&pick.animate){
    const page=document.createElement('span');page.className='old-week';
-   page.textContent=last+' ▾';page.setAttribute('aria-hidden','true');pick.append(page);
+   page.textContent=label(last);page.setAttribute('aria-hidden','true');pick.append(page);
    const anim=page.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}],{duration:760,easing:'ease-in-out'});
    anim.onfinish=()=>page.remove();
   }
-  last=text;
- }
- for(const el of [old,$('plan'),$('emptyLog')])watch(el,sync);
- for(const id of ['prev','weekPick','next','weekToday','logOpen'])watch($(id),sync,'disabled');
- watch($('weekPick'),week,null);sync();week();
+  last=key;
+ });
 }
 function filters(grade){
  const panel=$(grade?'gradeView':'tableView'),row=bar(grade?'Rättningsfilter':'Tabellverktyg');
@@ -85,22 +82,21 @@ function filters(grade){
    if(open||parts.length)summary.push((open?title+' · ':'')+(parts.join(' – ')||'Alla'));
   }
   info.textContent=summary.join(' · ');
-  if(!grade)exp.disabled=$('moodleExport').disabled;
  }
- const exp=control('E','Exportera Moodle-etikett',()=>$('moodleExport').click());
- if(!grade){row.append(exp);watch($('moodleExport'),sync,'disabled');watch($('typeSelected'),sync,null)}
+ const exp=control('E','Exportera Moodle-etikett',openExport);
+ if(!grade)row.append(exp);
  row.append(control('Z','Rensa filter',()=>{
   current='';
-  if(grade){
-   for(const [, ,id] of defs)$(id).value='';
-   $('gradeFilter').dispatchEvent(new Event('change',{bubbles:true}));
-  }else $('clearFilter').click();
-  sync();
+  if(grade)clearGradeFilters();
+  else clearTableFilters();
  }));
  panel.prepend(row,info);
- panel.addEventListener('change',sync);panel.addEventListener('input',sync);
- watch(panel,sync);watch($(grade?'gradeCourse':'tableCourse'),sync,null);
- sync();panel.classList.add('quick-ready');
+ if(grade)attachGradeMenu(sync);
+ else attachTableMenu(canExport=>{
+  exp.disabled=!canExport;
+  sync();
+ });
+ panel.classList.add('quick-ready');
 }
 weekTools();filters(false);filters(true);
 let goldOpen=false;

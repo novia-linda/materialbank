@@ -27,6 +27,14 @@ Veckofilerna följer schemaVersion 1 i veckoplanering/veckor. Guldstigens uppgif
 
 Registret ligger i det privata datalagret i veckoplanering/inbox/material.json. Uppgifter använder befintliga guldstigen/uppgifter.json. Nya poster får eget ID och ISO-tider. Håll registerfilen under 980 000 byte. Planera uppdelning i årsfiler innan den gränsen nås. Lagring av kasserade poster omfattar även versionshistoriken hos GitHub.
 
+## C3 · Menyer
+
+- Mobil och dator använder samma åtgärder. Anropa funktionerna direkt, inte via klick på dolda knappar.
+- week-menu.js samordnar veckoval, synlighet och låsning. navigation.js, month.js och timelog.js äger respektive åtgärd.
+- calendar.js och grading.js meddelar de kompakta menyerna vid omritning. Ändra filterregler och exportvillkor där, inte i mobilknapparna.
+- Guldstigens app.js skickar funktioner och visningsläge till mobile-gold.js. Fristående läge behöver inte mobilmenyn.
+- Före publicering: kontrollera mobil och dator i webbläsare med testdata. Prova veckobyte, tidslogg, bokning, filter, export, kart-/listbyte, periodpilar, I dag och ljud. Node-testerna använder simulerade element och verifierar inte layout eller Safari.
+
 ## Kontroller
 
 Kör node --test veckoplanering/tests/*.test.mjs från v1 med Node 24. Använd isolerade data i tester. Webbläsartester för den tidigare demon hör till utvecklingsgrenen. Kontrollera alltid växeln och exakt startfil för produktionsmiljön. Återställ den tidigare växeln med en riktad ändring av huvudsidan om en ny version behöver tas ur drift. Ändra inga privata data vid återställning.

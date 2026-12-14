@@ -24,3 +24,10 @@ test('All modules resolve without cycles and only the GitHub client uses fetch',
     for (const entry of entries) visit(entry);
   }
 });
+
+test('Mobilmenyer använder inte simulerade klick eller syntetiska ändringshändelser', () => {
+  for (const path of ['../mobile-tools.js', '../../guldstigen/mobile-gold.js']) {
+    const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /\.(click|dispatchEvent)\s*\(/);
+  }
+});

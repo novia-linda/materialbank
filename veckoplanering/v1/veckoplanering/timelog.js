@@ -1,5 +1,6 @@
 import { $, labels, lock, node, option, status, weekdays, workLabels } from './ui.js';
 import { courseChoices, fillCourses, loadCourses, syncCourseFields } from './courses.js';
+import { canLog } from './week-menu.js';
 import { state } from './state.js';
 import { localDate, dateLabel, dayMs, hh, iso, minutes, parseWeek } from './core/dates.js';
 import { changeTodo, goldSnapshot } from './gold.js';
@@ -22,7 +23,10 @@ function setMeetingMode(on) {
   }
 }
 function openLog(day, start, end) {
-  if (state.busy || !state.token || !state.data && state.missingWeek !== state.current) return;
+  return openEntry({day, start, end});
+}
+export function openEntry({day, start, end, meeting = false} = {}) {
+  if (!canLog()) return;
   const p = parseWeek(state.current);
   const dates = Array.from({
     length: 7
@@ -48,7 +52,7 @@ function openLog(day, start, end) {
   syncCourseFields(false);
   $('meetingName').value = '';
   $('meetingCategory').value = 'other';
-  setMeetingMode(false);
+  setMeetingMode(meeting);
   $('logDialog').showModal();
 }
 function closeLog() {

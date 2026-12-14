@@ -193,6 +193,22 @@ function periodPick(d) {
   notice('');
   render();
 }
+function planningPeriod() {
+  return scope === 'week' || scope === 'month';
+}
+function canShift(delta) {
+  if (scope === 'undated') return false;
+  return validPlanDate(planningPeriod() ? stepPeriod(delta) : shifts(date, delta));
+}
+function shiftPeriod(delta) {
+  periodPick(stepPeriod(delta));
+}
+function shiftDay(delta) {
+  switchDate(shifts(date, delta));
+}
+function goToday() {
+  switchDate(today());
+}
 function stepPeriod(delta) {
   const d = here().date;
   if (scope === 'week') return shifts(d, 7 * delta);
@@ -208,7 +224,7 @@ function inputTarget(kind, value) {
   };
 }
 function syncPeriod() {
-  const planning = scope === 'week' || scope === 'month',
+  const planning = planningPeriod(),
     p = here();
   $('undated').setAttribute('aria-pressed', String(scope === 'undated'));
   $('day-nav').hidden = planning;
@@ -224,8 +240,8 @@ function syncPeriod() {
   field.min = kind === 'month' ? '2000-01' : '2000-01-01';
   field.max = kind === 'month' ? '2099-12' : '2099-12-31';
   field.setAttribute('aria-label', kind === 'month' ? 'Välj månad' : 'Välj ett datum i veckan');
-  $('period-prev').disabled = !validPlanDate(stepPeriod(-1));
-  $('period-next').disabled = !validPlanDate(stepPeriod(1));
+  $('period-prev').disabled = !canShift(-1);
+  $('period-next').disabled = !canShift(1);
 }
 function moveButton(item) {
   const b = el('button', 'btn quiet taskMove', 'Flytta');
@@ -418,8 +434,8 @@ $('period-pick').onchange = () => {
   const val = $('period-pick').value;
   periodPick(scope === 'month' ? val + '-01' : val);
 };
-$('period-prev').onclick = () => periodPick(stepPeriod(-1));
-$('period-next').onclick = () => periodPick(stepPeriod(1));
+$('period-prev').onclick = () => shiftPeriod(-1);
+$('period-next').onclick = () => shiftPeriod(1);
 $('period-now').onclick = () => periodPick(today());
 function place(e, p) {
   e.style.setProperty('--x', p[0] * 100 + '%');
@@ -465,9 +481,10 @@ function unlockSound() {
     }
   } catch {}
 }
+function soundLabel() { return sound ? '♪ Ljud på' : '♪ Ljud av'; }
 function updateSound() {
   ui.audio.setAttribute('aria-pressed', String(sound));
-  ui.audio.textContent = sound ? '♪ Ljud på' : '♪ Ljud av';
+  ui.audio.textContent = soundLabel();
 }
 let catchTab = 'late',
   lastCatch = null;
@@ -606,7 +623,8 @@ function drawCatch() {
     }
   }
 }
-$('catch-open').onclick = () => {
+$('catch-open').onclick = toggleCatch;
+function toggleCatch() {
   const p = $('catch-panel');
   p.hidden = !p.hidden;
   $('catch-open').setAttribute('aria-expanded', String(!p.hidden));
@@ -740,8 +758,10 @@ function taskEditor(item) {
   return form;
 }
 const updateGoldMenu = embedded ? initGoldMenu({
-  today,
-  pick: d => scope==='week'||scope==='month' ? periodPick(d) : switchDate(d)
+  today, goToday, changeScope, showList, toggleCatch, toggleSound, soundLabel,
+  catchOpen: () => !$('catch-panel').hidden,
+  shift: delta => planningPeriod() ? shiftPeriod(delta) : shiftDay(delta),
+  pick: d => planningPeriod() ? periodPick(d) : switchDate(d)
 }) : null;
 function render() {
   drawCatch();
@@ -767,7 +787,11 @@ function render() {
   $('weekday').textContent = ['sö', 'må', 'ti', 'on', 'to', 'fr', 'lö'][asDate(date).getUTCDay()];
   $('prev').disabled = !validPlanDate(shifts(date, -1));
   $('next').disabled = !validPlanDate(shifts(date, 1));
-  updateGoldMenu?.(scope,scope==='day'?date:cursor,listMode,scope==='week'?weekText(here().date):'');
+  updateGoldMenu?.({
+    scope, date: scope === 'day' ? date : cursor, list: listMode,
+    week: scope === 'week' ? weekText(here().date) : '',
+    canPrev: canShift(-1), canNext: canShift(1)
+  });
   $('date-label').textContent = targetLabel(here());
   $('page-title').textContent = scope === 'undated' ? 'Uppgifter utan datum' : planning ? 'Planera i ' + (scope === 'week' ? 'veckan' : 'månaden') : same ? 'Dagens äventyr' : 'Äventyr för dagen';
   $('quests-heading').textContent = scope === 'undated' ? 'Min lista' : planning ? scope === 'week' ? 'Veckans uppgifter' : 'Månadens uppgifter' : 'Dagens stopp';
@@ -883,20 +907,17 @@ function switchDate(d) {
   notice('');
   render();
 }
-$('show-map').onclick = () => {
-  listMode = false;
-  if(scope!=='day')return changeScope('day');
+function showList(enabled) {
+  listMode = enabled;
+  if (scope !== 'day') return changeScope('day');
   render();
-};
-$('show-list').onclick = () => {
-  listMode = true;
-  if(scope!=='day')return changeScope('day');
-  render();
-};
+}
+$('show-map').onclick = () => showList(false);
+$('show-list').onclick = () => showList(true);
 ui.day.addEventListener('change', () => switchDate(ui.day.value));
-$('prev').onclick = () => switchDate(shifts(date, -1));
-$('next').onclick = () => switchDate(shifts(date, 1));
-$('today').onclick = () => switchDate(today());
+$('prev').onclick = () => shiftDay(-1);
+$('next').onclick = () => shiftDay(1);
+$('today').onclick = goToday;
 $('undated').onclick = () => changeScope('undated');
 $('back-page').onclick = () => {
   page--;
@@ -906,7 +927,8 @@ $('next-page').onclick = () => {
   page++;
   render();
 };
-ui.audio.onclick = () => {
+ui.audio.onclick = toggleSound;
+function toggleSound() {
   sound = !sound;
   storeLocal(audioStorage, sound ? 'on' : 'off');
   updateSound();

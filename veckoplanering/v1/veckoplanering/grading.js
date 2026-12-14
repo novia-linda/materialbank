@@ -75,7 +75,18 @@ const localGradeTime = new Intl.DateTimeFormat('sv-SE', {
   minute: '2-digit',
   hourCycle: 'h23'
 });
+const gradeFilterIds = ['gradeCourse', 'gradeWhen', 'gradeKind', 'gradeFilter'];
+export function clearGradeFilters() {
+  for (const id of gradeFilterIds) $(id).value = '';
+  renderGrades();
+}
+let renderGradeMenu;
+export function attachGradeMenu(render) {
+  renderGradeMenu = render;
+  render();
+}
 function renderGrades() {
+  renderGradeMenu?.();
   const list = $('gradeResults');
   list.replaceChildren();
   if (!state.token || !state.loadedTable) {
@@ -188,7 +199,7 @@ function initGrading(handlers) {
     $('gradeDate').textContent = '';
     $('gradeMessage').textContent = '';
   });
-  for (const id of ['gradeCourse', 'gradeWhen', 'gradeKind', 'gradeFilter']) $(id).addEventListener('change', renderGrades);
+  for (const id of gradeFilterIds) $(id).addEventListener('change', renderGrades);
   $('gradeForm').addEventListener('submit', async e => {
     e.preventDefault();
     if (state.busy || !state.token || !gradeEdit) return;

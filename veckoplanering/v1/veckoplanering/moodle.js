@@ -84,4 +84,4 @@ function initMoodle() {
   };
 }
 
-export { exportSelection, initMoodle };
+export { exportSelection, initMoodle, openExport };

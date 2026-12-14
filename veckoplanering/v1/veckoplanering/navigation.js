@@ -1,3 +1,4 @@
+import { syncWeekMenu } from './week-menu.js';
 import { refreshInbox,clearInbox } from './inbox.js?v=shared-1';
 import { $, lock, status } from './ui.js';
 import { state } from './state.js';
@@ -10,6 +11,7 @@ import { render } from './week.js';
 import { buildGradeCourses, renderGrades } from './grading.js';
 
 function reflectWeek(key) {
+  syncWeekMenu(key);
   for (const id of ['weekPick', 'lowerPick']) {
     $(id).textContent = key + ' ▾';
     $(id).setAttribute('aria-label', 'Välj vecka i kalendern, vald vecka ' + key);
@@ -212,4 +214,4 @@ function initNavigation() {
   $('modeTable').onclick = () => setMode('table');
 }
 
-export { clearPlan, connected, initNavigation, load, pickWeek, reflectWeek };
+export { clearPlan, connected, initNavigation, load, pickWeek, reflectWeek, shift };

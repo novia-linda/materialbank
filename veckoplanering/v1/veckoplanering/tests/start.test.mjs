@@ -194,10 +194,22 @@ test('Inbäddad Guldstigen: I dag från månadsvyn följer inte det valda datume
   const get = mount('guldstigen');
   let bar, calls = 0;
   document.querySelector = () => ({ before(row) {bar = row;} });
-  get('today').onclick = () => calls++;
+  const actions=[];
   const {initGoldMenu} = await import('../../guldstigen/mobile-gold.js');
-  const update = initGoldMenu({ today: ()=>'2026-12-14', pick: assert.fail });
-  update('month', '2026-12-01', false, '');
+  const update = initGoldMenu({
+    today: ()=>'2026-12-14', pick: assert.fail, goToday:()=>calls++,
+    shift: delta=>actions.push(delta), showList: value=>actions.push(value),
+    changeScope: scope=>actions.push(scope), toggleSound:()=>actions.push('audio'),
+    catchOpen:()=>false, soundLabel:()=> 'Ljud på', toggleCatch:()=>actions.push('catch')
+  });
+  update({scope:'month',date:'2026-12-01',list:false,canPrev:true,canNext:true});
+  bar.children[1].click();
+  bar.children[3].click();
+  for(const [menu,option] of [[0,2],[4,2],[5,3],[5,4]]){
+    bar.children[menu].click();
+    get('goldOptions').children[option].click();
+  }
+  assert.deepEqual(actions,[-1,1,true,'week','catch','audio']);
   bar.children[2].click();
   const picker = get('picker');
   assert.match(picker.innerHTML, /aria-current="date">14</);
@@ -217,8 +229,13 @@ test('Mobil: låsning, knoppens startläge och glitter på rätt uppgifts-ID', a
   globalThis.cancelAnimationFrame=()=>{};
   let bar;
   get('weekControls').after = row => {bar=row};
-  get('weekPick').textContent='2026-W51 ▾';
-  for(const id of ['tableView','gradeView'])get(id).prepend=()=>{};
+  const {state} = await import('../state.js');
+  const {lock} = await import('../ui.js');
+  const {reflectWeek} = await import('../navigation.js?v=shared-1');
+  state.current='2026-W51';
+  reflectWeek(state.current);
+  const menus={};
+  for(const id of ['tableView','gradeView'])get(id).prepend=row=>{menus[id]=row.children};
   const blossom=new Element();
   const petals=Array.from({length:5},()=>new Element());
   blossom.querySelectorAll=()=>petals;
@@ -226,10 +243,44 @@ test('Mobil: låsning, knoppens startläge och glitter på rätt uppgifts-ID', a
   await import('../mobile-tools.js');
   assert.equal(bar.children[1].textContent,'V 51 ▾');
   for(const disabled of [true,false]){
-    get('weekToday').disabled=disabled;
-    watchers.get(get('weekToday'))();
+    lock(disabled);
+    assert.equal(get('weekToday').disabled,disabled);
     assert.equal(bar.children[3].disabled,disabled);
   }
+  // No desktop onclick handlers wired on this mount.
+  get('week').value=state.current;
+  bar.children[2].click();
+  assert.equal(state.current,'2026-W52');
+  bar.children[0].click();
+  assert.equal(state.current,'2026-W51');
+  bar.children[1].click();
+  assert.equal(get('calendarDialog').open,true);
+  get('calendarDialog').close();
+  state.token='dummy';
+  state.missingWeek=state.current;
+  lock(false);
+  assert.equal(bar.children[5].disabled,false);
+  bar.children[5].click();
+  assert.equal(get('meetingMode').getAttribute('aria-pressed'),'true');
+  get('logDialog').close();
+  bar.children[4].click();
+  assert.equal(get('timeMode').getAttribute('aria-pressed'),'true');
+  const {week}=fixture();
+  state.whole=week.blocks.map(block=>({...block,week:week.week}));
+  state.loadedTable=true;
+  const {renderTable}=await import('../calendar.js');
+  get('tableCourse').value='TEST';
+  renderTable();
+  assert.equal(menus.tableView[5].disabled,false);
+  menus.tableView[5].click();
+  assert.match(get('exportCode').value,/Provexempel/);
+  menus.tableView.at(-1).click();
+  assert.equal(get('tableCourse').value,'');
+  assert.equal(menus.tableView[5].disabled,true);
+  get('gradeFilter').value='open';
+  menus.gradeView.at(-1).click();
+  assert.equal(get('gradeFilter').value,'');
+  state.token='';
   for(const petal of petals){
     assert.equal(Number(petal.attributes.cy),0);
     assert.equal(petal.attributes.rx,petal.attributes.ry);
@@ -241,4 +292,36 @@ test('Mobil: låsning, knoppens startläge och glitter på rätt uppgifts-ID', a
   document.querySelectorAll=()=>[box('other',10),box('done',90)];
   document.handlers['week-task-completed']({detail:'done'});
   assert.equal(document.body.children[0].style.left,'100px');
+});
+
+test('Guldstigen: mobil och dator delar period, datum, lista och ljud', async () => {
+  const get=mount('guldstigen');
+  location.search='?embed=1';
+  globalThis.parent={postMessage(){}};
+  globalThis.ResizeObserver=class {observe(){}};
+  let bar;
+  const main={style:{},scrollHeight:1,getBoundingClientRect:()=>({height:1})};
+  document.querySelector=selector=>selector==='main'?main:{before(row){bar=row}};
+  await import('../../guldstigen/app.js?test-embedded');
+  const choose=(button,item)=>{
+    bar.children[button].click();
+    get('goldOptions').children[item].click();
+  };
+  get('scope-month').click();
+  get('period-pick').value='2026-12';
+  get('period-pick').onchange();
+  assert.equal(bar.children[4].textContent,'M');
+  bar.children[3].click();
+  assert.equal(get('period-pick').value,'2027-01');
+  get('period-prev').click();
+  assert.equal(get('period-pick').value,'2026-12');
+  choose(4,2);
+  assert.equal(get('scope-week').getAttribute('aria-pressed'),'true');
+  choose(0,2);
+  assert.equal(get('show-list').getAttribute('aria-pressed'),'true');
+  assert.equal(bar.children[4].textContent,'D');
+  choose(5,4);
+  assert.equal(get('audio').getAttribute('aria-pressed'),'false');
+  get('audio').click();
+  assert.equal(get('audio').getAttribute('aria-pressed'),'true');
 });

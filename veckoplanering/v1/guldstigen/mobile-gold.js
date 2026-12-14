@@ -22,7 +22,10 @@ function calendar(initial,today,save){
  paint();el.showModal()
 }
 import {control,icon} from '../veckoplanering/compact-ui.js';
-export function initGoldMenu({pick,today}){
+export function initGoldMenu({
+  pick, today, goToday, shift, changeScope, showList,
+  toggleCatch, catchOpen, toggleSound, soundLabel
+}) {
  const $=id=>document.getElementById(id);
  const row=document.createElement('nav');
  row.id='quickGold';row.className='quick-row';row.setAttribute('aria-label','Guldstigen');
@@ -30,34 +33,52 @@ export function initGoldMenu({pick,today}){
  function menu(title,items){
   const h=document.createElement('h2');h.textContent=title;
   sheet.replaceChildren(h);
-  for(const [id,label] of items){
-   const b=control(null,label,()=>{sheet.close();if(id)$(id).click()});
-   b.textContent=label;
-   if(id&&$(id).getAttribute('aria-pressed')==='true')b.setAttribute('aria-pressed','true');
-   sheet.append(b);
+  for (const [label, run, active] of items) {
+    const button = control(null, label, () => {
+      sheet.close();
+      run?.();
+    });
+    button.textContent = label;
+    if (active !== undefined) button.setAttribute('aria-pressed', String(active));
+    sheet.append(button);
   }
-  sheet.showModal()
+  sheet.showModal();
  }
- let scope='day',value=today();
- const mode=control('map','Karta eller att göra',()=>menu('Visning',[['show-map','Karta'],['show-list','Att göra'],[null,'Stäng']]));
- const period=control(null,'Dag, vecka eller månad',()=>menu('Tidsperiod',[['scope-day','Dag'],['scope-week','Vecka'],['scope-month','Månad'],['undated','? Utan datum'],[null,'Stäng']]));
+ let scope='day', value=today(), listMode=false;
+ const mode=control('map','Karta eller att göra',()=>menu('Visning',[
+   ['Karta',()=>showList(false),!listMode],
+   ['Att göra',()=>showList(true),listMode],
+   ['Stäng']
+ ]));
+ const period=control(null,'Dag, vecka eller månad',()=>menu('Tidsperiod',[
+   ['Dag',()=>changeScope('day'),scope==='day'],
+   ['Vecka',()=>changeScope('week'),scope==='week'],
+   ['Månad',()=>changeScope('month'),scope==='month'],
+   ['? Utan datum',()=>changeScope('undated'),scope==='undated'],
+   ['Stäng']
+ ]));
  const more=control('O','Fler val',()=>menu('Fler val',[
-  ['today','I dag'],['undated','? Utan datum'],['catch-open',$('catch-open').getAttribute('aria-expanded')==='true'?'Stäng Fånga upp':'Fånga upp'],
-  ['audio',$('audio').textContent],[null,'Stäng']]));
+   ['I dag',goToday],
+   ['? Utan datum',()=>changeScope('undated'),scope==='undated'],
+   [catchOpen()?'Stäng Fånga upp':'Fånga upp',toggleCatch],
+   [soundLabel(),toggleSound],
+   ['Stäng']
+ ]));
  const day=control(null,'Välj datum',()=>{
   calendar(new Date(value+'T12:00:00'),today,(d,now)=>{
-   if(now){$('today').click();return}
+   if(now)return goToday();
    const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
    pick(iso)
   });
  });
- const shift=dir=>$(scope==='day'?dir:'period-'+dir).click();
- const prev=control('<','Föregående',()=>shift('prev')),next=control('>','Nästa',()=>shift('next'));
+ const prev=control('<','Föregående',()=>shift(-1));
+ const next=control('>','Nästa',()=>shift(1));
  for(const b of [mode,day,period,more])b.setAttribute('aria-haspopup','dialog');
  row.append(mode,prev,day,next,period,more);
  document.querySelector('.intro').before(row);
  document.body.classList.add('gold-compact');
- return (s,date,list,week)=>{
+ return ({scope:s,date,list,week,canPrev,canNext})=>{
+  listMode=list;
   scope=s;value=date||today();
   const dayMode=s==='day',noDate=s==='undated';
   mode.innerHTML=icon(list||!dayMode?'list':'map');
@@ -65,7 +86,7 @@ export function initGoldMenu({pick,today}){
   period.textContent=({day:'D',week:'V',month:'M',undated:'?'})[s];
   day.textContent=noDate?'Utan datum':s==='week'?week.split(' · ')[0]:new Date(value+'T12:00:00').toLocaleDateString('sv-SE',s==='month'?{month:'short',year:'numeric'}:{weekday:'short',day:'numeric',month:'short'}).replaceAll('.','');
   day.setAttribute('aria-label','Välj datum · '+day.textContent);
-  prev.disabled=noDate||$(dayMode?'prev':'period-prev').disabled;
-  next.disabled=noDate||$(dayMode?'next':'period-next').disabled;
- }
+  prev.disabled=!canPrev;
+  next.disabled=!canNext;
+ };
 }

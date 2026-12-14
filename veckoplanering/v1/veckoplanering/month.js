@@ -78,11 +78,14 @@ function renderMonth() {
   $('prevMonth').disabled = y === 2000 && m === 0;
   $('nextMonth').disabled = y === 2099 && m === 11;
 }
+function goToToday() {
+  return pickWeek(calendarWeek(+todayUTC()));
+}
 function initMonth() {
   $('weekPick').onclick = $('lowerPick').onclick = showCalendar;
   $('prevMonth').onclick = () => shiftMonth(-1);
   $('nextMonth').onclick = () => shiftMonth(1);
-  $('weekToday').onclick = () => pickWeek(calendarWeek(+todayUTC()));
+  $('weekToday').onclick = goToToday;
   $('closeCalendar').onclick = () => $('calendarDialog').close();
   $('calendarDialog').addEventListener('close', () => {
     $('week').value = state.current;
@@ -90,4 +93,4 @@ function initMonth() {
   });
 }
 
-export { initMonth };
+export { initMonth, showCalendar, goToToday };

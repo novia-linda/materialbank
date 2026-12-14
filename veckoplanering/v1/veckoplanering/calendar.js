@@ -8,6 +8,18 @@ import { dateLabel, parseWeek } from './core/dates.js';
 import { dateTimeKey, regCourses, regTime, regType, regTypes, safeNotion } from './courses.js';
 import { exportSelection } from './moodle.js';
 
+let renderTableMenu;
+let canExport = false;
+export function attachTableMenu(render) {
+  renderTableMenu = render;
+  render(canExport);
+}
+function syncTableMenu(eligible) {
+  canExport = eligible;
+  $('moodleExport').disabled = !eligible;
+  renderTableMenu?.(eligible);
+}
+
 function resetTable() {
   state.whole = [];
   state.filtered = [];
@@ -29,7 +41,7 @@ function resetTable() {
   $('tableFrom').value = '';
   $('tableTo').value = '';
   $('rowCount').textContent = '';
-  $('moodleExport').disabled = true;
+  syncTableMenu(false);
 }
 async function loadTable() {
   if (state.busy) return;
@@ -236,7 +248,7 @@ function renderTable() {
   $('mobileSort').value = Array.from($('mobileSort').options).some(o => o.value === mobileValue) ? mobileValue : '';
   $('rowCount').textContent = state.filtered.length + ' av ' + state.whole.length + ' rader';
   const eligible = exportSelection();
-  $('moodleExport').disabled = !eligible.length;
+  syncTableMenu(eligible.length > 0);
   $('exportHint').hidden = !!eligible.length;
 }
 const typeChecks = new Map();
@@ -284,12 +296,14 @@ function initCalendar(handlers) {
   };
   setupTypes();
   for (const id of ['tableCourse', 'tableSearch', 'tableFrom', 'tableTo']) $(id).addEventListener('input', renderTable);
-  $('clearFilter').onclick = () => {
-    for (const id of ['tableCourse', 'tableSearch', 'tableFrom', 'tableTo']) $(id).value = '';
-    state.chosenTypes.clear();
-    syncTypes();
-    renderTable();
-  };
+  $('clearFilter').onclick = clearTableFilters;
+}
+
+export function clearTableFilters() {
+  for (const id of ['tableCourse', 'tableSearch', 'tableFrom', 'tableTo']) $(id).value = '';
+  state.chosenTypes.clear();
+  syncTypes();
+  renderTable();
 }
 
 export { buildFilters, initCalendar, loadTable, renderTable, resetTable };

@@ -1,3 +1,4 @@
+import { syncWeekMenu } from './week-menu.js';
 import { state } from './state.js';
 import { minutes } from './core/dates.js';
 
@@ -25,7 +26,8 @@ function status(s, error = false) {
 }
 function lock(b) {
   state.busy = b;
-  for (const id of ['prev', 'next', 'show', 'week', 'reload', 'disconnect', 'save', 'token', 'done', 'comment', 'close', 'timeMode', 'meetingMode', 'meetingCategory', 'meetingName', 'logOpen', 'logClose', 'logDay', 'logStart', 'logEnd', 'logType', 'logComment', 'logSave', 'editKind', 'editDay', 'editStart', 'editEnd', 'modeInbox','modeWeek', 'modeTable', 'modeGold', 'modeGrade', 'gradeClose', 'gradeSave', 'gradeGroup', 'gradeSubmitted', 'gradeMarked', 'gradeEstimate', 'gradePlanDate', 'gradePlanTime', 'gradePlanClear', 'gradeNote', 'gradeDone', 'weekPick', 'lowerPick', 'lowerPrev', 'lowerNext', 'weekToday', 'prevMonth', 'nextMonth', 'githubOpen', 'closeGithub', 'logCourse', 'logWork', 'customCourse', 'logTaskPlus', 'editTaskPlus', 'emptyLog', 'quickTodoClose', 'quickTodoText', 'quickTodoSave']) $(id).disabled = b;
+  syncWeekMenu();
+  for (const id of ['show', 'week', 'reload', 'disconnect', 'save', 'token', 'done', 'comment', 'close', 'timeMode', 'meetingMode', 'meetingCategory', 'meetingName', 'logClose', 'logDay', 'logStart', 'logEnd', 'logType', 'logComment', 'logSave', 'editKind', 'editDay', 'editStart', 'editEnd', 'modeInbox','modeWeek', 'modeTable', 'modeGold', 'modeGrade', 'gradeClose', 'gradeSave', 'gradeGroup', 'gradeSubmitted', 'gradeMarked', 'gradeEstimate', 'gradePlanDate', 'gradePlanTime', 'gradePlanClear', 'gradeNote', 'gradeDone', 'prevMonth', 'nextMonth', 'githubOpen', 'closeGithub', 'logCourse', 'logWork', 'customCourse', 'logTaskPlus', 'editTaskPlus', 'quickTodoClose', 'quickTodoText', 'quickTodoSave']) $(id).disabled = b;
   $('connect').querySelector('button').disabled = b;
   for (const el of document.querySelectorAll('.taskInputRow input,.taskInputRow button')) el.disabled = b;
 }
