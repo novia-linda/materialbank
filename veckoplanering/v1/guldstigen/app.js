@@ -1,3 +1,5 @@
+import { initGoldMenu } from './mobile-gold.js';
+import { sparkle } from '../veckoplanering/compact-ui.js';
 import {linkIcon} from '../veckoplanering/material-icons.js';
 import { assertPlan, planChange, targetOK } from '../veckoplanering/core/tasks.js';
 import { validPlanDate, weekStart } from '../veckoplanering/core/dates.js';
@@ -744,6 +746,10 @@ function taskEditor(item) {
   }
   return form;
 }
+const updateGoldMenu = embedded ? initGoldMenu({
+  today,
+  pick: d => scope==='week'||scope==='month' ? periodPick(d) : switchDate(d)
+}) : null;
 function render() {
   drawCatch();
   const planning = scope !== 'day',
@@ -768,6 +774,7 @@ function render() {
   $('weekday').textContent = ['sö', 'må', 'ti', 'on', 'to', 'fr', 'lö'][asDate(date).getUTCDay()];
   $('prev').disabled = !validPlanDate(shifts(date, -1));
   $('next').disabled = !validPlanDate(shifts(date, 1));
+  updateGoldMenu?.(scope,scope==='day'?date:cursor,listMode,scope==='week'?weekText(here().date):'');
   $('date-label').textContent = targetLabel(here());
   $('page-title').textContent = scope === 'undated' ? 'Uppgifter utan datum' : planning ? 'Planera i ' + (scope === 'week' ? 'veckan' : 'månaden') : same ? 'Dagens äventyr' : 'Äventyr för dagen';
   $('quests-heading').textContent = scope === 'undated' ? 'Min lista' : planning ? scope === 'week' ? 'Veckans uppgifter' : 'Månadens uppgifter' : 'Dagens stopp';
@@ -885,10 +892,12 @@ function switchDate(d) {
 }
 $('show-map').onclick = () => {
   listMode = false;
+  if(scope!=='day')return changeScope('day');
   render();
 };
 $('show-list').onclick = () => {
   listMode = true;
+  if(scope!=='day')return changeScope('day');
   render();
 };
 ui.day.addEventListener('change', () => switchDate(ui.day.value));
@@ -971,6 +980,11 @@ async function saveDone(item, desired, quiet) {
     });
     render();
     if (value && desired) {
+      if(embedded)requestAnimationFrame(()=>{
+        const row=Array.from(ui.tasks.children).find(li=>li.dataset.task===item.id);
+        const point=Array.from(ui.pins.children).find(b=>b.dataset.id===item.id);
+        sparkle(row?.querySelector('input[type=checkbox]')||point||row);
+      });
       const i = view().findIndex(t => t.id === item.id) - page * position.length;
       if (!quiet && target.scope === 'day' && target.date === date && i >= 0 && i < position.length) reward(position[i]);
       notice(target.scope !== 'day' ? 'Uppgiften är klar.' : quiet ? 'Klart! Ett guldmynt i Guldstigen.' : 'Pling! Ett guldmynt och 10 poäng.');

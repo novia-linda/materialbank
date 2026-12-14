@@ -1,0 +1,17 @@
+#picker{width:min(94vw,385px);padding:12px;border:1px solid #ced8ca;background:#fffefa;color:#284637;border-radius:22px;max-height:92dvh;overflow:auto}#picker button{padding:0;min-height:44px;width:100%;font-size:16px;border-radius:22px;flex:auto}#picker .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center}#picker small{font-size:11px;padding:12px 0;color:#55715c}#picker .months{display:grid;grid-template-columns:1fr 44px 44px;align-items:center;padding-left:8px}#picker .months button{font-size:26px}#picker .foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid #dfe5dc;padding-top:10px;margin-top:8px}#picker .foot button{background:#e8efdf;font-size:15px}#picker .foot button:first-child{background:transparent;border:1px solid #ccd5c9}#picker [aria-current=date]{box-shadow:inset 0 0 0 2px #c3913d}#picker [aria-pressed=true],#picker .foot button:last-child{background:#325743;color:white}#picker::backdrop{background:#22392955}
+#picker button{border:0;cursor:pointer}#picker button:not([aria-pressed=true]):not(.foot button){background:transparent}#goldOptions button{border:0;background:transparent;cursor:pointer}
+#goldOptions{color:#284335;background:#fffefa;padding:16px;border:1px solid #d5dccf;border-radius:20px;width:min(340px,92vw)}
+#goldOptions h2{text-align:center;font-size:21px;margin:6px}
+#goldOptions button{display:block;width:100%;border-radius:12px;min-height:44px}
+#goldOptions button[aria-pressed=true]{background:#e5eddb}
+#goldOptions::backdrop{background:#20352255}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+ .embedded .gold-compact .intro,.gold-compact .planToolbar{display:none!important}
+ #quickGold{grid-template-columns:1fr 1fr 2.2fr 1fr 1fr 1fr;margin:7px 0 9px;padding:3px;gap:2px;background:#fffef9;border:1px solid #d8dfd1;border-radius:16px}
+ #quickGold button:nth-child(3){font-size:clamp(12px,3.8vw,15px);white-space:nowrap;letter-spacing:-.3px}
+ #quickGold button:is(:first-child,:nth-child(5)){background:#e5eddb}
+ #quickGold button:is(:first-child,:nth-child(5)):after{content:'';width:5px;height:5px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);margin:-3px 0 0 2px}
+}
+
+#goldOptions,#picker{position:fixed;inset:5px 0 auto;margin:0 auto;box-sizing:border-box}
+#picker button{display:grid;place-items:center;min-width:0}

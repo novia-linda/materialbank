@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="../veckoplanering/material.css">
+<link rel="stylesheet" href="../veckoplanering/compact.css">
+<link rel="stylesheet" href="./mobile-gold.css">
 </head>
 <body><main>
 <section class="intro" aria-labelledby="page-title">
@@ -82,5 +84,6 @@
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
 <div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
-<script type="module" src="./app.js"></script>
+<dialog id="picker" aria-label="Välj datum"></dialog><dialog id="goldOptions" aria-label="Guldstigens val"></dialog>
+<script type="module" src="./app.js?v=meny-24a"></script>
 </body></html>
