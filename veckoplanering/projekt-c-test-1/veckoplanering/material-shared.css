@@ -1,0 +1,13 @@
+/* Service link markers, icon buttons and tooltips shared with Guldstigen. */
+.materialIcon,.materialLink{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:#485950;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.materialIcon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.materialIcon.gold,.materialIcon.star[aria-pressed=true]{color:#98650d}
+.materialIcon.star[aria-pressed=true] svg{fill:#f4cd74}
+.materialLink{font:750 15px system-ui;background:#f0f1ee;border:1px solid #dfe4de;color:#26382d}
+.materialLink[data-site=Moodle]{color:#974609;background:#fff2df}
+.materialLink[data-site=SharePoint],.materialLink[data-site=OneDrive]{color:#086767;background:#e1f4ef}
+.materialLink[data-site^=GitHub]{background:#eee9f5;color:#4f3968}
+.materialTip{position:fixed;z-index:10000;max-width:min(260px,85vw);overflow-wrap:anywhere;pointer-events:none;background:#203d34;color:white;padding:6px 10px;border-radius:7px;font:13px/1.35 system-ui}
+@media(hover:hover){.materialIcon:hover,.materialLink:hover{background:#e2ede5}.materialIcon.trash:hover{background:#fcece8;color:#ad3122}}
+.taskLine:has(.goldMaterial){flex-wrap:wrap}
+.goldMaterial{display:flex;flex-wrap:wrap;gap:4px;flex-basis:100%}

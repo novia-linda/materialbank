@@ -1,0 +1,120 @@
+#inboxView{max-width:1070px;margin:12px auto}
+#inboxView h2,#materialDialog h2{margin:0;font:600 1.65rem Georgia,serif}
+.matLine,.matActions,.matLinks,.matTabs,.matHead{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.matHead,.matLine{justify-content:space-between}
+.matTabs{margin:12px 0;gap:4px}
+.matTabs button{color:#415449;background:transparent;padding:7px 11px;border:0;font-size:14px}
+.matTabs button[aria-pressed=true],.matPrimary{background:#285844;color:white;border:1px solid #285844}
+.matFilters,.matForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.matForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.matFilters label,.matForm label,.matField{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:600}
+.matWide{grid-column:1/-1}
+#inboxView :is(input,select),#materialDialog :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;background:#fff;border:1px solid #cdd7cf;border-radius:9px;color:#21392f;font:16px system-ui}
+#materialDialog textarea{resize:vertical;min-height:78px}
+#inboxView summary{cursor:pointer;padding:9px 0;color:#315d4d;font-weight:600}
+.matRow{padding:16px 4px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 16px;overflow-wrap:anywhere}
+.matCopy{grid-row:span 2}
+.matRow h3{margin:4px 0;font-size:17px}
+.matRow p{margin:4px 0;white-space:pre-line}
+.matSmall{color:#56665b;font-size:13px}
+.matLinks{justify-content:flex-end}
+.matActions{gap:2px;justify-content:flex-end}
+.matNext{color:#295d4b}
+#materialDialog{width:min(650px,95vw);max-height:90dvh;padding:18px;overflow:auto}
+.matLinkEdit{display:grid;grid-template-columns:1fr 1.5fr 40px;gap:5px;margin:8px 0;border-radius:10px;background:#f2f4ee;padding:8px}
+.matLinkEdit input[type=url]{grid-column:1/-1}
+.matFooter{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
+.matNote{display:flex;align-items:center;gap:8px;background:#edf3e9;padding:9px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}
+.matNote:empty{display:none}
+#matCount{background:#285844;color:white;border-radius:20px;padding:1px 6px;font-size:12px}
+#matCount:empty{display:none}
+@media(max-width:720px){.matRow{display:block}.matLinks,.matActions{justify-content:flex-start;margin-top:6px}.matActions{gap:3px}.matFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.matForm{grid-template-columns:minmax(0,1fr)}#inboxView{padding:10px}.matTabs{gap:0}.matTabs button{padding:8px}.matLinkEdit{grid-template-columns:minmax(0,1fr) 40px}.matLinkEdit input[type=text]{grid-column:1/-1;grid-row:2}.matLinkEdit button{grid-row:1;grid-column:2}}
+.matLinkEdit label.matWide{grid-column:1/-1}
+@media(max-width:500px){.matLinkEdit>label:nth-child(2){grid-column:1/-1;grid-row:2}.matLinkEdit>label:first-child{grid-row:1;grid-column:1}.matLinkEdit input[type=text]{grid-row:auto}}
+
+/* Körsbärsdalen — theme scoped to material surfaces */
+#inboxView,#materialDialog{--cherry-ink:#74334f;--cherry-soft:#fff0f3;--cherry-line:#e8cad5;--cherry-deep:#934662}
+#inboxView{background:#fffbfa;border-color:var(--cherry-line);padding:clamp(10px,2vw,20px)}
+.cherryHead{position:relative;border:1px solid var(--cherry-line);border-radius:16px;padding:16px;background:radial-gradient(ellipse at 95% 0%,#f7d9e4 0%,transparent 75%),linear-gradient(125deg,#fff5ef,#fce8ed);gap:14px}
+.cherryTitle{display:flex;gap:11px;align-items:center;min-width:0}
+.cherryBlossom{width:42px;height:42px;flex:none;color:#c77899;filter:drop-shadow(0 2px 2px #bd879b30)}
+#inboxView .cherryKicker{margin:0 0 3px;font-size:10px;font-weight:750;letter-spacing:.10em;color:#83526a}
+#inboxView #matHeading{font-size:clamp(1.5rem,3vw,2.1rem);color:#74334f;overflow-wrap:anywhere}
+.cherrySubtitle{margin:4px 0 0;color:#725365;font-size:13px}
+#inboxView .matTabs{gap:4px;margin:12px 0}
+#inboxView .matTabs button{color:#745166;border-radius:8px;border:1px solid transparent}
+#inboxView .matTabs button[aria-pressed=true],#inboxView .matPrimary,#materialDialog .matPrimary{color:#fff;background:var(--cherry-deep);border-color:var(--cherry-deep)}
+#inboxView :is(input,select),#materialDialog :is(input,textarea,select){border-color:var(--cherry-line)}
+#inboxView summary,#materialDialog h2{color:var(--cherry-ink)}
+#inboxView .matRow{background:#fff;border:1px solid #ecd5dd;border-radius:12px;padding:12px;margin:7px 0}
+#inboxView .matRow h3{color:#502d3c}
+#inboxView .matNext{color:#74334f;background:#fff0f3;border-radius:7px;padding:6px 9px}
+#inboxView .matNote,#materialDialog .matLinkEdit{background:#fff0f3}
+#inboxView .matSmall{color:#725d67}
+/* Compact blossom navigation with the same background and active state as the other tabs. */
+.topActions .viewtabs #modeInbox{position:relative;box-sizing:border-box;width:44px;min-width:44px;padding:0;white-space:nowrap;line-height:1}
+.cherryTabFlower{font-size:19px;display:inline-block;line-height:1}
+#modeInbox #matCount{position:absolute;right:2px;top:1px;min-width:12px;padding:1px 3px;font-size:10px;line-height:12px;text-align:center;background:#365342;color:#fff}
+#modeInbox[aria-pressed=true] #matCount{background:#fff;color:#365342}
+#modeInbox:has(#matCount:not(:empty)) .cherryTabFlower{transform:translate(-3px,2px)}
+@media(hover:hover){#inboxView .materialIcon:hover:not(.trash),#inboxView .matTabs button[aria-pressed=false]:hover{background:#fff0f3}}
+@media(max-width:500px){.cherryHead{padding:11px;gap:7px}.cherryTitle{gap:8px}.cherryBlossom{width:33px;height:33px}.cherrySubtitle{font-size:12px}#inboxView .matTabs button{padding:6px 9px;min-height:38px}#inboxView .matRow{padding:10px}}
+
+/* Compact mobile navigation: keep desktop label and DOM order at desktop widths. */
+.goldTabPaw{display:none}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+  .compactTop .topActions{width:100%;margin-left:0}
+  .topActions .viewtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px 44px;gap:4px;width:100%;flex:1 1 100%;min-width:0;align-items:stretch}
+  .topActions .viewtabs button{box-sizing:border-box;min-width:0;min-height:44px;padding:5px 3px;white-space:nowrap;overflow-wrap:normal}
+  .topActions .viewtabs :is(#modeGold,#modeInbox){width:44px;min-width:44px;min-height:44px;padding:0;line-height:1}
+  .goldTabLabel{display:none}
+  .goldTabPaw{display:inline-block;font-size:19px;line-height:1}
+}
+@media(max-width:350px){
+  .topActions .viewtabs button{font-size:.74rem}
+}
+@media(max-width:300px){
+  .topActions .viewtabs button{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Körsbärsdalen: use the same line icons for material views as for card actions. */
+#inboxView #matTabs{display:flex;gap:4px;margin:9px 0}
+#inboxView #matTabs .matTab{color:#485950;background:transparent;border:1px solid transparent;border-radius:9px;padding:0;width:44px;height:44px;min-height:44px}
+#inboxView #matTabs .matTab[aria-pressed=true]{color:var(--cherry-ink);background:#f8e2ea;border-color:#d9a9bb}
+#inboxView #matTabs .matTab[aria-pressed=true] svg{fill:none}
+#inboxView #matTabs .matTab:focus-visible,#inboxView #matTop .materialIcon:focus-visible{outline:2px solid var(--cherry-deep);outline-offset:2px}
+#inboxView #matTop{gap:4px;margin:0;flex-wrap:nowrap}
+#inboxView #matNew{width:auto;min-width:40px;padding:0 12px;gap:6px}
+#inboxView #matNew svg{flex:none}
+#inboxView #matInfo{margin:5px 0 8px}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+  #inboxView{padding:8px}
+  #inboxView .cherryHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:7px 8px;gap:6px;border-radius:12px}
+  #inboxView .cherryTitle{gap:6px}
+  #inboxView .cherryBlossom{width:25px;height:25px}
+  #inboxView #matHeading{font-size:clamp(1.03rem,4.9vw,1.35rem);line-height:1.15;overflow-wrap:normal}
+  #inboxView .cherryKicker,#inboxView .cherrySubtitle,#inboxView .matNewLabel{display:none}
+  #inboxView #matTop{justify-content:flex-end;gap:1px}
+  #inboxView #matTop .materialIcon{width:40px;height:40px;min-height:40px;padding:0}
+  #inboxView #matTabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin:6px 0}
+  #inboxView #matTabs .matTab{width:100%;min-width:0;height:44px;min-height:44px}
+  #inboxView #matSummary{padding:6px 0}
+}
+@media(max-width:350px){
+  #inboxView #matTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #inboxView #matHeading{font-size:1.03rem}
+}
+
+.matRow > .matDisclosure {display:none}
+@media(max-width:720px){
+  #inboxView #matResults:has(.matDisclosure){background:white;border-radius:10px;padding:0 8px;display:block}
+  #inboxView .matRow:has(.matDisclosure){border:0;border-bottom:1px solid #eadce1;border-radius:0;padding:9px 5px;margin:0;box-shadow:none;background:transparent}
+  #inboxView .matRow:last-child{border-bottom:0}
+  #inboxView .matDisclosure{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:transparent;border:0;padding:0 4px;color:#502d3c;text-align:left;font:690 16px/1.35 system-ui;overflow-wrap:anywhere;box-shadow:none}
+  .matDisclosure::after{content:"";flex:none;width:8px;height:8px;margin:0 5px 4px;border:solid #786972;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+  .matOpen .matDisclosure::after{transform:rotate(225deg);margin-top:8px}
+  #inboxView .matDisclosure ~ .matCopy > h3,
+  #inboxView .matRow:not(.matOpen) > .matDisclosure ~ *{display:none}
+  #inboxView .matDisclosure ~ * .materialLink{width:44px;height:44px;border:0;border-radius:50%;background:radial-gradient(circle,#e9ece8 12.5px,transparent 13px);color:#485950;font:740 13px/1 system-ui}
+  #inboxView .matDisclosure ~ .matLinks{gap:0}
+}

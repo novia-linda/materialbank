@@ -1,0 +1,8 @@
+/* Shared transient effects; never define layout or interaction state here. */
+.reward-stars,.footprints{pointer-events:none;position:fixed;z-index:500;display:flex;align-items:center;justify-content:center}
+.reward-stars span{position:absolute;font:20px/1 Georgia;color:#c98b23;text-shadow:0 0 2px #fff;animation:goldSpark .92s both}
+@keyframes goldSpark{0%{transform:scale(0)}45%{transform:translate(calc(.7 * var(--dx)),calc(.7 * var(--dy))) scale(1)}100%{transform:translate(var(--dx),var(--dy)) scale(0)}}
+.footprints{position:absolute;top:3px;left:50%;transform:translateX(-50%);gap:7px}
+.footprints span{animation:goldStep 1.18s both}
+.footprints span:nth-child(odd){margin-top:7px}
+@keyframes goldStep{0%,100%{opacity:0;transform:rotate(80deg) scale(0)}20%,62%{opacity:1;transform:rotate(80deg) scale(1)}}

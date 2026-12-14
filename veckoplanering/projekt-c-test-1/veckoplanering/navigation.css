@@ -1,0 +1,17 @@
+.topActions .mobileGlyph{display:none}
+@media(max-width:600px),(hover:none) and (pointer:coarse) and (max-width:900px){
+ .compactTop .topActions{--menuGap:clamp(3px,calc(7vw - 19.4px),8px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--menuGap);box-sizing:border-box;padding:4px;background:#f8f8f3;border:1px solid #dce1d7;border-radius:15px}
+ .compactTop .topActions .viewtabs{grid-column:2/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--menuGap);width:100%;margin:0;padding:0}
+ .compactTop .topActions .viewtabs #modeGold{order:1}
+ .compactTop .topActions .viewtabs #modeInbox{order:2}
+ .compactTop .topActions #githubOpen,.compactTop .topActions .viewtabs button[id][aria-pressed]{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;width:100%;height:44px;padding:0;border:1px solid #d2dbcf;border-radius:15px;background:#fffefa;color:#365342;box-shadow:none}
+ .compactTop .topActions .viewtabs button[id][aria-pressed=true]{border-color:#bbccbd;box-shadow:inset -2px -3px 0 #365342}
+ .topActions .menuText{display:none}
+ .topActions .mobileGlyph{display:block;font:750 16px system-ui}
+ .topActions svg.mobileGlyph{width:23px;height:23px;pointer-events:none}
+ .topActions .goldTabPaw,.topActions .cherryTabFlower{font-size:21px}
+ .topActions .goldTabPaw{filter:grayscale(1)}
+ .topActions #modeInbox #matCount{background:#365342;color:#fff;top:2px;right:2px;font:700 10px/13px system-ui;min-width:13px;padding:0 1px;border-radius:12px}
+ .topActions #githubDot{margin:0 4px 0 0}
+}
