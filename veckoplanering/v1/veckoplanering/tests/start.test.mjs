@@ -10,7 +10,7 @@ class Element {
   value = '';
   dataset = {};
   handlers = {};
-  parentElement = {};
+  parentElement = {insertBefore(node,before){node.nextElementSibling=before;}};
   attributes = {};
   style = {
     setProperty() {},
@@ -69,6 +69,7 @@ class Element {
 function mount(name) {
   const html = readFileSync(new URL('../../' + name + '/index.html', import.meta.url), 'utf8');
   const entries = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), m => [m[1], new Element()]));
+  for (const [id, el] of entries) el.replaceWith = replacement => entries.set(id,replacement); 
   const get = id => {
     assert.ok(entries.has(id), 'Unknown element ' + id);
     return entries.get(id);
@@ -84,7 +85,7 @@ function mount(name) {
   globalThis.location = new URL('http://localhost/' + name + '/?week=2026-W51');
   globalThis.window = globalThis.parent = new Element();
   globalThis.matchMedia = () => ({
-    matches: false
+    matches: false, addEventListener() {}
   });
   globalThis.requestAnimationFrame = () => {};
   globalThis.fetch = () => {

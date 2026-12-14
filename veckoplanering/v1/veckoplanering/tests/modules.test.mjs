@@ -18,7 +18,9 @@ test('All modules resolve without cycles and only the GitHub client uses fetch',
   for (const app of ['veckoplanering', 'guldstigen']) {
     const url = new URL('../../' + app + '/', import.meta.url);
     const html = readFileSync(new URL('index.html', url), 'utf8');
-    assert.match(html, /type="module" src=".\/app.js"/);
-    visit(new URL('app.js', url));
+    const entries = Array.from(html.matchAll(/<script\b[^>]*type="module"[^>]*src="([^"]+)"/g),
+      m => new URL(m[1], url));
+    assert.ok(entries.some(entry => entry.pathname === url.pathname + 'app.js'), app);
+    for (const entry of entries) visit(entry);
   }
 });
