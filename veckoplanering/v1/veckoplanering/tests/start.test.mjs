@@ -36,6 +36,7 @@ class Element {
   setAttribute(k, v) {
     this.attributes[k] = v;
   }
+  getAttribute(k) { return this.attributes[k] ?? null; }
   hasAttribute(k) {
     return k in this.attributes;
   }
@@ -103,6 +104,15 @@ test('Veckovyn starts and changes views with a sample week', async () => {
   get('weekPick').onclick();
   assert.ok(get('calendarDialog').open);
   get('closeCalendar').onclick();
+  const realNow = Date.now;
+  try {
+    Date.now = () => Date.parse('2026-12-13T21:59Z');
+    get('weekToday').click();
+    assert.equal(state.current, '2026-W50');
+    Date.now = () => Date.parse('2026-12-13T22:01Z');
+    get('weekToday').click();
+    assert.equal(state.current, '2026-W51');
+  } finally { Date.now = realNow; }
   get('modeGold').onclick();
   assert.equal(get('goldView').hidden,true);
   assert.equal(get('githubDialog').open,true);
@@ -125,7 +135,12 @@ test('Veckovyn starts and changes views with a sample week', async () => {
   assert.equal(get('goldView').hidden,false);
   await get('modeWeek').onclick();
   assert.equal(state.data.blocks.length, 1);
-  get('logOpen').onclick();
+  const now = Date.now;
+  try {
+    Date.now = () => Date.parse('2026-12-14T22:01Z');
+    get('logOpen').onclick();
+    assert.equal(get('logDay').value, '2026-12-15');
+  } finally { Date.now = now; }
   get('meetingMode').onclick();
   assert.equal(get('meetingCategoryField').hidden, false);
   get('meetingName').value = 'Möte';
@@ -173,4 +188,57 @@ test('Guldstigen starts in demo mode and accepts undated tasks', async () => {
     preventDefault() {}
   });
   assert.match(get('progress-summary').textContent, /0 av 1/);
+});
+
+test('Inbäddad Guldstigen: I dag från månadsvyn följer inte det valda datumet', async () => {
+  const get = mount('guldstigen');
+  let bar, calls = 0;
+  document.querySelector = () => ({ before(row) {bar = row;} });
+  get('today').onclick = () => calls++;
+  const {initGoldMenu} = await import('../../guldstigen/mobile-gold.js');
+  const update = initGoldMenu({ today: ()=>'2026-12-14', pick: assert.fail });
+  update('month', '2026-12-01', false, '');
+  bar.children[2].click();
+  const picker = get('picker');
+  assert.match(picker.innerHTML, /aria-current="date">14</);
+  assert.match(picker.innerHTML, /data-a="today">I dag/);
+  picker.onclick({target:{closest:()=>({dataset:{a:'today'}})}});
+  assert.equal(calls,1);
+  assert.equal(picker.open,false);
+});
+
+test('Mobil: låsning, knoppens startläge och glitter på rätt uppgifts-ID', async t => {
+  const get = mount('veckoplanering');
+  const watchers = new Map();
+  globalThis.MutationObserver = class {
+    constructor(fn){this.fn=fn}
+    observe(el){watchers.set(el,this.fn)}
+  };
+  globalThis.cancelAnimationFrame=()=>{};
+  let bar;
+  get('weekControls').after = row => {bar=row};
+  get('weekPick').textContent='2026-W51 ▾';
+  for(const id of ['tableView','gradeView'])get(id).prepend=()=>{};
+  const blossom=new Element();
+  const petals=Array.from({length:5},()=>new Element());
+  blossom.querySelectorAll=()=>petals;
+  document.querySelector=()=>blossom;
+  await import('../mobile-tools.js');
+  assert.equal(bar.children[1].textContent,'V 51 ▾');
+  for(const disabled of [true,false]){
+    get('weekToday').disabled=disabled;
+    watchers.get(get('weekToday'))();
+    assert.equal(bar.children[3].disabled,disabled);
+  }
+  for(const petal of petals){
+    assert.equal(Number(petal.attributes.cy),0);
+    assert.equal(petal.attributes.rx,petal.attributes.ry);
+    assert.match(petal.attributes.transform,/translate\(0 0\)/);
+  }
+  t.mock.method(globalThis,'setTimeout',()=>0);
+  const box=(taskId,left)=>({dataset:{taskId},getClientRects:()=>[1],
+    getBoundingClientRect:()=>({left,top:0,width:20,height:20})});
+  document.querySelectorAll=()=>[box('other',10),box('done',90)];
+  document.handlers['week-task-completed']({detail:'done'});
+  assert.equal(document.body.children[0].style.left,'100px');
 });

@@ -2,7 +2,7 @@ import { initGoldMenu } from './mobile-gold.js';
 import { sparkle } from '../veckoplanering/compact-ui.js';
 import {linkIcon} from '../veckoplanering/material-icons.js';
 import { assertPlan, planChange, targetOK } from '../veckoplanering/core/tasks.js';
-import { validPlanDate, weekStart } from '../veckoplanering/core/dates.js';
+import { localDate as today, validPlanDate, weekStart } from '../veckoplanering/core/dates.js';
 import { retrieve, saveTasks, verifyPrivate } from '../veckoplanering/core/github.js';
 
 const $ = id => document.getElementById(id),
@@ -34,20 +34,13 @@ const ui = {
 };
 const demoStorage = 'guldstigen-live-fallback-v1',
   audioStorage = 'guldstigen-sound-v1';
-const fmtDate = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Europe/Helsinki',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit'
-});
 const fmtLabel = new Intl.DateTimeFormat('sv-FI', {
   timeZone: 'UTC',
   weekday: 'long',
   day: 'numeric',
   month: 'long'
 });
-const today = () => fmtDate.format(Date.now()),
-  asDate = d => new Date(d + 'T12:00:00Z');
+const asDate = d => new Date(d + 'T12:00:00Z');
 const shifts = (d, delta) => {
   const t = asDate(d);
   t.setUTCDate(t.getUTCDate() + delta);

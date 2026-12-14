@@ -48,3 +48,14 @@ function weekStart(d) {
 }
 
 export { calendarWeek, dateLabel, dateRange, dayMs, hh, hr, iso, minutes, parseWeek, validPlanDate, weekStart };
+
+// Finnish civil day. UTC midnight is only the calendar arithmetic representation.
+const helsinki = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Helsinki', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+export function localDate(time = Date.now()) {
+  return helsinki.format(new Date(time));
+}
+export function todayUTC() {
+  return new Date(localDate() + 'T00:00:00Z');
+}

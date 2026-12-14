@@ -1,5 +1,5 @@
-import { state, today } from './state.js';
-import { calendarWeek, dayMs, parseWeek } from './core/dates.js';
+import { state } from './state.js';
+import { todayUTC, calendarWeek, dayMs, parseWeek } from './core/dates.js';
 import { $, node } from './ui.js';
 import { pickWeek, reflectWeek } from './navigation.js?v=shared-1';
 
@@ -34,6 +34,7 @@ function renderMonth() {
   const nextMonth = Date.UTC(y, m + 1, 1),
     rows = [];
   const selected = parseWeek($('week').value)?.key || state.current;
+  const today = todayUTC();
   const todayKey = calendarWeek(+today);
   const fullDay = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'UTC',
@@ -81,7 +82,7 @@ function initMonth() {
   $('weekPick').onclick = $('lowerPick').onclick = showCalendar;
   $('prevMonth').onclick = () => shiftMonth(-1);
   $('nextMonth').onclick = () => shiftMonth(1);
-  $('weekToday').onclick = () => pickWeek(calendarWeek(+today));
+  $('weekToday').onclick = () => pickWeek(calendarWeek(+todayUTC()));
   $('closeCalendar').onclick = () => $('calendarDialog').close();
   $('calendarDialog').addEventListener('close', () => {
     $('week').value = state.current;

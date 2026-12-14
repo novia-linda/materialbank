@@ -25,7 +25,10 @@ function weekTools(){
  old.after(row);
  function sync(){
   row.hidden=old.hidden;
-  log.disabled=meet.disabled=$('plan').hidden&&$('emptyLog').hidden;
+  for(const [index,id] of ['prev','weekPick','next','weekToday'].entries()){
+   row.children[index].disabled=$(id).disabled;
+  }
+  log.disabled=meet.disabled=$('logOpen').disabled || ($('plan').hidden&&$('emptyLog').hidden);
  }
  let last;
  function week(){
@@ -42,6 +45,7 @@ function weekTools(){
   last=text;
  }
  for(const el of [old,$('plan'),$('emptyLog')])watch(el,sync);
+ for(const id of ['prev','weekPick','next','weekToday','logOpen'])watch($(id),sync,'disabled');
  watch($('weekPick'),week,null);sync();week();
 }
 function filters(grade){
@@ -120,6 +124,7 @@ function bloom(){
   const t=now-start-380;
   blossom.querySelectorAll('ellipse').forEach((el,i)=>{
    const v=ease((t-172*i)/650);
+   el.setAttribute('cy',0);
    el.setAttribute('rx',7+v);el.setAttribute('ry',7+5*v);
    el.setAttribute('transform','rotate('+72*i+') translate(0 '+(-11*v)+')');
   });
@@ -131,20 +136,9 @@ function bloom(){
 }
 watch($('inboxView'),bloom);bloom();
 
-// The task list is rebuilt after a save. Only celebrate a confirmed checkbox.
-document.addEventListener('change',e=>{
- const box=e.target;
- if(!box.checked||!box.matches('.todoTask input[type=checkbox]'))return;
- const day=box.closest('[data-todo-date]');
- if(!day)return;
- const idx=[...day.querySelectorAll('.todoTask input')].indexOf(box);
- const check=()=>{
-  if(state.todoBusy)return;
-  observer.disconnect();clearTimeout(timeout);
-  const updated=day.querySelectorAll('.todoTask input')[idx];
-  if(updated?.checked)sparkle(updated);
- };
- const observer=new MutationObserver(check);
- const timeout=setTimeout(()=>observer.disconnect(),30000);
- observer.observe(day,{childList:true});
-},true);
+// A successful save rebuilds both layouts. Target the visible copy by stable ID.
+document.addEventListener('week-task-completed',({detail:id})=>{
+ const boxes=document.querySelectorAll('.todoTask input:checked');
+ const target=Array.from(boxes).find(box=>box.dataset.taskId===id && box.getClientRects().length);
+ if(target)sparkle(target);
+});

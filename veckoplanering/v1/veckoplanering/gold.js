@@ -141,6 +141,7 @@ function fillTodo(slot, day) {
     const label = node('label', 'todoTask'),
       box = node('input');
     box.type = 'checkbox';
+    box.dataset.taskId = t.id;
     box.checked = !!t.done;
     box.disabled = state.todoBusy;
     box.addEventListener('change', async () => {
@@ -156,7 +157,9 @@ function fillTodo(slot, day) {
         status(want ? 'Uppgiften är klar.' : 'Uppgiften är öppen igen.');
       } catch (e) {
         status(e.message, true);
+        return;
       }
+      if (want) document.dispatchEvent(new CustomEvent('week-task-completed', { detail: t.id }));
     });
     label.append(box, node('span', '', t.title));
     slot.append(label);

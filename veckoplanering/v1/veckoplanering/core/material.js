@@ -1,5 +1,5 @@
 import { planChange, assertPlan } from './tasks.js';
-import { validPlanDate } from './dates.js';
+import { localDate, validPlanDate } from './dates.js';
 export const locations = {
   Notion: 'N',
   GitHub: 'G',
@@ -22,14 +22,7 @@ export const tabs = {
   trash: 'Papperskorg'
 };
 const day = 86400000;
-export function localDate(time = Date.now()) {
-  return new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Helsinki',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(new Date(time));
-}
+export { localDate };
 export function checkLink(link) {
   const url = new URL(link.url);
   if (!Object.hasOwn(locations, link.site) || url.protocol !== 'https:' || url.username || url.password) throw Error('Använd en giltig https-länk utan inloggningsuppgifter.');

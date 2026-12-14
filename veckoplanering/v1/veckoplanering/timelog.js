@@ -1,7 +1,7 @@
 import { $, labels, lock, node, option, status, weekdays, workLabels } from './ui.js';
 import { courseChoices, fillCourses, loadCourses, syncCourseFields } from './courses.js';
-import { state, todayText } from './state.js';
-import { dateLabel, dayMs, hh, iso, minutes, parseWeek } from './core/dates.js';
+import { state } from './state.js';
+import { localDate, dateLabel, dayMs, hh, iso, minutes, parseWeek } from './core/dates.js';
 import { changeTodo, goldSnapshot } from './gold.js';
 import { render } from './week.js';
 import { overlap, validPlacement } from './placement.js';
@@ -34,6 +34,7 @@ function openLog(day, start, end) {
   $('logEnd').replaceChildren(...Array.from({
     length: 96
   }, (_, i) => option(hh((i + 1) * 15))));
+  const todayText = localDate();
   $('logDay').value = day || (dates.includes(todayText) ? todayText : dates[0]);
   $('logStart').value = hh(start ?? 480);
   $('logEnd').value = hh(end ?? 495);

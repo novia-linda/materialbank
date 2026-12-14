@@ -1,8 +1,9 @@
-function calendar(initial,save){
- const el=document.getElementById('picker'),now=new Date();
+function calendar(initial,today,save){
+ const el=document.getElementById('picker');
  let chosen=new Date(initial),month=new Date(initial.getFullYear(),initial.getMonth(),1,12);
  const same=(a,b)=>a.toDateString()===b.toDateString();
  function paint(){
+ const now=new Date(today()+'T12:00:00');
  const y=month.getFullYear(),m=month.getMonth(),offset=(month.getDay()+6)%7;
  let html='<div class="months"><strong aria-live="polite">'+month.toLocaleDateString('sv-SE',{month:'long',year:'numeric'})+'</strong><button data-m="-1" aria-label="Föregående månad">‹</button><button data-m="1" aria-label="Nästa månad">›</button></div><div class="days">'+['MÅN','TIS','ONS','TOR','FRE','LÖR','SÖN'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset);
  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
@@ -15,7 +16,7 @@ function calendar(initial,save){
  if(m){const target=new Date(month.getFullYear(),month.getMonth()+Number(m),1,12);if(target.getFullYear()<2000||target.getFullYear()>2099)return;month=target;}
  if(d)chosen=new Date(month.getFullYear(),month.getMonth(),Number(d),12);
  if(a==='reset'){chosen=new Date(initial);month=new Date(chosen.getFullYear(),chosen.getMonth(),1,12)}
- if(a==='today'||a==='ok'){el.close();save(a==='today'?new Date():chosen,a==='today');return}
+ if(a==='today'||a==='ok'){el.close();save(a==='today'?new Date(today()+'T12:00:00'):chosen,a==='today');return}
  paint();if(m)el.querySelector('[data-m="'+m+'"]').focus()
  };
  paint();el.showModal()
@@ -44,7 +45,7 @@ export function initGoldMenu({pick,today}){
   ['today','I dag'],['undated','? Utan datum'],['catch-open',$('catch-open').getAttribute('aria-expanded')==='true'?'Stäng Fånga upp':'Fånga upp'],
   ['audio',$('audio').textContent],[null,'Stäng']]));
  const day=control(null,'Välj datum',()=>{
-  calendar(new Date(value+'T12:00:00'),(d,now)=>{
+  calendar(new Date(value+'T12:00:00'),today,(d,now)=>{
    if(now){$('today').click();return}
    const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
    pick(iso)
