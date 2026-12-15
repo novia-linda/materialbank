@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-revision" content="rattning-3-planering">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-wdTZ9yMaVQ4xAifmX6yMUP3IGwS9wr++43GLC/X6jQw='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-2GAzeaV6ikn48pSdYRuG9CqPlvNAikucCM5NCpAUIwk='">
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-06.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-06.png">
@@ -184,6 +184,14 @@ main{padding-top:12px}.planbody{margin-top:0}#plan{margin-top:0}.weekviews{grid-
 .gradeSchedule{margin:12px 0 0;border:1px solid var(--line);border-radius:9px;padding:7px 10px 10px;min-width:0}.gradeSchedule legend{padding:0 4px;font-weight:650}.gradeScheduleFields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;min-width:0}.gradeScheduleFields .field{margin:0 0 6px;min-width:0}.gradeScheduleFields input{display:block;min-width:0;width:100%}.gradeSchedule small{display:block}.gradeSchedule button{font-size:.82rem;margin-top:6px;padding:4px 8px}.gradeName .gradePlanBadge{color:#375b3e;font-weight:650}
 .entryModes{display:inline-flex;gap:2px;background:#edf0e9;border-radius:10px;padding:3px;margin:12px 0}.entryModes button{background:transparent;border:0;border-radius:8px;padding:8px 14px}.entryModes button[aria-pressed=true]{background:#365343;color:white}
 
+#panelSize #panelLamp{display:grid;place-items:center}
+#panelLamp svg,#panelRelight svg{width:21px;height:21px;display:block}
+#panelDark[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden}
+#panelDark::backdrop{background:#000}
+#panelDark #panelRelight{position:absolute;top:5px;left:calc(clamp(15px,3vw,42px) + 3px);width:32px;height:32px;padding:0;margin:0;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:#000;color:#a9a69d;box-shadow:none}
+#panelDark #panelRelight:hover,#panelDark #panelRelight:focus-visible{color:#fff;border-color:#666;outline:none}
+@media(max-width:600px){#panelDark #panelRelight{left:13px}}
+@media(max-width:350px) and (pointer:fine){#panelSize button{min-width:28px;padding-inline:2px}#panelSize #sizeReset{width:41px}#panelDark #panelRelight{left:13px;width:28px}}
 #panelSize{display:none;margin-right:auto}
 @media(max-width:800px) and (pointer:fine){
  .versionBar:has(#versionSwitch[aria-checked=true]) #panelSize{display:flex;align-items:center;gap:2px;background:#fffefa;border:1px solid #d5ded3;border-radius:12px;padding:2px}
@@ -210,7 +218,8 @@ main{padding-top:12px}.planbody{margin-top:0}#plan{margin-top:0}.weekviews{grid-
 </head>
 <body>
 <div class="versionBar">
-<div id="panelSize" role="group" aria-label="Textstorlek i panelen">
+<div id="panelSize" role="group" aria-label="Panelinställningar">
+<button type="button" id="panelLamp" aria-label="Släck panelen" title="Släck panelen" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M8 15c0-1.6-1-2.2-2-3.5A7 7 0 1 1 18 11.5c-1 1.3-2 1.9-2 3.5l-1 1H9z"/><path d="M12 2V1M3 5l-1-1M21 5l1-1"/></svg></button>
 <button id="sizeDown" aria-label="Minska textstorleken" title="Minska textstorleken">−</button>
 <button id="sizeReset" title="Återställ textstorleken till 100 %" aria-live="polite">100 %</button>
 <button id="sizeUp" aria-label="Öka textstorleken" title="Öka textstorleken">+</button>
@@ -219,6 +228,7 @@ main{padding-top:12px}.planbody{margin-top:0}#plan{margin-top:0}.weekviews{grid-
 Nya Veckovyn <span class="versionTag" title="Körsbärsdalen">🌸</span><span class="versionRail" aria-hidden="true"></span>
 </button>
 </div>
+<dialog id="panelDark" aria-label="Panelen är släckt"><button type="button" id="panelRelight" aria-label="Tänd panelen" title="Tänd panelen" autofocus><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M8 15c0-1.6-1-2.2-2-3.5A7 7 0 1 1 18 11.5c-1 1.3-2 1.9-2 3.5l-1 1H9z"/><path d="M12 2V1M3 5l-1-1M21 5l1-1"/></svg></button></dialog>
 <p id="previewHint" role="status" hidden></p>
 <iframe id="previewFrame" title="Nya Veckovyn med Körsbärsdalen" referrerpolicy="no-referrer"></iframe>
 <main id="classicView" hidden>
@@ -1679,6 +1689,16 @@ document.addEventListener('close',refitAfterInput,true);
   const frame = document.getElementById('previewFrame');
   const hint = document.getElementById('previewHint');
   const panel = matchMedia('(max-width:800px) and (pointer:fine)');
+  const lamp = document.getElementById('panelLamp');
+  const dark = document.getElementById('panelDark');
+  const relight = document.getElementById('panelRelight');
+  lamp.onclick = () => {
+    if (panel.matches && !frame.hidden && !dark.open) dark.showModal();
+  };
+  relight.onclick = () => dark.close();
+  panel.addEventListener('change', () => {
+    if (!panel.matches && dark.open) dark.close();
+  });
   const down = document.getElementById('sizeDown');
   const up = document.getElementById('sizeUp');
   const reset = document.getElementById('sizeReset');
