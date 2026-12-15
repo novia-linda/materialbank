@@ -317,19 +317,27 @@ function setMoveInput(d) {
   $('move-shortcuts').hidden = kind !== 'day';
   const offsets = $('move-offsets');
   offsets.replaceChildren();
-  if (kind === 'day') for (let n = 0; n <= 7; n++) {
-    const key = String(n),
-      target = catchDate(key, today()),
-      button = el('button', 'btn', key);
-    button.type = 'button';
-    button.title = (n === 7 ? 'En kalendervecka' : n === 0 ? 'Idag' : n + ' arbetsdagar') + ' · ' + dotted(target);
-    button.setAttribute('aria-label', button.title);
-    button.onclick = () => {
-      if (busy) return;
-      setMoveInput(catchDate(key, today()));
-      $('move-form').requestSubmit();
+  if (kind === 'day') {
+    const base = today(), weekdays = ['Sön', 'Mån', 'Tis', 'Ons', 'Tors', 'Fre', 'Lör'];
+    const bind = (button, n) => {
+      const target = catchDate(String(n), base), label = fmtLabel.format(asDate(target));
+      button.title = (n === 7 ? 'En kalendervecka' : 'Flytta till ' + label) + ' · ' + dotted(target);
+      button.setAttribute('aria-label', n === 1 ? 'Flytta till nästa dag: ' + label : button.title);
+      button.onclick = () => {
+        if (busy) return;
+        setMoveInput(target);
+        $('move-form').requestSubmit();
+      };
+      return target;
     };
-    offsets.append(button);
+    bind($('move-next-day'), 1);
+    for (let n = 2; n <= 7; n++) {
+      const button = el('button', n <= 4 ? 'btn move-weekday' : 'btn', String(n));
+      button.type = 'button';
+      const target = bind(button, n);
+      if (n <= 4) button.textContent = weekdays[asDate(target).getUTCDay()];
+      offsets.append(button);
+    }
   }
   if (kind === 'day') {
     const button = el('button', 'btn', '?');
