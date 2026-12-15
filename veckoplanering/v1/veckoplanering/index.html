@@ -73,6 +73,33 @@ main.welcome-active > #status:empty{display:none}
 @media(max-height:550px) and (orientation:landscape){.welcomeLandscape{max-height:50vh}}
 </style>
 <link rel="stylesheet" href="./compact.css">
+<style>
+#panelDays{display:none}
+@media (max-width:600px) and (pointer:fine) and (hover:hover) {
+ main:not(.welcome-active){padding:5px 7px 32px}
+ main .compactTop{position:sticky;top:0;z-index:20;gap:4px;padding:4px;background:#fffefa;box-shadow:0 3px 10px #30493612}
+ .compactTop .topActions .viewtabs button[id][aria-pressed],.compactTop .topActions #githubOpen{flex-direction:column;gap:2px;height:50px;border-radius:11px}
+ .compactTop .topActions .menuText{display:block;font:600 10px/1.1 system-ui}
+ .compactTop .topActions .viewtabs button[id][aria-pressed=true]{background:#e2ecdf}
+ .compactTop .topActions .viewtabs :is(#modeGold,#modeInbox)[aria-pressed]{width:100%;min-width:0;min-height:0}
+ .compactTop #githubOpen{position:relative}
+ .compactTop #githubDot{position:absolute;top:5px;left:5px}
+ #quickWeek button{min-height:35px}
+ main:has(#plan:not([hidden])) #panelDays:not(:empty){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));order:3;gap:3px;width:100%}
+ #panelDays button{display:grid;justify-items:center;gap:1px;padding:4px 0;min-width:0;border:0;border-radius:9px;background:#f2f4ee;color:#365342;font:600 11px/1.2 system-ui}
+ #panelDays strong{font-size:14px}
+ #panelDays [aria-current=date]{background:#365342;color:white}
+ #panelDays button:hover{box-shadow:inset 0 0 0 2px #87a287}
+ #list>section{padding:10px;border:1px solid #dce1d7;border-radius:13px;background:#fffefa;margin-bottom:7px}
+ #list>section h3{margin:0;color:#365342;font-size:15px}
+ #list>section.panelToday{border-color:#8ba68b;background:#f1f6ed}
+ #list>section.panelToday h3::after{content:"I dag";margin-left:9px;font:600 11px system-ui;background:#365342;color:white;padding:2px 7px;border-radius:12px}
+}
+@media(max-width:499px) and (pointer:fine) and (hover:hover){
+ .compactTop .topActions .menuText{display:none}
+ .compactTop .topActions .viewtabs button[id][aria-pressed],.compactTop .topActions #githubOpen{height:39px}
+}
+</style>
 </head>
 <body>
 <main>
@@ -280,5 +307,5 @@ main.welcome-active > #status:empty{display:none}
 
 <script type="module" src="./app.js?v=shared-1"></script>
 <script type="module" src="./welcome.js?v=3"></script>
-<script type="module" src="./mobile-tools.js"></script>
+<script type="module" src="./mobile-tools.js?v=panel1"></script>
 </body></html>
