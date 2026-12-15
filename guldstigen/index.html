@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-4d1QQyqu4ofqkf5vAfEzjWKeIAC7sE2GJPDdE/HVS20='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-JNMJ+kvUgT/1Bgw52G+uaAVqnzfnIAQ/YsSjzjbQXQk='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -34,7 +34,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  .planToolbar .views,.planToolbar .scopeNav{gap:3px}
 }
 .catchRow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.65rem 0;border-bottom:1px solid #dce3d6}.catchText{flex:1 1 16rem;min-width:0}.catchText input{box-sizing:border-box;width:100%}.catchActions{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.catchActions button{min-width:2rem;padding:.4rem}.catchText small{display:block}.catchTabs{display:flex;flex-wrap:wrap;gap:.4rem}#catch-panel{padding:1rem;margin-bottom:.75rem}
-.moveDateRow,.moveMonth,#move-offsets{display:flex;align-items:center;gap:4px}.moveDateRow input{flex:1}.moveMonth{justify-content:space-between}.moveGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px}.moveGrid span{font-size:.8rem;color:var(--muted)}.moveGrid .btn,#move-offsets .btn{min-width:0;padding:4px}.moveGrid [aria-pressed=true]{background:var(--forest);color:white}#move-offsets{flex-wrap:wrap;margin-top:4px}#move-offsets button{flex:1 0 28px}
+.moveDateRow,.moveMonth,#move-offsets{display:flex;align-items:center;gap:4px}.moveDateRow input{flex:1}.moveMonth{justify-content:space-between}.moveGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:6px}.moveGrid span{font-size:.8rem;color:var(--muted)}.moveGrid .btn,#move-offsets .btn{min-width:0;padding:4px}.moveGrid [aria-pressed=true]{background:var(--forest);color:white}#move-offsets{flex-wrap:wrap;margin-top:4px}#move-offsets button{flex:1 0 28px}#move-next-day{width:100%;margin-top:5px;font-size:1rem}#move-offsets .move-weekday{flex-basis:40px}
 .taskWithPen{position:relative;flex:1;min-width:0}.taskWithPen>.taskButton,.taskWithPen>.plainTask{width:100%;padding-right:44px;box-sizing:border-box}.taskPen{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--forest);font-size:1.15rem}.taskPen:hover,.taskPen:focus-visible{background:var(--fern)}.taskEditor{flex:1;min-width:0;display:grid;gap:5px}.taskEditor input{width:100%;box-sizing:border-box}.taskEditorActions{display:flex;gap:5px}.taskEditor .error{color:#893727}
 #undated[aria-pressed=true]{background:var(--forest);color:white}
 .datebox{display:inline-flex;align-items:center;padding-left:.55em;border:1px solid #bdc6b3;border-radius:9px;background:var(--paper);white-space:nowrap}.datebox #day{border:0;background:transparent}.datebox span{font-weight:600}
@@ -113,7 +113,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <p id="move-task"></p>
 <div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
-<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>0 = idag · 1–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><button id="move-next-day" class="btn primary" type="button">Flytta till nästa dag</button><div id="move-offsets"></div><small>5–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <script>
 'use strict';
@@ -274,10 +274,22 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   pickerMonth=d.slice(0,7)+'-01';showPicker(false);$('move-picker').hidden=month;
   $('move-shortcuts').hidden=kind!=='day';
   const offsets=$('move-offsets');offsets.replaceChildren();
-  if(kind==='day')for(let n=0;n<=7;n++){
-   const key=String(n),target=catchDate(key,today()),button=el('button','btn',key);button.type='button';
-   button.title=(n===7?'En kalendervecka':n===0?'Idag':n+' arbetsdagar')+' · '+dotted(target);button.setAttribute('aria-label',button.title);
-   button.onclick=()=>{if(busy)return;setMoveInput(catchDate(key,today()));$('move-form').requestSubmit()};offsets.append(button);
+  if(kind==='day'){
+   const base=today(),weekdays=['Sön','Mån','Tis','Ons','Tors','Fre','Lör'];
+   const bind=(button,n)=>{
+    const target=catchDate(String(n),base);
+    button.title='Flytta till '+fmtLabel.format(asDate(target))+' · '+dotted(target)+(n===7?' (en vecka)':'');
+    button.setAttribute('aria-label',n===1?'Flytta till nästa dag: '+fmtLabel.format(asDate(target)):button.title);
+    button.onclick=()=>{if(busy)return;setMoveInput(target);$('move-form').requestSubmit()};
+    return target;
+   };
+   bind($('move-next-day'),1);
+   for(let n=2;n<=7;n++){
+    const button=el('button',n<=4?'btn move-weekday':'btn',String(n));button.type='button';
+    const target=bind(button,n);
+    if(n<=4)button.textContent=weekdays[asDate(target).getUTCDay()];
+    offsets.append(button);
+   }
   }
   if(kind==='day'){
    const button=el('button','btn','?');button.type='button';button.title='Flytta till Utan datum';
