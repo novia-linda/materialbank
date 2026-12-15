@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-revision" content="rattning-3-planering">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-8l3yz0ZnHT2mCcd57oBYG9Cgp9Ie9lqONjvBw4DP5go='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2ZMRC/hYIUcT1AjLsNPqXgYkpr7lzxXiPZJ4rd4gTPU=' 'sha256-wdTZ9yMaVQ4xAifmX6yMUP3IGwS9wr++43GLC/X6jQw='">
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-06.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-06.png">
@@ -184,6 +184,15 @@ main{padding-top:12px}.planbody{margin-top:0}#plan{margin-top:0}.weekviews{grid-
 .gradeSchedule{margin:12px 0 0;border:1px solid var(--line);border-radius:9px;padding:7px 10px 10px;min-width:0}.gradeSchedule legend{padding:0 4px;font-weight:650}.gradeScheduleFields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;min-width:0}.gradeScheduleFields .field{margin:0 0 6px;min-width:0}.gradeScheduleFields input{display:block;min-width:0;width:100%}.gradeSchedule small{display:block}.gradeSchedule button{font-size:.82rem;margin-top:6px;padding:4px 8px}.gradeName .gradePlanBadge{color:#375b3e;font-weight:650}
 .entryModes{display:inline-flex;gap:2px;background:#edf0e9;border-radius:10px;padding:3px;margin:12px 0}.entryModes button{background:transparent;border:0;border-radius:8px;padding:8px 14px}.entryModes button[aria-pressed=true]{background:#365343;color:white}
 
+#panelSize{display:none;margin-right:auto}
+@media(max-width:800px) and (pointer:fine){
+ .versionBar:has(#versionSwitch[aria-checked=true]) #panelSize{display:flex;align-items:center;gap:2px;background:#fffefa;border:1px solid #d5ded3;border-radius:12px;padding:2px}
+ #panelSize button{background:transparent;color:#285844;border:0;border-radius:9px;min-height:32px;min-width:32px;padding:0 4px;font:600 20px system-ui}
+ #panelSize #sizeReset{font-size:13px;width:47px}
+ #panelSize button:hover{background:#e2ecdf}
+ #panelSize button:disabled{opacity:.35}
+}
+@media(max-width:340px) and (pointer:fine){.versionTag{display:none}#versionSwitch{font-size:12px;gap:4px}.versionBar{padding-inline:4px}}
 .versionBar{max-width:1450px;margin:auto;padding:2px clamp(15px,3vw,42px) 0;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:44px}
 #versionSwitch{display:inline-flex;gap:9px;min-height:44px;align-items:center;background:transparent;color:var(--ink);font:600 14px system-ui;border:0;padding:0 2px;box-shadow:none}
 #versionSwitch:focus-visible{outline:2px solid #295d4b;outline-offset:1px}
@@ -201,6 +210,11 @@ main{padding-top:12px}.planbody{margin-top:0}#plan{margin-top:0}.weekviews{grid-
 </head>
 <body>
 <div class="versionBar">
+<div id="panelSize" role="group" aria-label="Textstorlek i panelen">
+<button id="sizeDown" aria-label="Minska textstorleken" title="Minska textstorleken">−</button>
+<button id="sizeReset" title="Återställ textstorleken till 100 %" aria-live="polite">100 %</button>
+<button id="sizeUp" aria-label="Öka textstorleken" title="Öka textstorleken">+</button>
+</div>
 <button id="versionSwitch" type="button" role="switch" aria-label="Nya Veckovyn med Körsbärsdalen" aria-checked="true" aria-controls="classicView previewFrame" title="Byt till gamla Veckovyn">
 Nya Veckovyn <span class="versionTag" title="Körsbärsdalen">🌸</span><span class="versionRail" aria-hidden="true"></span>
 </button>
@@ -1664,6 +1678,42 @@ document.addEventListener('close',refitAfterInput,true);
   const classic = document.getElementById('classicView');
   const frame = document.getElementById('previewFrame');
   const hint = document.getElementById('previewHint');
+  const panel = matchMedia('(max-width:800px) and (pointer:fine)');
+  const down = document.getElementById('sizeDown');
+  const up = document.getElementById('sizeUp');
+  const reset = document.getElementById('sizeReset');
+  const key = 'veckovyn.panelText';
+  let size = 100;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved >= 80 && saved <= 160 && saved % 10 === 0) size = saved;
+  } catch {}
+  function applySize() {
+    down.disabled = size <= 80;
+    up.disabled = size >= 160;
+    reset.textContent = size + ' %';
+    reset.setAttribute('aria-label', 'Textstorlek ' + size + ' procent. Återställ till 100 procent');
+    const doc = frame.contentDocument;
+    if (!doc?.head) return;
+    let style = doc.getElementById('panelTextStyle');
+    if (!style) {
+      style = doc.createElement('style');
+      style.id = 'panelTextStyle';
+      doc.head.append(style);
+    }
+    style.textContent = panel.matches && size !== 100 ?
+      'html{font-size:'+size+'%} body{font-size:.9375rem} #list>section h3{font-size:.9375rem} #list :is(small,strong,time){overflow-wrap:anywhere} .compactTop{font-size:15px}' : '';
+  }
+  function changeSize(value) {
+    size = Math.max(80, Math.min(160, value));
+    try { localStorage.setItem(key, String(size)); } catch {}
+    applySize();
+  }
+  down.onclick = () => changeSize(size - 10);
+  up.onclick = () => changeSize(size + 10);
+  reset.onclick = () => changeSize(100);
+  frame.addEventListener('load', applySize);
+  panel.addEventListener('change', applySize);
   let ready = false;
   let timeout;
   function showHint(message) {
@@ -1698,7 +1748,7 @@ document.addEventListener('close',refitAfterInput,true);
       showHint('Öppnar nya Veckovyn …');
       if (!frame.hasAttribute('src') || frame.dataset.failed) {
         delete frame.dataset.failed;
-        frame.src = './v1/veckoplanering/index.html?v=meny-24a';
+        frame.src = './v1/veckoplanering/index.html?v=panel-text-1';
       }
       timeout = setTimeout(checkPreview, 20000);
     }
