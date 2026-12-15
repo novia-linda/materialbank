@@ -253,7 +253,7 @@ function openMove(task, button) {
   $('move-error').textContent = '';
   setMoveInput(moving.from.date || today());
   $('move').showModal();
-  $('move-scope').focus();
+  
 }
 let pickerMonth = '';
 const dotted = d => d.split('-').reverse().join('.');
@@ -315,6 +315,7 @@ function setMoveInput(d) {
   showPicker(false);
   $('move-picker').hidden = month;
   $('move-shortcuts').hidden = kind !== 'day';
+  $('move-next-day').hidden = kind !== 'day';
   const offsets = $('move-offsets');
   offsets.replaceChildren();
   if (kind === 'day') {

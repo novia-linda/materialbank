@@ -11,7 +11,7 @@ import { clearPlan, connected, initNavigation, load, reflectWeek } from './navig
 import { state, today } from './state.js';
 import { initTimelog, openLog, paintAttached } from './timelog.js';
 import { $ } from './ui.js';
-import { syncView } from './view.js?v=flytta-v2';
+import { syncView } from './view.js?v=flytta-v3';
 import { initWeek } from './week.js';
 
 initWeek({ open });

@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-JNMJ+kvUgT/1Bgw52G+uaAVqnzfnIAQ/YsSjzjbQXQk='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-+Uz96gVyu+rjXfBJ9SN5cLQntY1KDS9io5JrlMVncSk='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -108,13 +108,13 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <div id="credential"><label for="pat">Finmaskig GitHub-nyckel (PAT)</label><input class="text" id="pat" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" required><p>Välj bara det privata repot och ge <strong>Contents: Read and write</strong>. Använd samma nyckel som i Veckovyn om den har de rättigheterna. Nyckeln sparas inte. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noreferrer noopener">GitHubs guide</a>.</p></div>
 <div class="dialogactions"><button class="btn" id="disconnect" type="button" hidden>Tillbaka till demo</button><button class="btn" id="refresh" type="button" hidden>Uppdatera listan</button><button class="btn primary" id="connect-btn" type="submit">Koppla GitHub</button></div><p class="dialogStatus" id="connection-status" role="status"></p>
 </form></dialog>
-<dialog id="move" aria-labelledby="move-title"><form id="move-form">
-<div class="dialogtop"><h2 id="move-title">Flytta uppgift</h2><button class="btn round" id="move-close" type="button" aria-label="Stäng">×</button></div>
+<dialog id="move" aria-labelledby="move-title" style="max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto"><form id="move-form">
+<div class="dialogtop"><h2 id="move-title">Flytta uppgift</h2><button class="btn round" id="move-close" autofocus type="button" aria-label="Stäng">×</button></div>
 <p id="move-task"></p>
-<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
+<div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope" style="font-size:16px"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" style="font-size:16px" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
-<div id="move-shortcuts"><span>Flytta direkt från idag</span><button id="move-next-day" class="btn primary" type="button">Flytta till nästa dag</button><div id="move-offsets"></div><small>5–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
-<div class="dialogactions"><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>5–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
+<div class="dialogactions"><button type="button" class="btn primary" id="move-next-day" style="flex:1 1 155px">Flytta till nästa dag</button><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <script>
 'use strict';
 (() => {
@@ -235,7 +235,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  function openMove(task,button){
   moving={task,from:here()};moveInvoker=button;
   $('move-task').textContent=task.title;$('move-scope').value=scope==='undated'?'day':scope;$('move-error').textContent='';
-  setMoveInput(moving.from.date||today());$('move').showModal();$('move-scope').focus();
+  setMoveInput(moving.from.date||today());$('move').showModal();
  }
  let pickerMonth='';
  const dotted=d=>d.split('-').reverse().join('.');
@@ -273,6 +273,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
   $('move-date-label').textContent=month?'Välj månad':kind==='week'?'Välj ett datum i veckan':'Välj datum';
   pickerMonth=d.slice(0,7)+'-01';showPicker(false);$('move-picker').hidden=month;
   $('move-shortcuts').hidden=kind!=='day';
+  $('move-next-day').hidden = kind !== 'day';
   const offsets=$('move-offsets');offsets.replaceChildren();
   if(kind==='day'){
    const base=today(),weekdays=['Sön','Mån','Tis','Ons','Tors','Fre','Lör'];
