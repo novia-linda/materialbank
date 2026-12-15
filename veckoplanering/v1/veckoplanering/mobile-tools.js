@@ -148,3 +148,32 @@ document.addEventListener('change',e=>{
  const timeout=setTimeout(()=>observer.disconnect(),30000);
  observer.observe(day,{childList:true});
 },true);
+
+
+import {todayText} from './state.js';
+const list=document.getElementById('list'), topBar=document.querySelector('.compactTop');
+const days=document.createElement('nav');
+days.id='panelDays';
+days.setAttribute('aria-label','Gå till veckodag');
+topBar.append(days);
+function renderDays(){
+ days.replaceChildren();
+ for(const section of list.children){
+  const date=section.querySelector('.todoDay')?.dataset.todoDate;
+  if(!date)continue;
+  const title=section.querySelector('h3').textContent;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=title.slice(0,2);
+  button.setAttribute('aria-label',title);
+  const number=document.createElement('strong');
+  number.textContent=Number(date.slice(-2));
+  button.append(number);
+  section.classList.toggle('panelToday',date===todayText);
+  if(date===todayText)button.setAttribute('aria-current','date');
+  button.onclick=()=>window.scrollBy(0,section.getBoundingClientRect().top-topBar.offsetHeight-7);
+  days.append(button);
+ }
+}
+new MutationObserver(renderDays).observe(list,{childList:true});
+renderDays();
