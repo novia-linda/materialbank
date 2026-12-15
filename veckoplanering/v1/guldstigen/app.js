@@ -242,6 +242,31 @@ function moveButton(item) {
   b.onclick = () => openMove(item, b);
   return b;
 }
+function placeMoveDialog() {
+  const dialog = $('move');
+  if (window.innerWidth > 600) return;
+  function visibleBand(view) {
+    const viewport = view.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? view.innerHeight);
+    try {
+      const frame = view.frameElement;
+      if (!frame) return [top, bottom];
+      const rect = frame.getBoundingClientRect();
+      const scale = rect.height / (frame.offsetHeight || rect.height) || 1;
+      const [parentTop, parentBottom] = visibleBand(view.parent);
+      const frameTop = rect.top + frame.clientTop * scale;
+      return [Math.max(top, (parentTop - frameTop) / scale),
+        Math.min(bottom, (parentBottom - frameTop) / scale)];
+    } catch { return [top, bottom]; }
+  }
+  const [top, bottom] = visibleBand(window);
+  if (bottom - top < 160) return;
+  Object.assign(dialog.style, {
+    position: 'fixed', inset: 'auto 0 auto', top: `${Math.ceil(top + 10)}px`,
+    margin: '0 auto', maxHeight: `${Math.floor(bottom - top - 20)}px`,
+  });
+}
 function openMove(task, button) {
   moving = {
     task,
@@ -252,7 +277,7 @@ function openMove(task, button) {
   $('move-scope').value = scope === 'undated' ? 'day' : scope;
   $('move-error').textContent = '';
   setMoveInput(moving.from.date || today());
-  $('move').showModal();
+  placeMoveDialog();$('move').showModal();
   
 }
 let pickerMonth = '';
@@ -332,11 +357,11 @@ function setMoveInput(d) {
       return target;
     };
     bind($('move-next-day'), 1);
-    for (let n = 2; n <= 7; n++) {
-      const button = el('button', n <= 4 ? 'btn move-weekday' : 'btn', String(n));
+    for (let n = 2; n <= 4; n++) {
+      const button = el('button', 'btn move-weekday', String(n));
       button.type = 'button';
       const target = bind(button, n);
-      if (n <= 4) button.textContent = weekdays[asDate(target).getUTCDay()];
+      button.textContent = weekdays[asDate(target).getUTCDay()];
       offsets.append(button);
     }
   }

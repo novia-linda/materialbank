@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-+Uz96gVyu+rjXfBJ9SN5cLQntY1KDS9io5JrlMVncSk='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-9iR6U0TeKqiPXbFhJFmc437JEN346K276RE3v/m3f4A='">
 <meta name="theme-color" content="#f7f3e8"><title>Guldstigen · Dagens äventyr</title>
 <style>
 :root{color-scheme:light;--bg:#f7f3e8;--paper:#fffdf5;--ink:#263d32;--muted:#566658;--line:#d9dec9;--forest:#264a3a;--gold:#f7cb69;--fern:#e3ecd7;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -113,7 +113,7 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
 <p id="move-task"></p>
 <div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope" style="font-size:16px"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" style="font-size:16px" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
-<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>5–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px"></div></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="button" class="btn primary" id="move-next-day" style="flex:1 1 155px">Flytta till nästa dag</button><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <script>
 'use strict';
@@ -232,10 +232,35 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
  function moveButton(item){
   const b=el('button','btn quiet taskMove','Flytta');b.type='button';b.disabled=busy||(embedded&&bridgeConnected&&!bridgePlanning);b.setAttribute('aria-label','Flytta '+item.title);b.onclick=()=>openMove(item,b);return b
  }
- function openMove(task,button){
+ function placeMoveDialog() {
+  const dialog = $('move');
+  if (window.innerWidth > 600) return;
+  function visibleBand(view) {
+    const viewport = view.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? view.innerHeight);
+    try {
+      const frame = view.frameElement;
+      if (!frame) return [top, bottom];
+      const rect = frame.getBoundingClientRect();
+      const scale = rect.height / (frame.offsetHeight || rect.height) || 1;
+      const [parentTop, parentBottom] = visibleBand(view.parent);
+      const frameTop = rect.top + frame.clientTop * scale;
+      return [Math.max(top, (parentTop - frameTop) / scale),
+        Math.min(bottom, (parentBottom - frameTop) / scale)];
+    } catch { return [top, bottom]; }
+  }
+  const [top, bottom] = visibleBand(window);
+  if (bottom - top < 160) return;
+  Object.assign(dialog.style, {
+    position: 'fixed', inset: 'auto 0 auto', top: `${Math.ceil(top + 10)}px`,
+    margin: '0 auto', maxHeight: `${Math.floor(bottom - top - 20)}px`,
+  });
+}
+function openMove(task,button){
   moving={task,from:here()};moveInvoker=button;
   $('move-task').textContent=task.title;$('move-scope').value=scope==='undated'?'day':scope;$('move-error').textContent='';
-  setMoveInput(moving.from.date||today());$('move').showModal();
+  setMoveInput(moving.from.date||today());placeMoveDialog();$('move').showModal();
  }
  let pickerMonth='';
  const dotted=d=>d.split('-').reverse().join('.');
@@ -285,10 +310,10 @@ dialog{width:min(450px,calc(100% - 26px));border:1px solid var(--line);border-ra
     return target;
    };
    bind($('move-next-day'),1);
-   for(let n=2;n<=7;n++){
-    const button=el('button',n<=4?'btn move-weekday':'btn',String(n));button.type='button';
+   for (let n = 2; n <= 4; n++){
+    const button=el('button','btn move-weekday',String(n));button.type='button';
     const target=bind(button,n);
-    if(n<=4)button.textContent=weekdays[asDate(target).getUTCDay()];
+    button.textContent=weekdays[asDate(target).getUTCDay()];
     offsets.append(button);
    }
   }

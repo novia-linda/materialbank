@@ -82,8 +82,8 @@
 <p id="move-task"></p>
 <div class="moveControls"><label for="move-scope">Flytta till</label><select class="text" id="move-scope" style="font-size:16px"><option value="day">Dag</option><option value="week">Vecka</option><option value="month">Månad</option><option value="undated">? Utan datum</option></select><label id="move-date-label" for="move-date">Datum</label><div class="moveDateRow"><input class="text" id="move-date" style="font-size:16px" required autocomplete="off"><button type="button" class="btn" id="move-picker" aria-expanded="false" aria-controls="move-calendar">Kalender</button></div>
 <div id="move-calendar" hidden><div class="moveMonth"><button type="button" class="btn" id="move-prev" aria-label="Föregående månad">‹</button><strong id="move-month" aria-live="polite"></strong><button type="button" class="btn" id="move-next" aria-label="Nästa månad">›</button></div><div class="moveGrid" id="move-grid"></div></div>
-<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets"></div><small>5–6 = arbetsdagar · 7 = en vecka · ? = utan datum</small></div><p class="sub" id="move-label"></p></div>
+<div id="move-shortcuts"><span>Flytta direkt från idag</span><div id="move-offsets" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px"></div></div><p class="sub" id="move-label"></p></div>
 <div class="dialogactions"><button type="button" class="btn primary" id="move-next-day" style="flex:1 1 155px">Flytta till nästa dag</button><button type="submit" class="btn primary" id="move-save">Flytta</button></div><p id="move-error" class="dialogStatus" role="status"></p></form></dialog>
 <dialog id="picker" aria-label="Välj datum"></dialog><dialog id="goldOptions" aria-label="Guldstigens val"></dialog>
-<script type="module" src="./app.js?v=flytta-v3"></script>
+<script type="module" src="./app.js?v=flytta-v4"></script>
 </body></html>
