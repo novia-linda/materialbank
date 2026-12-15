@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-revision" content="rattning-3-planering">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-fbTx7ypatzckUhgYcuMW9TiYfAJNk+KUfhvxxBbatKI=' 'sha256-oCa9AyqldFgu+CYVfZNKccbumd4QwvwUCfRxVjt2G6g='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; frame-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-6N2bIYa/ZYlMVw6imgDqIrXZNRsEE3t5Ham3zSac+dY=' 'sha256-zLpXE40WYUtd+E3HuHAETr/1zizx2Gnp2Io1dS5+lFU='">
 <title>Veckovyn · Arbetsplanering</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-06.png">
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-06.png">
@@ -284,6 +284,7 @@ Nya Veckovyn <span class="versionTag" title="Körsbärsdalen">🌸</span><span c
 </div>
 <small id="gradeCount" role="status"></small><div id="gradeResults" class="gradeResults"></div>
 </section>
+<p id="loaded-week-classic-version" style="margin:14px 0 4px;padding:4px 0;color:#526358;font:500 12px/1.35 system-ui,sans-serif;letter-spacing:.025em;text-align:center">Veckovyn klassisk · v1.1.0</p>
 </main>
 <dialog id="gradeDialog" aria-labelledby="gradeDialogTitle">
 <button type="button" class="close" id="gradeClose" aria-label="Stäng">×</button>
@@ -995,7 +996,7 @@ function syncView(){
  $('empty').hidden=gold||(table||grade?!!token:!!data);$('emptyLog').hidden=!week||!!data||!token||missingWeek!==current;
  $('goldView').hidden=!gold;$('goldSync').hidden=table||grade;
  $('todoOnly').hidden=!week||!!data||!todoDoc;
- if(gold&&!$('goldFrame').hasAttribute('src'))$('goldFrame').src='../guldstigen/?embed=1&v=flytta-v4';
+ if(gold&&!$('goldFrame').hasAttribute('src'))$('goldFrame').src='../guldstigen/?embed=1&v=version-1.1.0';
 }
 function resetTable(){
  whole=[];filtered=[];loadedTable=false;exportRows=[];buildGradeCourses();renderGrades();
@@ -1768,7 +1769,7 @@ document.addEventListener('close',refitAfterInput,true);
       showHint('Öppnar nya Veckovyn …');
       if (!frame.hasAttribute('src') || frame.dataset.failed) {
         delete frame.dataset.failed;
-        frame.src = './v1/veckoplanering/index.html?v=flytta-v4';
+        frame.src = './v1/veckoplanering/index.html?v=version-1.1.0';
       }
       timeout = setTimeout(checkPreview, 20000);
     }

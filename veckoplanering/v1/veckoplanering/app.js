@@ -11,9 +11,11 @@ import { clearPlan, connected, initNavigation, load, reflectWeek } from './navig
 import { state, today } from './state.js';
 import { initTimelog, openLog, paintAttached } from './timelog.js';
 import { $ } from './ui.js';
-import { syncView } from './view.js?v=flytta-v4';
+import { syncView } from './view.js?v=version-1.1.0';
 import { initWeek } from './week.js';
 
+const weekVersionLabel = $('loaded-week-version');
+if (weekVersionLabel) weekVersionLabel.textContent = 'Nya Veckovyn · v1.1.0';
 initWeek({ open });
 initGestures({ openLog, persistBlock });
 initCalendar({ clearPlan, connected, load });

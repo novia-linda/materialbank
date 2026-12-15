@@ -12,6 +12,8 @@ const $ = id => document.getElementById(id),
     if (value != null) n.textContent = value;
     return n;
   };
+const goldVersionLabel = $('loaded-gold-version');
+if (goldVersionLabel) goldVersionLabel.textContent = 'Guldstigen · v1.1.0';
 const ui = {
   day: $('day'),
   open: $('github'),

@@ -19,7 +19,7 @@ function syncView() {
   $('goldView').hidden = !gold;
   $('goldSync').hidden = table || grade || inbox;
   $('todoOnly').hidden = !week || !!state.data || !state.todoDoc;
-  if (gold && state.token && !$('goldFrame').hasAttribute('src')) $('goldFrame').src = '../guldstigen/?embed=1&v=flytta-v4';
+  if (gold && state.token && !$('goldFrame').hasAttribute('src')) $('goldFrame').src = '../guldstigen/?embed=1&v=version-1.1.0';
 }
 
 export { syncView };
