@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Northlight Forum programme demo · 2026-12-16 · v1.0 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlight Forum · 06A–D app preview</title>
+<style>
+:root{color:#172e29;background:#eeeae2;font:16px/1.45 'Be Vietnam Pro',system-ui,sans-serif;--ink:#172e29;--paper:#f9f7f1;--sage:#dce7dc;--line:#c7c9bd}*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #6f4395;outline-offset:3px}
+.stagebar{width:min(100% - 32px,560px);margin:23px auto 16px;text-align:center}.stagebar h1{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.stages button{padding:10px 4px;min-height:44px;background:#fcfaf5;border:1px solid #777c73;border-radius:8px;font-size:.81rem;font-weight:720;color:var(--ink)}.stages button[aria-pressed=true]{background:var(--ink);color:white;cursor:pointer}.stages button:disabled{color:#59625b;background:#e6e2d9;border-style:dashed;opacity:1}.stagebar p{font-size:.79rem;margin:8px 0 0;color:#43554c}
+.phone{max-width:430px;margin:0 auto 24px;border:8px solid #20302b;border-radius:37px;background:var(--paper);overflow:hidden}.app{height:min(740px,calc(100dvh - 166px));min-height:470px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.app-header{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 12px;border-bottom:1px solid var(--line);background:var(--paper);gap:10px}.brand{display:flex;align-items:center;gap:8px;font-weight:770;font-size:.86rem}.brand svg{background:var(--ink);color:#fff;border-radius:9px;padding:5px;width:33px;height:33px}.edition{background:#e8dee8;border-radius:99px;padding:5px 8px;white-space:nowrap;font-size:.69rem;font-weight:750}.screen{overflow:auto;overscroll-behavior:contain}.poster{position:relative;background:#b8d2c3;margin:14px 14px 0;border-radius:21px;overflow:hidden}.poster svg{display:block;width:100%;height:auto}.poster-label{position:absolute;top:13px;left:13px;padding:6px 9px;background:#fcf9ef;color:var(--ink);border-radius:100px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.intro{padding:17px 22px 18px}.eyebrow{font-size:.68rem;letter-spacing:.15em;font-weight:800;text-transform:uppercase;margin:0 0 5px}h2{font-size:clamp(2.28rem,9vw,3rem);letter-spacing:-.06em;line-height:.96;margin:0 0 11px}.intro p:last-child{font-size:.92rem;margin:0;max-width:36ch;line-height:1.55}.facts{margin:0 14px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:#fff}.fact{margin:0;padding:11px 12px}.fact+.fact{border-left:1px solid var(--line)}.fact dt{font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750}.fact dd{font-size:.84rem;margin:3px 0 0;font-weight:670}.bottom{background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px max(6px,env(safe-area-inset-bottom))}.bottom a{display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;padding:7px 22px;border-radius:99px;background:var(--sage);color:var(--ink);font-weight:750;font-size:.82rem}.bottom svg{width:18px;height:18px}
+@media(max-width:480px){.stagebar{margin:12px auto;width:calc(100% - 24px)}.phone{border:0;border-radius:0;margin:0;max-width:none}.app{height:calc(100dvh - 118px);min-height:400px}.intro{padding-top:14px}}@media(max-width:330px){.stages{gap:4px}.stages button{font-size:.71rem}}
+.visit,.highlights{margin:0 14px 18px}.visit{background:#edf1e9;border:1px solid var(--line);border-radius:16px;padding:15px 14px}.visit h3,.highlights h3{margin:4px 0 9px;font-size:1.35rem;letter-spacing:-.035em;line-height:1.13}.visit-list{margin:0}.visit-list div{display:grid;grid-template-columns:5.25rem 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.visit-list dt{font-size:.77rem;font-weight:780}.visit-list dd{margin:0;font-size:.81rem;font-weight:700}.visit-list small{display:block;font-size:.75rem;font-weight:450;margin-top:2px}.story{margin:9px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.story svg{display:block;width:100%;height:auto}.story figcaption{padding:10px 12px}.story h4{margin:0 0 4px;font-size:1rem}.story p,.first-visit{margin:0;font-size:.84rem;line-height:1.52}.first-visit{padding:11px 12px;border-left:3px solid #a2b7c8;background:#f0ede5}.highlights>.eyebrow,.highlights>h3{margin-left:3px}
+[hidden]{display:none!important}.programme{background:#f9f7f1}.program-intro{padding:18px 17px 12px}.program-intro h3{margin:0;font-size:2rem;line-height:1.04;letter-spacing:-.055em}.program-intro p:last-child{margin:6px 0 0;font-size:.81rem}.programme-tools{position:sticky;top:0;z-index:1;background:#f9f7f1;padding:0 12px 4px;border-bottom:1px solid #c7c9bd}.day-tabs,.filter-grid{display:grid;gap:6px}.day-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:4px}.day-tabs button,.filter-grid select{min-height:44px;background:white;color:#172e29;border:1px solid #7d8c82;border-radius:8px;font-size:.81rem;padding:5px;font-weight:670}.day-tabs button{cursor:pointer}.day-tabs button[aria-selected=true]{background:#24443a;color:white}.day-tabs small{display:block;font-weight:500}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.filter-grid label{font-size:.73rem;font-weight:760;display:block;min-width:0}.filter-grid select{display:block;width:100%;margin-top:2px}.filter-foot{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;min-height:42px}.filter-foot p{margin:0}.filter-foot button{background:none;border:0;text-decoration:underline;color:#24443a;min-height:42px;font-size:.75rem;cursor:pointer}.agenda{padding:8px 12px 16px}.agenda h4{margin:7px 0;font-size:.95rem}.agenda-day{margin-bottom:14px}.session{background:white;border:1px solid #c7c9bd;border-left:4px solid var(--room-accent,#a2b7c8);border-radius:8px;margin:6px 0;padding:9px 10px}.session h5{margin:3px 0;font-size:.97rem;line-height:1.2}.session-time,.session-meta{font-size:.74rem;line-height:1.3}.session-time{font-weight:760}.session-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.category-chip{background:#e8dee8;border-radius:999px;padding:2px 6px;font-weight:650}.session details{margin-top:4px;font-size:.8rem}.session summary{cursor:pointer;text-decoration:underline;padding:4px 0;min-height:30px;width:fit-content}.session details p{margin:2px 0 4px}.bottom button{display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;padding:7px 20px;border:0;border-radius:99px;background:white;color:var(--ink);font-weight:750;font-size:.82rem;cursor:pointer}.bottom [aria-current=page]{background:var(--sage)}.bottom a:not([aria-current]){background:white}.no-results{font-size:.86rem;padding:8px 5px}
+.info-stack{display:grid;gap:12px;padding:0 12px 17px}.info-block{border:1px solid #c7c9bd;border-radius:13px;background:#fff;padding:12px}.info-block h4{margin:0 0 4px;font-size:1.02rem}.info-note{margin:4px 0 8px;font-size:.81rem}.catering,.outlinks{margin:0;padding:0}.catering div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:7px;padding:8px 0;border-top:1px solid #e3e5dc;font-size:.81rem}.catering dt{font-weight:750}.catering dd{margin:0}.info-block small{display:block;color:#43554c;font-size:.75rem}.outlinks li{list-style:none;padding:4px 0;border-top:1px solid #e3e5dc}.outlinks a{color:#204039;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-weight:720;font-size:.83rem;text-underline-offset:2px}.bottom button,.bottom a{padding-inline:clamp(10px,4vw,20px)}
+.bottom #favourites-link{padding-inline:7px;gap:4px}.bottom [hidden]{display:none}.bottom .fav-badge{font-variant-numeric:tabular-nums;background:#24443a;color:white;border-radius:20px;min-width:1.15rem;font-size:.7rem;text-align:center;padding:1px 3px}.app.full .bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.app.full .bottom>*{justify-content:center;min-width:0;padding-inline:3px;font-size:.75rem}.app.full .bottom a svg{width:14px;height:14px}.session-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.star-button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #7d8c82;background:#fff;border-radius:9px;color:#24443a;font-size:1.35rem;line-height:1;cursor:pointer}.star-button[aria-pressed=true]{background:#e8e4bc;border-color:#6e6c45}.fav-empty{border:1px dashed #7d8c82;background:#edf1e9;border-radius:12px;padding:12px;font-size:.86rem}.fav-empty p{margin:0 0 8px}.fav-empty button{font:inherit;font-weight:700;color:white;background:#24443a;border:0;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<header class="stagebar">
+ <h1>MBA 06 · App preview</h1>
+ <div class="stages" id="stage-picker" role="group" aria-label="Build stages">
+  <button type="button" aria-pressed="true" data-stage="1">A</button>
+  <button type="button" aria-pressed="false" data-stage="2">A + B</button>
+  <button type="button" aria-pressed="false" data-stage="3">A + B + C</button>
+  <button type="button" aria-pressed="false" data-stage="4">A + B + C + D</button>
+ </div>
+ <p id="stage-note" aria-live="polite">A · Intro page. Scroll inside the phone to explore.</p>
+</header>
+<div class="phone">
+ <main class="app" aria-label="Northlight Forum mobile app">
+  <header class="app-header">
+   <div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 19V9a5 5 0 0 1 10 0v10m-5 0v-7m8 7v-5a3 3 0 0 1 6 0v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Northlight</div>
+   <span class="edition">Vaasa · Finland</span>
+  </header>
+  <div class="screen" id="home" tabindex="0" aria-label="Event introduction">
+   <div class="poster">
+    <span class="poster-label">Fictional event</span>
+    <svg viewBox="0 0 400 258" role="img" aria-labelledby="illustration-title">
+     <title id="illustration-title">Northlight Forum poster with a pink sun and green architectural arches</title>
+     <rect width="400" height="258" fill="#bfd5c8"/>
+     <path d="M0 204h400v54H0z" fill="#a2b7c8"/>
+     <circle cx="287" cy="82" r="52" fill="#e1afb1"/>
+     <path d="M44 255V134a77 77 0 0 1 154 0v121z" fill="#24443a"/>
+     <path d="M68 255V139a53 53 0 1 1 106 0v116z" fill="#f3eddb"/>
+     <path d="M95 255V142a26 26 0 1 1 52 0v113z" fill="#a2b7c8"/>
+     <path d="M178 256v-78a60 60 0 0 1 120 0v78z" fill="#668878"/>
+     <path d="M204 256v-77a34 34 0 0 1 68 0v77z" fill="#ece3d6"/>
+     <path d="M291 256V191a34 34 0 0 1 68 0v65z" fill="#24443a"/>
+     <path d="M0 235h400m-400 12h400" stroke="#26463b" stroke-width="1" opacity=".58"/>
+     <path d="M350 46v42m-21-21h42m-34-13 26 26m0-26-26 26" stroke="#24443a" stroke-width="1"/>
+    </svg>
+   </div>
+   <section class="intro" aria-labelledby="forum-title">
+    <p class="eyebrow">A forum for business teams</p>
+    <h2 id="forum-title">Northlight<br>Forum</h2>
+    <p>Three days of practical ideas for working with data and AI. Meet people from other teams, try new tools, and take one useful idea back to work.</p>
+   </section>
+   <dl class="facts">
+    <div class="fact"><dt>Format</dt><dd>In person and online</dd></div>
+    <div class="fact"><dt>Good for</dt><dd>Managers and teams</dd></div>
+   </dl>
+   <section class="visit" aria-labelledby="visit-title">
+    <p class="eyebrow">Good to know</p>
+    <h3 id="visit-title">Plan your visit</h3>
+    <dl class="visit-list">
+     <div><dt>When</dt><dd><time datetime="2027-09-17">17</time>–<time datetime="2027-09-19">19 September 2027</time><small>Doors open at 09:00 each day.</small></dd></div>
+     <div><dt>Where</dt><dd>North Quay Centre, Vaasa<small>A fictional venue by the waterfront.</small></dd></div>
+     <div><dt>How to join</dt><dd>At the venue or online<small>Selected talks are shown online.</small></dd></div>
+    </dl>
+   </section>
+   <section class="highlights" aria-labelledby="expect-title">
+    <p class="eyebrow">The experience</p>
+    <h3 id="expect-title">What to expect</h3>
+    <figure class="story">
+     <svg viewBox="0 0 360 150" role="img" aria-labelledby="talk-art">
+      <title id="talk-art">Illustration of the forum stage with a green lectern and a row of chairs</title>
+      <rect width="360" height="150" fill="#eadbd2"/><circle cx="266" cy="61" r="52" fill="#d9b3b3"/>
+      <path d="M92 150V52a39 39 0 0 1 78 0v98z" fill="#f7efde"/><path d="M105 150V52a26 26 0 0 1 52 0v98" fill="none" stroke="#a2b7c8" stroke-width="2"/>
+      <path d="M0 117h360v33H0z" fill="#c6d6c6"/><path d="M204 73h34l-4 44h-25z" fill="#24443a"/><path d="M216 71v-11l10-6" fill="none" stroke="#24443a" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#4d6e5f"><path d="M28 142v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9z"/><path d="M252 142v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9zm23 0v-9a7 7 0 0 1 14 0v9z"/></g>
+     </svg>
+     <figcaption><h4>Talks with real examples</h4><p>Hear how business teams use data and AI in their everyday work, and what they learned along the way.</p></figcaption>
+    </figure>
+    <figure class="story">
+     <svg viewBox="0 0 360 150" role="img" aria-labelledby="workshop-art">
+      <title id="workshop-art">Overhead illustration of workshop notes and a pencil on a meeting table</title>
+      <rect width="360" height="150" fill="#c4d7cc"/><rect x="61" y="12" width="216" height="127" rx="29" fill="#f5ecda"/><circle cx="89" cy="38" r="16" fill="#d9b3b3"/><circle cx="89" cy="38" r="9" fill="#f5ecda"/>
+      <rect x="115" y="31" width="68" height="88" rx="5" fill="#fffdf5" transform="rotate(-8 149 75)"/><path d="m128 59 39-5m-38 17 33-4m-31 16 22-3" stroke="#6b8879" stroke-width="2" stroke-linecap="round"/>
+      <path d="m191 34 46 8-7 36-45-8z" fill="#d9b3b3"/><path d="m208 81 39-6 7 43-39 6z" fill="#a2b7c8"/><path d="m147 114 54-22" stroke="#24443a" stroke-width="5" stroke-linecap="round"/><circle cx="311" cy="87" r="27" fill="#9ab5a5"/><path d="M307 74v26m-13-13h26" stroke="#24443a" stroke-width="1.5"/>
+     </svg>
+     <figcaption><h4>Workshops you can try</h4><p>Work with other participants on a small task. Take one idea back to your team and try it at work.</p></figcaption>
+    </figure>
+    <p class="first-visit"><strong>First time here?</strong> No technical background is needed. A laptop is useful for hands-on workshops.</p>
+   </section>
+  </div>
+<section id="programme" class="screen programme" tabindex="0" aria-labelledby="programme-title" hidden>
+ <div class="program-intro"><p class="eyebrow">17–19 September 2027 · Vaasa</p><h3 id="programme-title">Programme</h3><p>50 sessions · 3 days · 4 stages</p></div>
+ <div id="programme-tools" class="programme-tools" hidden>
+  <div class="day-tabs" role="tablist" aria-label="Programme day">
+   <button id="day-1" type="button" role="tab" aria-selected="true" aria-controls="day-panel" data-day="1">Day 1<small>17 Sep</small></button>
+   <button id="day-2" type="button" role="tab" aria-selected="false" aria-controls="day-panel" data-day="2" tabindex="-1">Day 2<small>18 Sep</small></button>
+   <button id="day-3" type="button" role="tab" aria-selected="false" aria-controls="day-panel" data-day="3" tabindex="-1">Day 3<small>19 Sep</small></button>
+  </div>
+  <div class="filter-grid"><label for="stage-filter">Room / stage<select id="stage-filter"><option value="">All stages</option><option>Main Stage</option><option>Workshop Studio</option><option>Data Lab</option><option>Harbour Stage</option></select></label>
+  <label for="category-filter">Category<select id="category-filter"><option value="">All categories</option><option>Keynote</option><option>Workshop</option><option>Online talk</option><option>Panel</option></select></label></div>
+  <div class="filter-foot"><p id="result-count" role="status"></p><button id="clear-filters" type="button">Clear filters</button></div>
+ </div>
+ <div id="day-panel"></div>
+</section>
+<section id="visitor-info" class="screen programme" tabindex="0" aria-labelledby="info-title" hidden>
+ <div class="program-intro"><p class="eyebrow">Practical information</p><h3 id="info-title">Food &amp; travel</h3><p>Plan your breaks and find your way around Vaasa.</p></div>
+ <div class="info-stack">
+  <section class="info-block" aria-labelledby="catering-title">
+   <p class="eyebrow">At the forum · every day</p><h4 id="catering-title">Coffee, lunch &amp; fika</h4>
+   <p class="info-note">Sample catering for this fictional event. These breaks are separate from the 50 sessions.</p>
+   <dl class="catering">
+    <div><dt>09:00–09:25</dt><dd><strong>Morning coffee</strong><small>Arrival Lounge · coffee, tea and fruit</small></dd></div>
+    <div><dt>12:15–13:00</dt><dd><strong>Lunch</strong><small>Forum Café · buffet with a vegetarian option</small></dd></div>
+    <div><dt>15:00–15:30</dt><dd><strong>Afternoon fika</strong><small>Arrival Lounge · coffee, tea and pastries</small></dd></div>
+   </dl>
+  </section>
+  <section class="info-block" aria-labelledby="restaurants-title">
+   <p class="eyebrow">Explore Vaasa</p><h4 id="restaurants-title">Restaurants in Vaasa</h4>
+   <p class="info-note">These are real businesses, not event partners. Check opening hours on the restaurant website.</p>
+   <ul class="outlinks">
+    <li><a href="https://restauranthejm.com/" target="_blank" rel="noopener noreferrer">HEJM <span aria-hidden="true">↗</span></a><small>Waterfront restaurant</small></li>
+    <li><a href="https://www.faros.fi/" target="_blank" rel="noopener noreferrer">Faros <span aria-hidden="true">↗</span></a><small>Restaurant by the lightship</small></li>
+    <li><a href="https://www.strampen.com/en/" target="_blank" rel="noopener noreferrer">Strampen <span aria-hidden="true">↗</span></a><small>Restaurant at the inner harbour</small></li>
+    <li><a href="https://bankandpocket.fi/" target="_blank" rel="noopener noreferrer">Bank Food &amp; Wine <span aria-hidden="true">↗</span></a><small>Restaurant in a former bank</small></li>
+   </ul>
+  </section>
+  <section class="info-block" aria-labelledby="transport-title">
+   <p class="eyebrow">Getting around</p><h4 id="transport-title">Local buses</h4>
+   <p class="info-note">Check routes and times on Vaasa’s official website. The demo venue is fictional.</p>
+   <ul class="outlinks"><li><a href="https://www.vaasa.fi/en/living/traffic-and-streets/public-transport/bus-schedules-and-routes/" target="_blank" rel="noopener noreferrer">Lifti bus schedules and routes <span aria-hidden="true">↗</span></a></li></ul>
+  </section>
+ </div>
+</section>
+<section id="favourites" class="screen programme" tabindex="0" aria-labelledby="favourites-title" hidden>
+ <div class="program-intro"><p class="eyebrow">Your personal programme</p><h3 id="favourites-title">My Favourites</h3><p>Activities you marked, grouped by day.</p></div>
+ <div id="favourites-list" class="agenda"></div>
+</section>
+  <div class="sr-only" id="favourite-status" role="status"></div>
+  <nav class="bottom" aria-label="App navigation"><a href="#home" aria-current="page" id="home-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg> Home</a><button type="button" id="programme-link" hidden>Programme</button><button type="button" id="info-link" hidden>Info</button><button type="button" id="favourites-link" hidden>Favourites <span id="favourites-count" class="fav-badge" hidden>0</span></button></nav>
+ </main>
+</div>
+<script>
+'use strict';
+const events=[{"id":"NF-1-01","day":1,"start":"09:30","end":"10:15","room":"Main Stage","category":"Keynote","title":"The next practical step for AI","detail":"A host introduces the next practical step for ai with a short business example and one idea to try at work."},{"id":"NF-1-02","day":1,"start":"09:30","end":"10:15","room":"Workshop Studio","category":"Workshop","title":"Map your first workflow","detail":"Try a small exercise on map your first workflow. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-03","day":1,"start":"09:30","end":"10:15","room":"Data Lab","category":"Workshop","title":"Better questions for better data","detail":"Try a small exercise on better questions for better data. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-04","day":1,"start":"09:30","end":"10:15","room":"Harbour Stage","category":"Online talk","title":"What makes a useful pilot?","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-1-05","day":1,"start":"10:30","end":"11:15","room":"Main Stage","category":"Panel","title":"Make decisions with a dashboard","detail":"Hear different perspectives on make decisions with a dashboard. Bring one question for the panel."},{"id":"NF-1-06","day":1,"start":"10:30","end":"11:15","room":"Workshop Studio","category":"Workshop","title":"Sketch a customer journey","detail":"Try a small exercise on sketch a customer journey. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-07","day":1,"start":"10:30","end":"11:15","room":"Data Lab","category":"Panel","title":"Clean up a messy dataset","detail":"Hear different perspectives on clean up a messy dataset. Bring one question for the panel."},{"id":"NF-1-08","day":1,"start":"10:30","end":"11:15","room":"Harbour Stage","category":"Online talk","title":"AI in a two-person business","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-1-09","day":1,"start":"11:30","end":"12:15","room":"Main Stage","category":"Keynote","title":"Make reporting less manual","detail":"A host introduces make reporting less manual with a short business example and one idea to try at work."},{"id":"NF-1-10","day":1,"start":"11:30","end":"12:15","room":"Workshop Studio","category":"Workshop","title":"Design a clearer service form","detail":"Try a small exercise on design a clearer service form. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-11","day":1,"start":"11:30","end":"12:15","room":"Data Lab","category":"Workshop","title":"Read a chart with confidence","detail":"Try a small exercise on read a chart with confidence. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-12","day":1,"start":"11:30","end":"12:15","room":"Harbour Stage","category":"Online talk","title":"Ask an expert: where to start?","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-1-13","day":1,"start":"13:00","end":"13:45","room":"Main Stage","category":"Panel","title":"From insight to experiment","detail":"Hear different perspectives on from insight to experiment. Bring one question for the panel."},{"id":"NF-1-14","day":1,"start":"13:00","end":"13:45","room":"Workshop Studio","category":"Workshop","title":"Make a simple team checklist","detail":"Try a small exercise on make a simple team checklist. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-1-15","day":1,"start":"13:00","end":"13:45","room":"Data Lab","category":"Panel","title":"Tell a stronger story with data","detail":"Hear different perspectives on tell a stronger story with data. Bring one question for the panel."},{"id":"NF-1-16","day":1,"start":"13:00","end":"13:45","room":"Harbour Stage","category":"Online talk","title":"Online networking room","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-1-17","day":1,"start":"14:00","end":"14:45","room":"Main Stage","category":"Keynote","title":"What we learned today","detail":"A host introduces what we learned today with a short business example and one idea to try at work."},{"id":"NF-1-18","day":1,"start":"14:00","end":"14:45","room":"Workshop Studio","category":"Workshop","title":"Test a prompt before you use it","detail":"Try a small exercise on test a prompt before you use it. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-01","day":2,"start":"09:30","end":"10:15","room":"Main Stage","category":"Keynote","title":"Build trust in automated work","detail":"A host introduces build trust in automated work with a short business example and one idea to try at work."},{"id":"NF-2-02","day":2,"start":"09:30","end":"10:15","room":"Workshop Studio","category":"Workshop","title":"Spot friction in a booking flow","detail":"Try a small exercise on spot friction in a booking flow. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-03","day":2,"start":"09:30","end":"10:15","room":"Data Lab","category":"Workshop","title":"Find meaning in survey results","detail":"Try a small exercise on find meaning in survey results. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-04","day":2,"start":"09:30","end":"10:15","room":"Harbour Stage","category":"Online talk","title":"Measuring impact without hype","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-2-05","day":2,"start":"10:30","end":"11:15","room":"Main Stage","category":"Panel","title":"How to hand work back to a person","detail":"Hear different perspectives on how to hand work back to a person. Bring one question for the panel."},{"id":"NF-2-06","day":2,"start":"10:30","end":"11:15","room":"Workshop Studio","category":"Workshop","title":"Turn notes into a process map","detail":"Try a small exercise on turn notes into a process map. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-07","day":2,"start":"10:30","end":"11:15","room":"Data Lab","category":"Panel","title":"Choose the right business metric","detail":"Hear different perspectives on choose the right business metric. Bring one question for the panel."},{"id":"NF-2-08","day":2,"start":"10:30","end":"11:15","room":"Harbour Stage","category":"Online talk","title":"Making AI useful in marketing","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-2-09","day":2,"start":"11:30","end":"12:15","room":"Main Stage","category":"Keynote","title":"When should an automation stop?","detail":"A host introduces when should an automation stop? with a short business example and one idea to try at work."},{"id":"NF-2-10","day":2,"start":"11:30","end":"12:15","room":"Workshop Studio","category":"Workshop","title":"Design for people in a hurry","detail":"Try a small exercise on design for people in a hurry. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-11","day":2,"start":"11:30","end":"12:15","room":"Data Lab","category":"Workshop","title":"Compare two report layouts","detail":"Try a small exercise on compare two report layouts. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-12","day":2,"start":"11:30","end":"12:15","room":"Harbour Stage","category":"Online talk","title":"Meet the people behind the pilots","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-2-13","day":2,"start":"13:00","end":"13:45","room":"Main Stage","category":"Panel","title":"Show what changed after launch","detail":"Hear different perspectives on show what changed after launch. Bring one question for the panel."},{"id":"NF-2-14","day":2,"start":"13:00","end":"13:45","room":"Workshop Studio","category":"Workshop","title":"Build a one-page design guide","detail":"Try a small exercise on build a one-page design guide. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-2-15","day":2,"start":"13:00","end":"13:45","room":"Data Lab","category":"Panel","title":"Use data to plan next month","detail":"Hear different perspectives on use data to plan next month. Bring one question for the panel."},{"id":"NF-2-16","day":2,"start":"13:00","end":"13:45","room":"Harbour Stage","category":"Online talk","title":"From prototype to production","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-2-17","day":2,"start":"14:00","end":"14:45","room":"Main Stage","category":"Keynote","title":"Three decisions for tomorrow","detail":"A host introduces three decisions for tomorrow with a short business example and one idea to try at work."},{"id":"NF-3-01","day":3,"start":"09:30","end":"10:15","room":"Main Stage","category":"Keynote","title":"What is worth scaling?","detail":"A host introduces what is worth scaling? with a short business example and one idea to try at work."},{"id":"NF-3-02","day":3,"start":"09:30","end":"10:15","room":"Workshop Studio","category":"Workshop","title":"Make a decision guide","detail":"Try a small exercise on make a decision guide. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-03","day":3,"start":"09:30","end":"10:15","room":"Data Lab","category":"Workshop","title":"Build a weekly snapshot","detail":"Try a small exercise on build a weekly snapshot. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-04","day":3,"start":"09:30","end":"10:15","room":"Harbour Stage","category":"Online talk","title":"A small team’s first automation","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-3-05","day":3,"start":"10:30","end":"11:15","room":"Main Stage","category":"Panel","title":"Keep customer information private","detail":"Hear different perspectives on keep customer information private. Bring one question for the panel."},{"id":"NF-3-06","day":3,"start":"10:30","end":"11:15","room":"Workshop Studio","category":"Workshop","title":"Test an interface in five minutes","detail":"Try a small exercise on test an interface in five minutes. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-07","day":3,"start":"10:30","end":"11:15","room":"Data Lab","category":"Panel","title":"Check a KPI for hidden assumptions","detail":"Hear different perspectives on check a kpi for hidden assumptions. Bring one question for the panel."},{"id":"NF-3-08","day":3,"start":"10:30","end":"11:15","room":"Harbour Stage","category":"Online talk","title":"Ways to make a handover clearer","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-3-09","day":3,"start":"11:30","end":"12:15","room":"Main Stage","category":"Keynote","title":"Make space for human review","detail":"A host introduces make space for human review with a short business example and one idea to try at work."},{"id":"NF-3-10","day":3,"start":"11:30","end":"12:15","room":"Workshop Studio","category":"Workshop","title":"Build a stronger trial plan","detail":"Try a small exercise on build a stronger trial plan. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-11","day":3,"start":"11:30","end":"12:15","room":"Data Lab","category":"Workshop","title":"Explain a trend to management","detail":"Try a small exercise on explain a trend to management. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-12","day":3,"start":"11:30","end":"12:15","room":"Harbour Stage","category":"Online talk","title":"Good questions to take back","detail":"Join this talk online or watch it on the screen at Harbour Stage. There is time for questions at the end."},{"id":"NF-3-13","day":3,"start":"13:00","end":"13:45","room":"Main Stage","category":"Panel","title":"Closing keynote: the first useful step","detail":"Hear different perspectives on closing keynote: the first useful step. Bring one question for the panel."},{"id":"NF-3-14","day":3,"start":"13:00","end":"13:45","room":"Workshop Studio","category":"Workshop","title":"Write one commitment","detail":"Try a small exercise on write one commitment. Work in pairs and compare what you found. A laptop is useful."},{"id":"NF-3-15","day":3,"start":"13:00","end":"13:45","room":"Data Lab","category":"Panel","title":"Tell your results in three slides","detail":"Hear different perspectives on tell your results in three slides. Bring one question for the panel."}];
+const accents={'Main Stage':'#a2b7c8','Workshop Studio':'#b3d9b3','Data Lab':'#d9d9b3','Harbour Stage':'#d9b3c3'};
+function selectEvents(day,room,category){return events.filter(e=>e.day===day&&(!room||e.room===room)&&(!category||e.category===category));}
+const $=id=>document.getElementById(id);
+const stageNotes=['A · Intro page. Scroll inside the phone to explore.','A + B · Intro, schedule and a separate information page.','A + B + C · Day tabs, stage and category filters, and Read more.','A + B + C + D · Save sessions with the star and open My Favourites.'];
+const code=new URLSearchParams(location.search).get('stage');
+const fixedStage=new Map([['a',1],['ab',2],['abc',3],['abcd',4]]).get((code||'').toLowerCase())||0;
+let stage=fixedStage||1,selectedDay=1;
+const saved=new Set();
+function make(tag,content,cls){const node=document.createElement(tag);if(content!=null)node.textContent=content;if(cls)node.className=cls;return node;}
+function updateBadge(){const b=$('favourites-count');b.textContent=String(saved.size);b.hidden=saved.size===0;}
+function renderFavourites(){
+ const list=$('favourites-list');const content=[];
+ if(!saved.size){
+  const empty=make('div',null,'fav-empty'); const p=make('p','No favourites yet. Tap the star beside an activity in the programme.');
+  const button=make('button','Back to programme');button.type='button';button.addEventListener('click',()=>showView('programme'));empty.append(p,button);content.push(empty);
+ }else{
+  for(const d of [1,2,3]){
+   const items=events.filter(e=>e.day===d&&saved.has(e.id));if(!items.length)continue;
+   const group=make('div',null,'agenda-day');group.append(make('h4','Day '+d+' · '+(16+d)+' September'));
+   items.forEach(e=>group.append(card(e,false,true)));content.push(group);
+  }
+ }
+ list.replaceChildren(...content);
+}
+function star(e,onFavourites){
+ const button=make('button',null,'star-button');button.type='button';
+ const mark=make('span');mark.setAttribute('aria-hidden','true');button.append(mark);
+ const sync=()=>{const pressed=saved.has(e.id);mark.textContent=pressed?'★':'☆';button.setAttribute('aria-pressed',String(pressed));button.setAttribute('aria-label','Favourite: '+e.title)};
+ sync();
+ button.addEventListener('click',()=>{
+  const marked=!saved.has(e.id);if(marked)saved.add(e.id);else saved.delete(e.id);
+  sync();updateBadge();$('favourite-status').textContent=(marked?'Saved: ':'Removed: ')+e.title;
+  if(onFavourites){renderFavourites();const next=$('favourites-list').querySelector('button');(next||$('favourites')).focus({preventScroll:true});}
+ });
+ return button;
+}
+function card(e,interactive,onFavourites=false){
+ const a=make('article',null,'session');a.dataset.session=e.id;a.style.setProperty('--room-accent',accents[e.room]);
+ const time=make('div',null,'session-time');
+ for(const [i,t] of [e.start,e.end].entries()){if(i)time.append('–');const tm=make('time',t);tm.dateTime=t;time.append(tm)}
+ const meta=make('div',null,'session-meta');meta.append(make('span',e.room),make('span',e.category,'category-chip'));
+ if(stage===4){const top=make('div',null,'session-top');top.append(time,star(e,onFavourites));a.append(top);}else a.append(time);
+ a.append(make('h5',e.title),meta);
+ if(interactive){const detail=make('details');detail.append(make('summary','Read more'),make('p',e.detail));a.append(detail)}
+ return a;
+}
+const dayTabs=[...document.querySelectorAll('[data-day]')];
+const stageButtons=[...document.querySelectorAll('[data-stage]')];
+function renderProgramme(){
+ const panel=$('day-panel');const chunk=make('div',null,'agenda');const isInteractive=stage>=3;
+ $('programme-tools').hidden=!isInteractive;
+ if(isInteractive){
+  panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','day-'+selectedDay);panel.tabIndex=0;
+  dayTabs.forEach(b=>{const on=Number(b.dataset.day)===selectedDay;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
+  const list=selectEvents(selectedDay,$('stage-filter').value,$('category-filter').value);
+  $('result-count').textContent=list.length+' '+(list.length===1?'session':'sessions');
+  if(list.length)list.forEach(e=>chunk.append(card(e,true)));else chunk.append(make('p','No sessions match these filters. Try another category or stage.','no-results'));
+ }else{
+  panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');panel.removeAttribute('tabindex');
+  for(const d of [1,2,3]){const group=make('div',null,'agenda-day');group.append(make('h4','Day '+d+' · '+(16+d)+' September'));selectEvents(d,'','').forEach(e=>group.append(card(e,false)));chunk.append(group)}
+ }
+ panel.replaceChildren(chunk);
+}
+function showView(which,focus=true){
+ const programme=which==='programme'&&stage>=2, info=which==='info'&&stage>=2, favourite=which==='favourites'&&stage===4;
+ $('home').hidden=programme||info||favourite;$('programme').hidden=!programme;$('visitor-info').hidden=!info;$('favourites').hidden=!favourite;
+ $('programme-link').hidden=stage<2;$('info-link').hidden=stage<2;$('favourites-link').hidden=stage!==4;
+ if(stage===4)document.querySelector('.app').classList.add('full');else document.querySelector('.app').classList.remove('full');
+ const active=programme?$('programme-link'):info?$('info-link'):favourite?$('favourites-link'):$('home-link');
+ for(const x of [$('programme-link'),$('info-link'),$('favourites-link'),$('home-link')])x.removeAttribute('aria-current');
+ active.setAttribute('aria-current','page');
+ if(programme)renderProgramme();
+ if(favourite)renderFavourites();
+ updateBadge();
+ const screen=programme?$('programme'):info?$('visitor-info'):favourite?$('favourites'):$('home');
+ screen.scrollTop=0;if(focus)screen.focus({preventScroll:true});
+}
+function setDay(day){selectedDay=day;$('programme').scrollTop=0;renderProgramme()}
+dayTabs.forEach((b,i)=>{b.addEventListener('click',()=>setDay(Number(b.dataset.day)));
+ b.addEventListener('keydown',e=>{const map={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2};if(!(e.key in map))return;e.preventDefault();const n=map[e.key];setDay(n+1);dayTabs[n].focus()});});
+for(const id of ['stage-filter','category-filter'])$(id).addEventListener('change',()=>{$('programme').scrollTop=0;renderProgramme()});
+$('clear-filters').addEventListener('click',()=>{$('stage-filter').value='';$('category-filter').value='';$('programme').scrollTop=0;renderProgramme()});
+$('home-link').addEventListener('click',e=>{e.preventDefault();showView('home')});
+$('programme-link').addEventListener('click',()=>showView('programme'));
+$('info-link').addEventListener('click',()=>showView('info'));
+$('favourites-link').addEventListener('click',()=>showView('favourites'));
+if(!fixedStage)stageButtons.forEach(b=>b.addEventListener('click',()=>{stage=Number(b.dataset.stage);stageButtons.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ selectedDay=1;$('stage-filter').value='';$('category-filter').value='';
+ $('stage-note').textContent=stageNotes[stage-1];
+ showView(stage===1?'home':'programme',false);
+}));
+if(fixedStage){
+ $('stage-picker').hidden=true;
+ $('stage-note').textContent=stageNotes[stage-1];
+ document.title='Northlight Forum · '+['06A','06A–B','06A–C','06A–D'][stage-1];
+}
+showView(stage===1?'home':'programme',false);
+</script>
+</body></html>
