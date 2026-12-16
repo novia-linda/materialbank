@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Northlight Forum programme demo · 2026-12-16 · v1.0 -->
+<!-- Northlight Forum programme demo · 2026-12-16 · v1.1 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northlight Forum · 06A–D app preview</title>
@@ -167,7 +167,7 @@ function renderFavourites(){
   for(const d of [1,2,3]){
    const items=events.filter(e=>e.day===d&&saved.has(e.id));if(!items.length)continue;
    const group=make('div',null,'agenda-day');group.append(make('h4','Day '+d+' · '+(16+d)+' September'));
-   items.forEach(e=>group.append(card(e,false,true)));content.push(group);
+   items.forEach(e=>group.append(card(e,true,true)));content.push(group);
   }
  }
  list.replaceChildren(...content);
