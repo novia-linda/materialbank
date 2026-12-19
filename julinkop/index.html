@@ -17,7 +17,7 @@ const extraGroup="Egna tillägg";
 let state={statuses:{},extras:[],hide:false};
 let storageOK=true;
 const $=id=>document.getElementById(id);
-try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&typeof saved==="object"){state.statuses=saved.statuses&&typeof saved.statuses==="object"?saved.statuses:{};state.extras=Array.isArray(saved.extras)?saved.extras.filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.group==="string"):[];state.hide=!!saved.hide}}catch(e){storageOK=false}
+try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&typeof saved==="object"){state.statuses=saved.statuses&&typeof saved.statuses==="object"?saved.statuses:{};state.extras=Array.isArray(saved.extras)?saved.extras.filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.group==="string"):[];state.hide=!!saved.hide;state.freshFish2026=!!saved.freshFish2026}}catch(e){storageOK=false}
 if(!state.freshFish2026){delete state.statuses["b-2-0"];delete state.statuses["b-2-4"];state.freshFish2026=true;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){storageOK=false}}
 const categories=data.map(g=>g[0]).concat(extraGroup);
 const base=data.flatMap((g,i)=>g[1].map((name,j)=>({id:"b-"+i+"-"+j,name,group:g[0]})));
