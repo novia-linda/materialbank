@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f4ed"><meta name="robots" content="noindex"><title>Julrytmen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#343c32;font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1000px;margin:auto;padding:20px 14px 40px}header{text-align:center;padding:22px 0 16px}h1,h2{font-family:Georgia,serif;font-weight:normal;color:#52664d}h1{font-size:clamp(34px,6vw,48px);margin:0}h2{font-size:25px;margin:0 0 8px}p{margin:6px 0}a{color:#52664d}button,select,input{font:inherit;color:inherit}button,select,input[type=text]{min-height:42px;border:1px solid #d6dacd;background:white;border-radius:9px;padding:8px 12px}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #95695e;outline-offset:2px}button:hover{border-color:#657b5c}.links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}.panel{background:#fff;border:1px solid #e4e0d7;border-radius:16px;padding:16px;margin:12px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.nav{display:flex;gap:6px;align-items:center}.nav button{font-size:21px;padding:0 12px}.nav select{font-weight:600;min-width:105px}label{font-size:13px;color:#535d50}label select{margin-left:5px}.muted{color:#62685d;font-size:12px}.hero{background:#e8ebdf;border:1px solid #d6dacd;display:flex;align-items:center;justify-content:space-between;gap:16px}.hero strong{font:44px Georgia;color:#52664d;line-height:1}.hero .big{font-size:22px;color:#52664d;font-weight:600}.calendar{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));gap:4px}.heading,.week{display:flex;align-items:center;justify-content:center;color:#646b60;font-size:12px}.day{position:relative;min-width:0;min-height:88px;padding:7px 5px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;border:1px solid #e4e0d7;border-radius:8px;background:#fff}.day .num{font-weight:650;font-size:16px}.day .event{font-size:12px;line-height:1.2;overflow-wrap:anywhere}.day.out{opacity:.52}.day.selected{outline:2px solid #52664d;outline-offset:-2px}.day.holiday{background:#dce8d6;border-color:#c5d5bd}.day.christmas{background:#a45e63;color:white;border-color:#a45e63}.day.photo{background:#dfd3e8}.day.decor{background:#eed4d6}.day.shop{background:#f2e3bf}.day.food{background:#f2d5b9}.day.clean{background:#dae4ee}.day.wrap{background:#eadcc9}.day.work{box-shadow:inset 0 -3px #8f8980}.marks{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#60878b;border:1px solid #42686d}.dot.city{background:#b88a69;border-color:#9b6b4d}.dot.note{background:#657b5c;border-color:#52664d}.legend{display:flex;flex-wrap:wrap;gap:7px 13px;margin:12px 0;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:13px;height:13px;border-radius:3px;border:1px solid #aaa5}.heading{font-weight:600}.selected-date{font:21px Georgia;color:#52664d}.detail-list{margin:7px 0;padding-left:19px}.detail-list li{margin:5px 0}.formrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}.formrow input{flex:1;min-width:130px}.soft{background:#e8ebdf}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary div{border-top:1px solid #eeeae2;padding:8px 0}.summary strong{display:block;color:#52664d}.status{margin-top:5px}.footer{text-align:center;margin:20px 0;color:#62685d;font-size:12px}@media(max-width:600px){main{padding:10px 8px 25px}.panel{padding:10px}.calendar{grid-template-columns:20px repeat(7,minmax(0,1fr));gap:3px}.day{min-height:60px;padding:4px 2px;gap:2px}.day .num{font-size:14px}.day .event{font-size:9px;overflow-wrap:normal;word-break:normal;line-height:1.12}.hero .big{font-size:17px}.hero strong{font-size:36px}.heading,.week{font-size:10px}.dot{width:8px;height:8px}.toolbar{gap:7px}.summary{gap:6px}.nav select{min-width:90px}}@media(max-width:350px){.day .event{font-size:8px}.day{padding:3px 1px}}@media print{.nav,.links,.formrow,#reset,.footer{display:none}.panel{break-inside:avoid}.day{min-height:65px}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main><header><h1>Julrytmen</h1><p>Julafton är inte en deadline. Det är en festdag mitt i min julledighet.</p><div class="links"><a href="../julplanering/">Julplanering</a><a href="../julinkop/">Inköpslista</a><a href="../julbord/">Julbord</a></div></header>
+<section class="panel toolbar"><div class="nav"><button id="prev" aria-label="Föregående år">‹</button><select id="year" aria-label="Välj år"></select><button id="next" aria-label="Nästa år">›</button></div><div><label>Sista arbetsdag <select id="last" aria-label="Sista arbetsdag"></select></label><p class="muted" id="workInfo"></p></div><button id="reset">Återställ årsval</button></section>
+<section class="panel hero" aria-live="polite"><div><div class="big" id="peace"></div><p id="subtitle"></p><p class="muted">Små lustfyllda ärenden förändrar inte ledigheten.</p></div><div style="text-align:right"><strong id="pre"></strong><p>Prejuldagar</p></div></section>
+<section class="panel"><h2 id="month"></h2><div class="legend" id="legend"></div><div id="calendar" class="calendar" aria-label="Decemberkalender"></div><p class="muted">Streck nedtill = sista arbetsdagen. Klicka på en dag för detaljer och egna småärenden.</p></section>
+<section class="panel" id="details"><div class="selected-date" id="selectedDate"></div><ul id="detailsList" class="detail-list"></ul><div class="formrow"><label><input id="city" type="checkbox"> Frivillig stadsdag med dottern</label></div><form id="noteForm" class="formrow"><input id="note" type="text" maxlength="160" placeholder="Eget litet ärende…" aria-label="Eget litet ärende"><button class="soft" type="submit">Spara</button><button type="button" id="removeNote">Ta bort</button></form><p class="muted status" id="status" role="status">Årsval sparas lokalt i webbläsaren.</p></section>
+<section class="panel"><h2>Årets julrytm</h2><div id="summary" class="summary"></div><p class="muted">Arbetskalendern är en prognos, inte Novias fastställda ledighet. Vid tidig julafton flyttas städning och paket fram. Julmat som fryses in behöver tas fram i god tid för upptining i kylskåpet.</p></section>
+<div class="footer">Julrytmen · v1.0</div></main>
+<script>
+"use strict";
+
+const date=(y,d)=>new Date(Date.UTC(y,11,d));
+const dow=(y,d)=>(date(y,d).getUTCDay()+6)%7;
+function iso(y,d){const t=date(y,d);t.setUTCDate(t.getUTCDate()+3-(t.getUTCDay()+6)%7);const jan=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.floor((t-jan)/604800000)+1}
+function plan(y,lastOverride){
+ const firstSunday=1+(6-dow(y,1)+7)%7, photo=[firstSunday-1,firstSunday], decor=photo.map(d=>d+7), shop=firstSunday+13, food=shop+1;
+ const fridays=Array.from({length:23},(_,i)=>i+1).filter(d=>dow(y,d)===4);
+ const suggested=fridays.filter(d=>d<=21).at(-1), last=fridays.includes(lastOverride)?lastOverride:suggested;
+ const x=dow(y,24);
+ let clean=Math.min(22,Math.max(food+1,last+(x<=1?1:3)));
+ if(x===0)clean=Math.min(22,Math.max(food+1,last+1)); 
+ if(x===1)clean=Math.min(22,Math.max(food+1,last+1));
+ if(last===22)clean=23;
+ const wrap=Math.min(23,clean+1);
+ const free=Math.max(last+1,wrap+1,food+1);
+ return {photo,decor,shop,food,fridays,last,suggested,clean,wrap,free,pre:Math.max(0,24-free),x,fresh:22};
+}
+const $=id=>document.getElementById(id);
+const min=2026,max=2099,key="julrytmen-v1", names=["måndag","tisdag","onsdag","torsdag","fredag","lördag","söndag"];
+const themes={photo:["Fotobok","Fotobok till föräldrarna – ett eget veckoslutsprojekt.","#dfd3e8"],decor:["Pynt","Julpyntning och en vacker, ombonad bottenvåning.","#eed4d6"],shop:["Inköp","Stora julhandlingen: torrvaror, frysvaror, lax, kött och ingredienser till jullådor.","#f2e3bf"],food:["Julmat","Julmatsprojekt: Jocke gravar lax, julköttbullar och jullådor förbereds. Frys in enligt säker livsmedelshantering.","#f2d5b9"],clean:["Städning","Stora städdagen: sovrum, WC, speglar, golv och hela huset. Sätt ett avslut på storstädningen.","#dae4ee"],wrap:["Paket","Slå in julklappar på kvällen. Inköp kan ske tidigare i veckan; stadsdagen är bonus.","#eadcc9"],holiday:["Julfrid","Fri ledighet – familj, promenader, kreativt nördande och småfix av lust.","#dce8d6"],christmas:["Julafton","En festdag: robotdammsugare, snabb WC-uppfräschning, dukning och sista matberedning.","#a45e63"]};
+let saved={};let storageOK=true;
+try{const a=JSON.parse(localStorage.getItem(key)||"{}");if(a&&typeof a==="object"&&!Array.isArray(a))saved=a}catch(e){storageOK=false}
+let y=Number.isInteger(saved.year)&&saved.year>=min&&saved.year<=max?saved.year:2027,selected=24;
+function settings(){if(!saved.years||typeof saved.years!=="object")saved.years={};if(!saved.years[y]||typeof saved.years[y]!=="object")saved.years[y]={};return saved.years[y]}
+function persist(){saved.year=y;try{localStorage.setItem(key,JSON.stringify(saved));storageOK=true}catch(e){storageOK=false}$("status").textContent=storageOK?"Årsval sparas lokalt i webbläsaren.":"Lokal lagring fungerar inte här."}
+const fmt=(d)=>{const a=date(y,d);return a.getUTCDate()+"."+(a.getUTCMonth()+1)};
+const range=ds=>ds.map(fmt).join("–");
+for(let n=min;n<=max;n++)$("year").add(new Option(n,n));
+for(const [k,v] of Object.entries(themes)){const a=document.createElement("span"),sw=document.createElement("i");sw.className="swatch";sw.style.background=v[2];a.append(sw,document.createTextNode(v[0]));$("legend").append(a)}
+for(const [cl,label] of [["","Bybutik"],["city","Stadsdag (bonus)"],["note","Eget småärende"]]){const a=document.createElement("span"),sw=document.createElement("i");sw.className="dot "+cl;a.append(sw,document.createTextNode(label));$("legend").append(a)}
+function event(p,d){if(d===24)return "christmas";if(d<=31&&(d>24||d>=p.free))return "holiday";if(p.photo.includes(d))return "photo";if(p.decor.includes(d))return "decor";if(d===p.shop)return "shop";if(d===p.food)return "food";if(d===p.clean)return "clean";if(d===p.wrap)return "wrap";return ""}
+function notesFor(s,d){return typeof s.notes?.[d]==="string"?s.notes[d]:""}
+function render(){
+ const s=settings(),p=plan(y,s.last);
+ $("year").value=y;$("prev").disabled=y===min;$("next").disabled=y===max;
+ $("last").replaceChildren(...p.fridays.map(d=>new Option("Fre "+fmt(d)+" · v. "+iso(y,d),d)));$("last").value=p.last;
+ $("workInfo").textContent=s.last?"Eget årsval":"Föreslagen fredag · ändra vid behov";
+ $("month").textContent="December "+y;
+ $("peace").textContent=p.free<=24?"Julfrid från "+fmt(p.free-1)+" på kvällen":"Julfrid efter sista arbetsdagen";
+ $("subtitle").textContent="Julafton på "+names[p.x]+" · "+(p.pre?p.pre+" hela fria dagar före julafton":"ingen särskild Prejuldag behövs");
+ $("pre").textContent=p.pre;
+ const cal=$("calendar");cal.replaceChildren();
+ for(const h of ["V.","Må","Ti","On","To","Fr","Lö","Sö"]){const el=document.createElement("div");el.className="heading";el.textContent=h;cal.append(el)}
+ const start=1-dow(y,1),end=31+6-dow(y,31);
+ for(let d=start;d<=end;d++){
+  if(dow(y,d)===0){const w=document.createElement("div");w.className="week";w.textContent=iso(y,d);cal.append(w)}
+  const out=d<1||d>31,k=event(p,d),b=document.createElement("button");b.type="button";b.className="day "+(k||"")+(out?" out":"")+(d===p.last?" work":"")+(d===selected?" selected":"");b.setAttribute("aria-pressed",String(d===selected));
+  const n=document.createElement("span");n.className="num";n.textContent=date(y,d).getUTCDate();b.append(n);
+  const title=k&&(!out||k==="photo")?(d===p.clean&&d===p.wrap?"Städ & paket":themes[k][0]):"";if(title){const t=document.createElement("span");t.className="event";t.textContent=k==="holiday"?(d<24?"Prejul":"Ledigt"):title;b.append(t)}
+  const marks=document.createElement("span");marks.className="marks";
+  for(const [cond,cl,desc] of [[d===p.fresh,"","Kort tur till bybutiken"],[s.city===d,"city","Frivillig stadsdag"],[notesFor(s,d),"note","Eget småärende"]])if(cond){const dot=document.createElement("i");dot.className="dot "+cl;dot.title=desc;marks.append(dot)}
+  if(marks.children.length)b.append(marks);
+  b.setAttribute("aria-label",fmt(d)+" "+names[dow(y,d)]+(title?" · "+title:"")+(d===p.last?" · sista arbetsdag":"")+(d===p.fresh?" · bybutik":"")+(s.city===d?" · stadsdag":"")+(notesFor(s,d)?" · eget småärende":""));b.onclick=()=>{selected=d;render()};cal.append(b);
+ }
+ $("selectedDate").textContent=names[dow(y,selected)].replace(/^./,c=>c.toUpperCase())+" "+fmt(selected)+"."+date(y,selected).getUTCFullYear();
+ const list=$("detailsList");list.replaceChildren();const messages=[];const k=event(p,selected);if(k)messages.push(themes[k][1]);if(selected===p.clean&&selected===p.wrap)messages.push(themes.wrap[1]);if(selected===p.last)messages.push("Sista arbetsdagen (prognos om du inte valt själv).");if(selected===p.fresh)messages.push("Kort tur till bybutiken: färskvaror och kompletteringar. Ingen egen temadag.");if(s.city===selected)messages.push("Bonus: mysig stadsdag med dottern.");if(notesFor(s,selected))messages.push(notesFor(s,selected));if(!messages.length)messages.push("Ingen planerad julaktivitet.");for(const msg of messages){const li=document.createElement("li");li.textContent=msg;list.append(li)}
+ $("city").checked=s.city===selected;$("note").value=notesFor(s,selected);$("removeNote").disabled=!notesFor(s,selected);
+ const sum=$("summary");sum.replaceChildren();for(const [title,desc] of [["Fotoboksveckoslutet",range(p.photo)],["Pyntveckoslutet",range(p.decor)],["Storhandling",fmt(p.shop)],["Julmatsprojekt",fmt(p.food)],["Stora städdagen",fmt(p.clean)],["Paketinslagning",fmt(p.wrap)+" på kvällen"],["Bybutiken",fmt(p.fresh)+" · kort ärende"],["Stadsdag",Number.isInteger(s.city)?fmt(s.city)+" · frivilligt":"Frivillig bonus"]]){const div=document.createElement("div"),head=document.createElement("strong");head.textContent=title;div.append(head,document.createTextNode(desc));sum.append(div)}
+}
+function changeYear(v){y=Math.max(min,Math.min(max,v));selected=24;persist();render()}
+$("prev").onclick=()=>changeYear(y-1);$("next").onclick=()=>changeYear(y+1);$("year").onchange=()=>changeYear(Number($("year").value));
+$("last").onchange=()=>{settings().last=Number($("last").value);persist();render()};
+$("reset").onclick=()=>{if(confirm("Återställ arbetsdag, stadsdag och småärenden för "+y+"?")){delete saved.years[y];persist();render()}};
+$("city").onchange=()=>{const s=settings();if($("city").checked)s.city=selected;else if(s.city===selected)delete s.city;persist();render()};
+$("noteForm").onsubmit=e=>{e.preventDefault();const s=settings();if(!s.notes||typeof s.notes!=="object")s.notes={};const value=$("note").value.trim();if(value)s.notes[selected]=value;else delete s.notes[selected];persist();render()};
+$("removeNote").onclick=()=>{delete settings().notes[selected];persist();render()};
+render();if(!storageOK)$("status").textContent="Lokal lagring fungerar inte här.";
+</script></body></html>
