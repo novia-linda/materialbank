@@ -5,6 +5,15 @@
 <title>Moodle Export Studio · Materialbanken</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183735;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:28px 5% 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:650;font-size:14px;border-bottom:1px solid #d5dad3;padding-bottom:18px}header span{background:#dcece3;padding:6px 13px;border-radius:22px;color:#245a47}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;margin:40px 0 10px}em{color:#166553;font-weight:400}p{margin:0 0 20px;color:#49615d}section,article,details{background:white;border:1px solid #dadfd8;border-radius:18px;padding:22px;margin-top:18px;min-width:0}#zone{background:#e8f1eb;border:2px dashed #88ada0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}#zone.active{background:#c9e6d6}#zone div{flex:1;min-width:170px}small{display:block;color:#48625b;margin-top:4px}svg{width:42px;color:#186552}button{border:none;background:#155947;color:white;padding:13px 20px;font:inherit;font-weight:650;cursor:pointer;border-radius:10px}button:hover{background:#0e4335}button:disabled{background:#eef0ec;color:#63716c;cursor:default}#check{display:block;margin:17px 0;font-size:14px}input{accent-color:#155947}#status{font-weight:600;overflow-wrap:anywhere}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article{display:flex;flex-direction:column}b{font-size:12px;letter-spacing:.1em;color:#196451}article:nth-child(2) b{color:#365797}article:last-child b{color:#94582d}article p{font-size:15px;flex:1}h2{font-size:24px;margin:12px 0}summary{cursor:pointer;font-weight:650}#preview{max-height:450px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:10px}#preview h2{border-top:1px solid #ddd;padding-top:16px}#preview h3{margin-bottom:6px}footer{margin-top:24px;font-size:14px;color:#516760}strong{overflow-wrap:anywhere}@media(max-width:720px){#cards{grid-template-columns:1fr;gap:0}article{margin-top:12px}#zone button{width:100%}main{padding-top:16px}}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;border:none;padding:0;margin:18px 0}
+#opts label{display:flex;align-items:start;gap:7px;font-size:15px}
+#opts input{flex-shrink:0;margin-top:5px}
+#package .row{margin:18px 0 10px}
+#package button{flex:1;min-width:min(100%,210px)}
+#package details{padding:14px;background:#f6f7f3}
+#paths,#notes,#progress,#warn{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:300px;overflow:auto}
+#notes:not(:empty),#warn{margin-top:12px;padding:12px;background:#fff2dc;border-radius:10px;color:#76421b}
+#progress{font-weight:bold;margin-bottom:8px}
 </style>
 <main>
 <header>Materialbanken　/　Kursverktyg <span>●　Bearbetas lokalt</span></header>
@@ -19,12 +28,35 @@
 <label id="check"><input type="checkbox" id="ok"> Jag har kontrollerat att jag får använda materialet i den avsedda miljön.</label>
 <div id="status" role="status">Välj en fil för att börja.</div>
 <details hidden id="review"><summary>Förhandsgranska kurstexten</summary><div id="preview" tabindex="0"></div></details>
-<div id="cards">
+<section id="package">
+<b>SHAREPOINT　/　KURSMAPP</b>
+<h2>Samla kursen i en mapp</h2>
+<p>Välj innehåll och granska fillistan. Båda alternativen ger samma kursmapp med ett Word-index och numrerade avsnitt.</p>
+<fieldset id="opts" disabled>
+<label><input id="lessons" type="checkbox" checked> Lektionsmaterial i Word</label>
+<label><input id="tasks" type="checkbox" checked> Uppgifter i Word</label>
+<label><input id="attachments" type="checkbox" checked> Originalfiler och bilagor</label>
+<label><input id="images" type="checkbox" checked> Bilder</label>
+<label><input id="links" type="checkbox" checked> Länklista i Word</label>
+<label><input id="hiddenItems" type="checkbox"> Även dolda moment</label>
+<label><input id="questions" type="checkbox"> Frågebank med svar, om tillgänglig</label>
+<label><input id="backup" type="checkbox"> Hela originalbackupen</label>
+</fieldset>
+<small>Valen gäller bara kursmappen. Bilagor väljs oberoende av Word-texterna. Länkar i löptext finns kvar även utan separat lista. Kontrollera alltid innehållet och vilka som har tillgång till målmappen.</small>
+<div id="warn" hidden>Endast för behöriga. Frågebanken kan innehålla facit och dolda frågor. Originalbackupen innehåller allt, även eventuella personuppgifter, oavsett övriga val.</div>
+<details id="inventory" hidden><summary id="summary"></summary><pre id="paths" tabindex="0"></pre></details>
+<div id="notes"></div>
+<div class="row"><button id="bundle" disabled>Hämta ZIP-paket</button><button id="folder" disabled>Spara i lokal mapp</button></div>
+<div id="progress" role="status"></div>
+<small id="hint">Packa upp ZIP-filen före uppladdning. Med Edge eller Chrome på dator kan du även välja en lokal mapp. Väljer du ett synkroniserat bibliotek kan OneDrive börja ladda upp direkt.</small>
+<details><summary>Vilka filer hämtas?</summary>Bilagor och eventuell originalbackup får tillsammans vara högst 500 MB per paket. Appen kopplar vanliga Moodle-resurser, mappar, sidor, böcker och uppgiftsbilagor till kursens avsnitt. Den hoppar över inlämnings- och betygsområden. Externa filer hämtas inte. Filnamn anpassas vid behov. Synlighetsfiltret följer Moodles markeringar för avsnitt och aktiviteter, inte individuella åtkomstvillkor. Material som du själv lagt in kan innehålla personuppgifter eller facit. Använd helst en backup utan användardata.</details>
+</section>
+<h2 style="margin-top:32px">Enskilda exporter</h2><small>Här används hela kursen, även dolda moment. Valen för kursmappen ovan gäller inte.</small><div id="cards">
 <article><b>HTML　/　KURSTEXT</b><h2>Läsbar kurs</h2><p>Öppna i webbläsaren och navigera mellan avsnitt, sidor och uppgifter via innehållsförteckningen.</p><button disabled id="html">Hämta HTML</button></article>
 <article><b>DOCX　/　KURSTEXT</b><h2>Word för SharePoint</h2><p>Redigera samma text i Word. Rubriknivåerna följer kursen, avsnitten och aktiviteterna.</p><button disabled id="word">Hämta Word</button></article>
 <article><b>HTML　/　ORIGINAL</b><h2>Transportfil</h2><p>Hela originalet i Base64 med SHA-256. Även eventuella personuppgifter följer med. Filen är okrypterad och cirka 33 % större.</p><button disabled id="raw">Hämta transportfil</button></article>
 </div>
-<footer><strong>Inget skickas till en server.</strong> Välj helst en säkerhetskopia utan användardata. Granska texten före delning, även dolda kursmoment kan finnas med.</footer>
+<footer><strong>Appen bearbetar filerna lokalt.</strong> Välj helst en säkerhetskopia utan användardata. Granska texten före delning, även dolda kursmoment kan finnas med.</footer>
 <details><summary>Vad kommer med i kurstexten?</summary><p>Kursbeskrivning, avsnitt, aktivitetsnamn, introduktioner, uppgiftsinstruktioner, sidtexter, bokkapitel och vanliga webblänkar när de finns i Moodles XML. Formatering förenklas. Specialmoduler kan ge enbart rubriker.</p><p>Bilagornas innehåll, bilder, frågebank, foruminlägg, inlämningar och betyg läses inte in i kurstexten. Använd transportfilen för att bevara allt. Copilot behöver kunna avkoda och packa upp den för att läsa kursen.</p>Använd en aktuell version av Edge eller Chrome. Stora arkiv kan kräva mycket minne.</details>
 </main>
 <script>
@@ -34,14 +66,23 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const fail=s=>{throw Error(s)}, limit='Arkivet är för stort för lokal läsning. Dela upp kursen i mindre säkerhetskopior.'
 const crcTable=Array.from({length:256},(_,c)=>{for(let i=0;i<8;i++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c})
 function crc(bytes){let c=-1;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (~c)>>>0}
-async function unpack(file){
+async function unpack(file, hashes=null){
  const map=new Map(), first=new Uint8Array(await file.slice(0,4).arrayBuffer())
  let total=0,count=0
  function wanted(path,n){
  if(++count>150000)fail(limit)
- const m=path.match(/(?:^|\/)(moodle_backup\.xml|course\/course\.xml|sections\/[^/]+\/section\.xml|activities\/([a-z0-9]+)_\d+\/([a-z0-9]+)\.xml)$/i)
- if(!m||m[2]&&m[2]!==m[3])return
- if(n>20000000||(total+=n)>64000000)fail(limit)
+ if(hashes){
+ const h=path.match(/(?:^|\/)files\/[a-f0-9]{2}\/([a-f0-9]{40})$/i)?.[1].toLowerCase()
+ if(!hashes.has(h))return
+ if(map.has(h)||hashes.get(h)!==n)fail('Dubbel eller felaktig fil i arkivet.')
+ return h
+ }
+ const m=path.match(/(?:^|\/)(files\.xml|questions\.xml|moodle_backup\.xml|course\/course\.xml|sections\/[^/]+\/section\.xml|activities\/([a-z0-9]+)_\d+\/([a-z0-9]+)\.xml)$/i)
+ if(m&&['files.xml','questions.xml'].includes(m[1])&&/(?:^|\/)(?:activities|sections|course)\//.test(path))return
+ if(!m||m[2]&&m[3]!=='module'&&m[2]!==m[3])return
+ if(m[1]==='questions.xml'){
+ if(n>20000000){map.largeBank=true;return}
+ }else if(n>20000000||(total+=n)>64000000)fail(limit)
  if(map.has(m[1]))fail('Flera kurser eller dubbletter i arkivet. Välj en enda backup.')
  return m[1]
  }
@@ -66,7 +107,7 @@ async function unpack(file){
  const data=new Uint8Array(n);let j=0
  for await(const part of stream){data.set(part,j);j+=part.length}
  if(j!==n||crc(data)!==v(16))fail('Skadad XML-fil i ZIP-arkivet.')
- map.set(key,decode(data))
+ map.set(key,hashes?data:decode(data))
  }
  p+=46+u(28)+u(30)+u(32)
  }
@@ -83,7 +124,7 @@ async function unpack(file){
  const n=Math.min(left,part.length-i)
  if(data&&pos<data.length)data.set(part.subarray(i,i+Math.min(n,data.length-pos)),pos)
  pos+=n;left-=n;i+=n
- if(!left){if(data)map.set(key,decode(data));pos=0;data=null}
+ if(!left){if(data)map.set(key,hashes?data:decode(data));pos=0;data=null}
  }else{
  const n=Math.min(512-pos,part.length-i)
  head.set(part.subarray(i,i+n),pos);pos+=n;i+=n
@@ -95,13 +136,14 @@ async function unpack(file){
  if(!Number.isSafeInteger(len)||len<0||head.reduce((a,b,k)=>a+(k>=148&&k<156?32:b),0)!==parseInt(field(148,8),8))fail('Ingen giltig TAR- eller Moodle-fil.')
  left=Math.ceil(len/512)*512
  key=wanted(field(0,100),len)
- if(key&&len)data=new Uint8Array(len)
+ if(key&&len)data=new Uint8Array(len);else if(key&&hashes)map.set(key,new Uint8Array())
  }
  }
  }
  }
  if(left||pos)fail('Ofullständigt TAR-arkiv.')
  }
+ if(hashes)return map
  if(!map.has('moodle_backup.xml')&&!map.has('course/course.xml'))fail('Hittade ingen Moodle-kurs i arkivet.')
  return map
 }
@@ -118,6 +160,7 @@ function plain(s){
 function course(map){
  const rows=[],parser=new DOMParser()
  function xml(k){
+ if(k==='questions.xml'&&map.largeBank)fail('Frågebanken överstiger 20 MB. Avmarkera frågebanken för att fortsätta.')
  const s=map.get(k)
  if(!s)return null
  if(/<!DOCTYPE/i.test(s))fail('XML med DTD stöds inte.')
@@ -130,39 +173,43 @@ function course(map){
  const meta=xml('moodle_backup.xml'),c=xml('course/course.xml')
  add(1,val(c,'fullname')||val(meta,'original_course_fullname')||'Moodle-kurs')
  add(0,plain(val(c,'summary')))
- const sections=[],acts=new Map()
+ const overview=rows.slice(),groups=[],sections=[],acts=new Map()
  for(const k of map.keys()){
  if(k.startsWith('sections/')){
  const x=xml(k),num=Number(val(x,'number'))
- sections.push({id:x.getAttribute('id'),num,title:val(x,'name')||(num?'Avsnitt '+num:'Allmänt'),summary:plain(val(x,'summary')),seq:val(x,'sequence').split(',').map(s=>s.trim())})
+ sections.push({hidden:val(x,'visible')==='0',id:x.getAttribute('id'),num,title:val(x,'name')||(num?'Avsnitt '+num:'Allmänt'),summary:plain(val(x,'summary')),seq:val(x,'sequence').split(',').map(s=>s.trim())})
  }
- if(k.startsWith('activities/')){
+ if(k.startsWith('activities/')&&!k.endsWith('/module.xml')){
  const x=xml(k),type=k.split('/')[2].slice(0,-4),a=x.localName==='activity'?x.firstElementChild:x
  const id=x.getAttribute('moduleid')||k.split('/')[1].split('_').pop()
  const blocks=[...new Set(['intro','activity','content','externalurl','instructions','instructauthors','instructreviewers'].map(f=>plain(val(a,':scope > '+f))).filter(Boolean))]
  if(type==='book')for(const ch of [...a.querySelectorAll('chapter')].sort((a,b)=>val(a,'pagenum')-val(b,'pagenum')))blocks.push([val(ch,'title'),plain(val(ch,'content'))].filter(Boolean).join('\n'))
- acts.set(id,{title:val(a,':scope > name')||type+' '+id,blocks,section:x.getAttribute('sectionid')})
+ const mod=xml(k.slice(0,k.lastIndexOf('/')+1)+'module.xml')
+ acts.set(id,{id,type,ctx:x.getAttribute('contextid'),hidden:val(mod,'visible')==='0'||val(mod,'visibleoncoursepage')==='0',title:val(a,':scope > name')||type+' '+id,blocks,section:x.getAttribute('sectionid')})
  }
  }
  for(const ref of meta?.querySelectorAll('contents > activities > activity')||[]){
  const id=val(ref,'moduleid')
- if(!acts.has(id))acts.set(id,{title:val(ref,'title')||'Aktivitet '+id,blocks:[],section:val(ref,'sectionid')})
+ if(!acts.has(id)){
+ const mod=xml(val(ref,'directory')+'/module.xml')
+ acts.set(id,{hidden:val(mod,'visible')==='0'||val(mod,'visibleoncoursepage')==='0',title:val(ref,'title')||'Aktivitet '+id,blocks:[],section:val(ref,'sectionid')})}
  }
  let missing=0
  function emit(id){
  const a=acts.get(id);if(!a)return
+ groups.at(-1).items.push(a)
  add(3,a.title)
  if(!a.blocks.length){missing++;add(0,'[Endast rubrik – se originalet i Moodle.]')}
  a.blocks.forEach(s=>add(0,s));acts.delete(id)
  }
  const n=acts.size
  for(const s of sections.sort((a,b)=>a.num-b.num)){
- add(2,s.title);add(0,s.summary);s.seq.forEach(emit)
+ groups.push({...s,items:[]});add(2,s.title);add(0,s.summary);s.seq.forEach(emit)
  for(const [id,a] of acts)if(s.id&&a.section===s.id)emit(id)
  }
- if(acts.size){add(2,'Övriga aktiviteter');[...acts.keys()].forEach(emit)}
+ if(acts.size){groups.push({title:'Övriga aktiviteter',items:[]});add(2,'Övriga aktiviteter');[...acts.keys()].forEach(emit)}
  if(rows.length===1)fail('Ingen kurstext hittades.')
- return {rows,info:sections.length+' avsnitt · '+n+' aktiviteter · '+missing+' med enbart rubrik'}
+ return {rows,groups,overview,xml,val,info:sections.length+' avsnitt · '+n+' aktiviteter · '+missing+' med enbart rubrik'}
 }
 function readable(rows){
  const nav=rows.map(([l,s],i)=>l===2?'<li><a href="#r'+i+'">'+esc(s)+'</a></li>':'').join('')
@@ -173,10 +220,11 @@ function zip(files){
  let offset=0,len=0
  function header(...nums){const a=[];for(let n of nums)if(Array.isArray(n))a.push(n[0],n[0]>>>8,n[0]>>>16,n[0]>>>24);else a.push(n,n>>>8);return Uint8Array.from(a)}
  for(const [key,value] of Object.entries(files)){
- const b=enc.encode(value),k=enc.encode(key),fields=[20,0,0,0,33,[crc(b)],[b.length],[b.length],k.length,0]
+ const b=typeof value==='string'?enc.encode(value):value,k=enc.encode(key),fields=[20,2048,0,0,33,[crc(b)],[b.length],[b.length],k.length,0]
  const h=header([0x04034b50],...fields),d=header([0x02014b50],20,...fields,0,0,0,[0],[offset])
  parts.push(h,k,b);dir.push(d,k);offset+=h.length+k.length+b.length;len+=d.length+k.length
  }
+ if(dir.length/2>=65535||offset+len>=4294967295)fail(limit)
  return new Blob([...parts,...dir,header([0x06054b50],0,0,dir.length/2,dir.length/2,[len],[offset],0)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
 }
 function docx(rows){
@@ -196,36 +244,226 @@ async function transport(f){
  const metadata=JSON.stringify({filename:f.name,bytes:bytes.length,sha256:hash,encoding:'base64'}).replace(/</g,'\\u003c')
  const parts=['<!doctype html><html lang="sv"><meta charset="utf-8"><title>Moodle-arkivtransport</title><h1>Moodle-arkivtransport</h1><p>Originalfil: '+esc(f.name)+'</p><p>Storlek: '+bytes.length+' byte</p><p>SHA-256: <code>'+hash+'</code></p><p>Avkoda Base64 och verifiera SHA-256 före arkivläsning. Arkivet kan innehålla känsliga uppgifter.</p><script type="application/json" id="archive-metadata">'+metadata+'<\/script><pre style="overflow-wrap:anywhere;white-space:pre-wrap" id="archive-base64">']
  for(let i=0;i<bytes.length;i+=24576)parts.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))))
+ if(dir.length/2>=65535||offset+len>=4294967295)fail(limit)
  return new Blob([...parts,'</pre></html>'],{type:'text/html;charset=utf-8'})
 }
 let file,result,busy=false
 $('demo').onclick=()=>{
  const sample=zip({
+ 'files.xml':'<files><file><contextid>32</contextid><component>mod_assign</component><filearea>introattachment</filearea><filename>Försäljning.csv</filename><filepath>/</filepath><filesize>25</filesize><contenthash>f45315df1136984ff281e95ac00e3c7f1857defd</contenthash></file></files>',
+ 'files/f4/f45315df1136984ff281e95ac00e3c7f1857defd':'Ort;Antal\nÅbo;12\nVasa;18',
+ 
  'moodle_backup.xml':'<moodle_backup/>',
  'course/course.xml':'<course><fullname>Exempelkurs – Företagsekonomi</fullname></course>',
  'sections/section_1/section.xml':'<section id="1"><number>1</number><name>Försäljning</name><sequence>12,8</sequence></section>',
- 'activities/assign_8/assign.xml':'<activity moduleid="8"><assign><name>Uppgift</name><intro>Skapa en pivottabell.</intro><activity>Jämför försäljningen i Åbo och Vasa.</activity></assign></activity>',
+ 'activities/assign_8/assign.xml':'<activity moduleid="8" contextid="32"><assign><name>Uppgift</name><intro>Skapa en pivottabell.</intro><activity>Jämför försäljningen i Åbo och Vasa.</activity></assign></activity>',
  'activities/page_12/page.xml':'<activity moduleid="12"><page><name>Teori</name><content><![CDATA[<p>En pivottabell sammanfattar data.</p>]]></content></page></activity>'
  })
  select(new File([sample],'Exempel.zip'))
 }
 const statusText=s=>$('status').textContent=s
+let plan
+const available=typeof window.showDirectoryPicker==='function'
+if(!available)$('hint').prepend('Mappval stöds inte här. Använd ZIP eller öppna sidan i Edge eller Chrome på dator. ')
+const opts=()=>Object.fromEntries([...$('opts').querySelectorAll('input')].map(e=>[e.id,e.checked]))
+function buttons(){
+ $('ok').disabled=busy; $('opts').disabled=busy||!result
+ $('bundle').disabled=busy||!plan||!$('ok').checked
+ $('folder').disabled=!available||$('bundle').disabled
+}
+function resetPackage(){
+ plan=null
+ for(const e of $('opts').querySelectorAll('input'))e.checked=e.defaultChecked
+ $('inventory').hidden=$('warn').hidden=true
+ for(const k of ['notes','progress','paths'])$(k).textContent=''
+}
+function clean(s,max=70){
+ let t=s.normalize('NFC').replace(/[\x00-\x1f\x7f"*:<>?\/\\|#%~\u202a-\u202e\u2066-\u2069]/g,'-').replace(/_vti_/ig,'-vti-').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'')
+ if(/^(con|prn|aux|nul|com\d|lpt\d|forms|desktop\.ini)(\.|$)/i.test(t))t='_'+t
+ const ext=t.match(/\.[a-z0-9]{1,12}$/i)?.[0]||''
+ if(t.length>max)t=t.slice(0,max-ext.length).replace(/[\ud800-\udbff]$/,'')+ext
+ return t.replace(/[ .]+$/g,'')||'Namnlös'
+}
+function build(r,o,source){
+ const {groups,overview,val,xml}=r,root=clean(overview[0][1],55)
+ const files=[],names=new Set(),folders=new Map(),notes=[],contexts=new Map(),sections=new Map(),links=new Set()
+ let omitted=0,skipped=0,total=0
+ function unique(path){
+ const dot=path.lastIndexOf('.'),i=dot>path.lastIndexOf('/')?dot:path.length
+ let p=path,n=1
+ while(names.has(p.toLowerCase()))p=path.slice(0,i)+' ('+(++n)+')'+path.slice(i)
+ names.add(p.toLowerCase());return p
+ }
+ function folder(parent,title){
+ const key=JSON.stringify([parent,title])
+ if(!folders.has(key))folders.set(key,unique(parent+clean(title,45))+'/')
+ return folders.get(key)
+ }
+ function add(path,entry){
+ if(path.length>235)path='Långa sökvägar/'+clean(path.split('/').pop())
+ files.push({path:unique(path),...entry})
+ }
+ const doc=(path,rows)=>add(path+'.docx',{rows})
+ const scan=rows=>{for(const [,s] of rows)for(const h of s.match(/https?:\/\/[^\s<>"']+/gi)||[])links.add(h.replace(/[.,;)]+$/,''))}
+ if(o.lessons){doc('01 Kursöversikt',overview);scan(overview)}
+ for(const [i,g] of groups.entries()){
+ const show=!g.hidden||o.hiddenItems
+ const base=show?folder('',String(i+1).padStart(2,'0')+' '+g.title):null
+ if(g.id)sections.set(g.id,base)
+ const lesson=[[1,g.title]],tasks=[[1,g.title+' – Uppgifter']]
+ if(g.summary)lesson.push([0,g.summary])
+ for(const a of g.items){
+ const visible=show&&(o.hiddenItems||!a.hidden)
+ if(a.ctx)contexts.set(a.ctx,visible?{base,a}:null)
+ if(!visible){omitted++;continue}
+ const target=['assign','workshop'].includes(a.type)?tasks:lesson
+ target.push([2,a.title],...(a.blocks.length?a.blocks:['[Endast rubrik – se originalet i Moodle.]']).map(s=>[0,s]))
+ }
+ if(!show)continue
+ if(o.lessons&&lesson.length>1){doc(base+'Lektionsmaterial',lesson);scan(lesson)}
+ if(o.tasks&&tasks.length>1){doc(base+'Uppgiftsinstruktioner',tasks);scan(tasks)}
+ if(o.links)scan([...lesson,...tasks])
+ }
+ if(omitted)notes.push(omitted+' dolda aktiviteter har utelämnats.')
+ if(o.links){
+ scan(overview)
+ if(links.size)doc('02 Externa länkar',[[1,'Externa länkar'],...[...links].map(s=>[0,s])])
+ else notes.push('Inga externa webblänkar hittades.')
+ }
+ if(o.attachments||o.images){
+ const manifest=r.manifest??=xml('files.xml')
+ if(!manifest)notes.push('Moodle-filregistret saknas. Inga bilagor kan hämtas.')
+ for(const f of manifest?.querySelectorAll('file')||[]){
+ const get=k=>val(f,k),name=get('filename')
+ if(!name||name==='.')continue
+ const comp=get('component'),area=get('filearea'),ctx=get('contextid')
+ const img=get('mimetype').startsWith('image/')||/\.(png|jpe?g|gif|webp|svg|bmp|tiff?|avif|heic)$/i.test(name)
+ if(img?!o.images:!o.attachments)continue
+ let base
+ if(comp==='course'&&['summary','overviewfiles'].includes(area))base=''
+ else if(comp==='course'&&area==='section')base=sections.get(get('itemid'))
+ else if(comp.startsWith('mod_')){
+ const ref=contexts.get(ctx)
+ if(ref&&comp==='mod_'+ref.a.type&&(area==='intro'||['mod_resource/content','mod_folder/content','mod_page/content','mod_book/chapter','mod_assign/introattachment','mod_assign/activity','mod_lesson/mediafile','mod_workshop/instructauthors','mod_workshop/instructreviewers'].includes(comp+'/'+area)))base=folder(ref.base,ref.a.title)
+ }
+ const hash=get('contenthash').toLowerCase(),size=Number(get('filesize'))
+ if(base==null||!/^[a-f0-9]{40}$/.test(hash)||!Number.isSafeInteger(size)||size<0||get('referencefileid')&&get('referencefileid')!=='0'){skipped++;continue}
+ base=folder(base,img?'Bilder':'Bilagor')
+ for(const part of get('filepath').split('/').filter(Boolean).slice(0,8))base=folder(base,part)
+ add(base+clean(name,90),{hash,size});total+=size
+ }
+ }
+ if(skipped)notes.push(skipped+' filposter utanför valda eller stödda områden har hoppats över, inklusive eventuella användarfiler.')
+ if(o.questions){
+ const bank=xml('questions.xml'),qrows=[[1,'Frågebank – lärarmaterial']]
+ for(const q of bank?.querySelectorAll('question')||[]){
+ qrows.push([2,val(q,'name')||'Fråga'],[0,plain(val(q,'questiontext'))])
+ for(const ans of q.querySelectorAll('answer'))qrows.push([0,'Svar ('+(val(ans,'fraction')||ans.getAttribute('fraction')||'okänd vikt')+'): '+plain(val(ans,'answertext')||val(ans,'text'))])
+ }
+ if(qrows.length>1){doc('Lärarmaterial/Frågebank',qrows);notes.push('Frågeexporten visar vanlig frågetext och svarsvikter. Specialformat och bilder kan saknas.')}
+ else notes.push('Ingen läsbar frågebank hittades.')
+ }
+ if(o.backup){add('Original/'+clean(source.name,100),{original:true});total+=source.size}
+ if(!files.length)fail('Inga filer matchar dina val.')
+ if(total>500000000||files.length>=65000)fail('Paketet överstiger 500 MB i bilagor och backup eller innehåller för många filer. Minska urvalet.')
+ const idx=[[1,overview[0][1]],[0,'Innehållsförteckning · '+source.name],[2,'Dokument och filer'],...files.map(e=>[0,e.path]),...notes.map(n=>[0,n])]
+ doc('00 Innehållsförteckning',idx)
+ files.unshift(files.pop())
+ return {files,root,notes}
+}
+function refresh(){
+ plan=null;$('progress').textContent=''
+ const o=opts()
+ $('warn').hidden=!(o.questions||o.backup)
+ try{
+ plan=build(result,o,file)
+ $('inventory').hidden=false
+ $('summary').textContent=plan.root+' · '+plan.files.length+' filer – visa fillista'
+ $('paths').textContent=plan.files.map(e=>e.path).join('\n')
+ $('notes').textContent=plan.notes.join('\n')
+ }catch(e){$('inventory').hidden=true;$('notes').textContent=e.message}
+ buttons()
+}
+$('opts').onchange=e=>{if(['backup','questions','hiddenItems'].includes(e.target.id)&&e.target.checked){$('ok').checked=false;ready()}refresh()}
+async function prepare(source,p){
+ const hashes=new Map(p.files.filter(e=>e.hash).map(e=>[e.hash,e.size]))
+ const bin=hashes.size?await unpack(source,hashes):new Map()
+ for(const [hash,bytes] of bin){
+ const digest=await crypto.subtle.digest('SHA-1',bytes)
+ if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)fail('En bilaga stämmer inte med Moodles filregister. Exporten avbröts.')
+ }
+ const missing=p.files.filter(e=>e.hash&&!bin.has(e.hash))
+ if(missing.length)fail('Saknas i backupen: '+missing.slice(0,3).map(e=>e.path).join(', ')+'. Avmarkera motsvarande filtyp eller välj en fullständig backup.')
+ const data=new Map()
+ for(const e of p.files)data.set(e.path,e.hash?bin.get(e.hash):e.original?source:docx(e.rows))
+ return data
+}
+async function writeFolder(parent,root,data,report){
+ const dirs=new Map(),existing=new Set()
+ for await(const name of parent.keys())existing.add(name.toLowerCase())
+ let name=root,n=1
+ while(existing.has(name.toLowerCase()))name=root+' ('+(++n)+')'
+ const dir=await parent.getDirectoryHandle(name,{create:true})
+ for await(const key of dir.keys())fail('Målmappen är inte tom.')
+ dirs.set('',dir)
+ let count=0
+ for(const [path,bytes] of data){
+ const parts=path.split('/'),filename=parts.pop()
+ let d=dir,prefix=''
+ for(const part of parts){
+ prefix+=part+'/'
+ if(!dirs.has(prefix))dirs.set(prefix,await d.getDirectoryHandle(part,{create:true}))
+ d=dirs.get(prefix)
+ }
+ report(name,++count,path)
+ try{await d.getFileHandle(filename);fail('Filen finns redan.')}catch(e){if(e.name!=='NotFoundError')throw e}
+ const handle=await d.getFileHandle(filename,{create:true})
+ const out=await handle.createWritable()
+ try{await out.write(bytes);await out.close()}catch(e){try{await out.abort()}catch{}throw e}
+ }
+ return name
+}
+async function savePackage(local){
+ if(busy||!plan||!$('ok').checked)return
+ busy=true;ready()
+ const show=s=>$('progress').textContent=s
+ let current=''
+ try{
+ const parent=local?await window.showDirectoryPicker({mode:'readwrite'}):null
+ show('Hämtar filer ur kurskopian och kontrollerar bilagorna…')
+ const data=await prepare(file,plan)
+ if(local){
+ const name=await writeFolder(parent,plan.root,data,(name,i,path)=>{current=name+'/'+path;show('Sparar '+i+' av '+data.size+' · '+current)})
+ show('Sparade '+data.size+' filer i '+parent.name+' / '+name+'.')
+ }else{
+ const entries=Object.create(null)
+ for(const [path,b] of data)entries[plan.root+'/'+path]=b instanceof Uint8Array?b:new Uint8Array(await b.arrayBuffer())
+ const a=document.createElement('a');a.download=plan.root+'.zip';a.href=URL.createObjectURL(zip(entries))
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ show('ZIP-paket skapat · '+data.size+' filer · '+a.download)
+ }
+ }catch(e){show(current?'Kunde inte spara '+current+'. Mappen kan vara ofullständig. '+e.message+' Prova ZIP.':e.name==='AbortError'?'Mappvalet avbröts.':e.name==='NotAllowedError'?'Skrivåtkomst saknas. Välj en annan mapp eller hämta ZIP.':'Exporten stoppades. '+e.message)}
+ finally{busy=false;ready()}
+}
+$('bundle').onclick=()=>savePackage(false)
+$('folder').onclick=()=>savePackage(true)
+
 function ready(){
  const off=busy||!file||!$('ok').checked
  $('raw').disabled=off||file.size>300000000
  $('html').disabled=$('word').disabled=off||!result
- $('pick').disabled=busy
+ $('pick').disabled=$('demo').disabled=busy;buttons()
 }
 async function select(f){
  if(!f||busy)return
- file=f;result=null;busy=true;$('ok').checked=false;ready()
- $('name').textContent=f.name;$('size').textContent=(f.size/1048576).toLocaleString('sv',{maximumFractionDigits:2})+' MB'
+ resetPackage();file=f;result=null;busy=true;$('ok').checked=false;ready()
+ $('name').textContent=f.name;$('size').textContent=f.size<10486?f.size+' byte':(f.size/1048576).toLocaleString('sv',{maximumFractionDigits:2})+' MB'
  $('review').hidden=true;$('review').open=false;$('preview').replaceChildren()
  statusText('Läser kursens struktur…')
  try{
  result=course(await unpack(f))
  for(const [l,s] of result.rows){const e=document.createElement(l?'h'+l:'p');e.textContent=s;$('preview').append(e)}
- $('review').hidden=false;statusText(result.info)
+ $('review').hidden=false;statusText(result.info);refresh()
  }catch(e){statusText('Kunde inte läsa kurstexten. '+e.message)}
  finally{if(f.size>300000000)$('status').append(' Transportfilen är begränsad till 300 MB original.');busy=false;ready()}
 }
