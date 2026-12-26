@@ -1,0 +1,347 @@
+<!doctype html><html lang="sv"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Peppi Import Studio · Materialbanken</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183735;font:16px/1.5 system-ui}main{max-width:1180px;padding:26px 4%;margin:auto}header,.row,.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,.row{justify-content:space-between}header{font-weight:650;font-size:14px;border-bottom:1px solid #d5dad3;padding-bottom:18px}header span,.tag{background:#dcece3;padding:6px 12px;border-radius:22px;color:#245a47;font-size:13px}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;margin:36px 0 10px}em{color:#166553;font-weight:400}p{margin:0 0 18px;color:#49615d}section,details,dialog{background:white;border:1px solid #dadfd8;border-radius:18px;padding:22px;margin-top:18px;min-width:0}#zone{background:#e8f1eb;border:2px dashed #88ada0;padding:28px}#zone.active{background:#c9e6d6}small{display:block;color:#48625b;margin-top:4px}svg{width:44px;color:#186552}button{border:1px solid #155947;background:#155947;color:white;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer;border-radius:10px}button:hover{background:#0e4335}button.secondary{color:#155947;background:white;border-color:#aec6b9}button.secondary:hover{background:#eef6f1}button:disabled{opacity:.5;cursor:default}input,select,textarea{accent-color:#155947;color:inherit;background:white;font:inherit;max-width:100%;padding:8px 10px;border:1px solid #b5c8bf;border-radius:8px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle}h2{font-size:25px;margin:0 0 10px}h3{margin:8px 0}summary{cursor:pointer;font-weight:650}footer,#status{margin-top:20px;font-size:14px;color:#516760}#status{font-weight:650}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}#stats div{padding:10px 14px;background:white;border-radius:12px;font-size:13px}#stats b{font: bold 26px Georgia;display:block}#q{flex:1;min-width:160px}.scroller{overflow:auto;max-height:62vh;margin-top:12px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left}th,td{padding:10px 7px;border-bottom:1px solid #e6ebe7}th{position:sticky;top:0;background:#f2f5ee;z-index:1}tr:has(:checked){background:#f1f8f2}td button{font-size:14px;padding:6px 10px}td small{font-size:13px}.warn{background:#fff0d6;color:#89491e}.tag{display:inline-block}#actions{margin-top:14px}dialog{margin:auto;color:inherit;width:min(670px,96%);max-height:94vh}dialog::backdrop{background:#132f2ea1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.grid label{font-size:14px;font-weight:600}.grid input,.grid select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#export{background:#183735;color:white}#export small{color:#d4e4dd}#export button{background:#e6c47b;color:#183735}#export input{color:#183735}#notice{color:#a53620}#filterinfo{margin:14px 0}button.link{padding:4px;border:none;background:none;color:#155947;text-decoration:underline}#zone div:nth-child(2){flex:1;min-width:160px}#topTools{margin:16px 0}#topTools button{font-size:14px}#output{overflow-wrap:anywhere}#notice,#status{overflow-wrap:anywhere}
+@media(max-width:720px){main{padding:16px 3%}section,#zone,dialog{padding:14px}.grid{grid-template-columns:1fr}#zone button{width:100%}table,tbody,td,tr{display:block}thead{display:none}tr{padding:12px 0;border-bottom:1px solid #d3ded7;display:grid;grid-template-columns:36px 1fr auto}td{border:0;padding:4px;overflow-wrap:anywhere}td:first-child{grid-row:1/5}td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5){grid-column:2}td:last-child{grid-column:3;grid-row:1}.scroller{max-height:65vh}.tools button{font-size:14px}}
+</style>
+<main><header>Materialbanken　/　AI-LAB <span>●　Bearbetas lokalt</span></header>
+<h1>Peppi <em>Import Studio</em></h1>
+<p>Samla förverkliganden, kontrollera kurskopplingar och skapa ett granskningspaket för SharePoint.</p>
+<section class="row" id="zone"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="4"/><path d="M5 17h38M5 29h38M18 17v25M31 17v25"/></svg>
+<div><h2>Dra hit dina Peppi-filer</h2><small>Välj en eller flera ursprungliga .xls-filer med finska kolumnrubriker.</small></div>
+<button id="pick">Välj Excel-filer</button><input id="xls" type="file" accept=".xls" multiple hidden></section>
+<div class="tools" id="topTools"><button class="secondary" id="open">Öppna arbetskopia</button><input id="work" type="file" accept=".json" hidden><button class="secondary" id="register">Läs in AI-LAB-register</button><input id="reg" type="file" accept=".json" hidden><button class="link" id="demo">Prova med fiktiva data</button></div>
+<small id="registry">Valfritt register · Utan register skapas förslag för manuell kontroll.</small><button class="link" hidden id="removeReg">Koppla bort registret</button>
+<div id="status" role="status"></div><div role="alert" id="notice"></div>
+<div id="studio" hidden>
+<div id="stats"></div>
+<section><div class="row"><h2>Granska förverkliganden</h2><button class="secondary" id="save">Spara arbetskopia</button></div>
+<p>Öppna en rad med Redigera. Kortnamn och kursfamilj gäller alla rader med samma kurskod. Urvalet gäller enskilda förverkliganden.</p>
+<div class="tools"><input type="search" id="q" placeholder="Sök på kurs, kod eller grupp" aria-label="Sök"><select id="year" aria-label="Startår"></select><select id="state" aria-label="Visa urval"><option>Alla rader</option><option>Valda</option><option>Omarkerade</option><option>Överlapp</option><option>Namnträff</option><option>Konflikt</option><option>Delansvar</option><option>Ny kurs</option><option>Ny omgång</option><option>Avvikelse</option><option>Känd</option></select></div>
+<div class="row" id="actions"><strong id="counter"></strong><div class="tools"><button id="all" class="link">Välj visade</button><button id="none" class="link">Avmarkera visade</button></div></div>
+<div class="scroller"><table><thead><tr><th>Val</th><th>Kurs och kod</th><th>Period</th><th>Grupper</th><th>Kontroll</th><th>Granska</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>Inga träffar. Ändra sökning eller filter.</p></div>
+<small>Namnträff betyder att flera koder har liknande eller samma namn. Jämför dem manuellt. Ingen automatisk sammanslagning görs.</small></section>
+<section id="export"><h2>Skapa granskningspaket</h2><div class="row"><label>Peppi-instans <input id="instance" placeholder="Värdnamn utan https://" autocomplete="off"></label><button id="download" disabled>Hämta ZIP</button></div><p></p><strong id="output" role="status"></strong>
+<small>Alla markerade rader ingår, även utanför filtret. Paketet innehåller förslag, index, kontrollsummor och granskningsrapport. Ingenting skrivs till SharePoint av appen.</small></section>
+<button id="reset" class="link">Rensa arbetsytan</button></div>
+<details><summary>Så fungerar importen och integriteten</summary>
+<p>Välj samtliga Excel-filer samtidigt. Ett nytt filval ersätter nuvarande underlag. Samma förverkligandekod ger en rad med spårning till varje källa. Vid olika värden väljer du vilken källrad som ska gälla. Termin är ett ändringsbart förslag från startmånaden, med höst från augusti.</p>
+<p>Appen behåller två namnkolumner, kurskod, förverkligandekod, start, slut, grupper och studiepoäng. Övriga kolumner följer inte med. Kontrollera fritext och gruppuppgifter före delning. Skriv inte in personuppgifter.</p>
+<p>Arbetskopian innehåller samtliga inlästa kursrader och dina val. Öppna den lokalt nästa gång och läs in aktuell registerkopia igen. Inget lagras automatiskt i webbläsaren. Nedladdade filer kan synkas av datorn om de sparas i en synkroniserad mapp.</p>
+<p>Registerformat AI-LAB 0.1. Kontrollera att registerkopian avser samma Peppi-instans. Jämförelsen gäller omgångskod, känd kurskod, namn, tillgängliga datum, poäng och grupper. Saknade träffar är förslag och behöver bekräftas i AI-LAB.</p></details>
+<footer>Peppi Import Studio 1.0　·　AI-LAB 0.1　·　<a href="../moodle-export/">Moodle Export Studio</a></footer>
+</main><dialog id="dialog"><form id="edit"><div id="body"></div><div class="row"><button type="button" class="secondary" id="cancel">Avbryt</button><button>Spara ändringar</button></div></form></dialog>
+<script>
+'use strict';
+const check=(condition,message='Filen är skadad eller har ett format som inte stöds.')=>{if(!condition)throw Error(message)}
+const encoder=new TextEncoder(),utf=s=>encoder.encode(s),json=o=>JSON.stringify(o,null,2)+'\n'
+async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const cols=['Nimi (fi)','Nimi (en)','Opintojakson tunnus','Tunnus','Tot. alkaa','Tot. loppuu','Ryhmät','Laajuus']
+const fields=['nameFi','nameEn','courseCode','implementationCode','start','end','groups','credits']
+const read=b=>new DataView(b.buffer,b.byteOffset,b.byteLength)
+function workbook(b){
+ const v=read(b),u=i=>v.getUint32(i,true),size=2**v.getUint16(30,true)
+ check(b.length>=512&&u(0)===0xe011cfd0&&u(4)===0xe11ab1a1&&[512,4096].includes(size),'Använd den ursprungliga Excel-filen (.xls) från Peppi.')
+ const sector=n=>{check(n>=0&&(n+2)*size<=b.length);return b.subarray((n+1)*size,(n+2)*size)}
+ const ints=a=>{const d=read(a);return Array.from({length:a.length/4},(_,i)=>d.getUint32(i*4,true))}
+ const ids=ints(b.subarray(76,512)),fat=[]
+ let id=u(68);check(u(72)<100)
+ for(let i=0;i<u(72);i++){const more=ints(sector(id));id=more.pop();ids.push(...more)}
+ check(u(44)<=ids.length&&u(44)*size<=b.length/4)
+ for(const n of ids.slice(0,u(44)))fat.push(...ints(sector(n)))
+ function chain(start,len,table=fat,get=sector){
+ const chunks=[],seen=new Set();let count=0
+ for(let n=start;n!==0xfffffffe&&count<len;n=table[n]){
+ check(n<table.length&&!seen.has(n));seen.add(n)
+ const a=get(n);check(a.length>0);chunks.push(a);count+=a.length;check(count<=b.length)
+ }
+ check(count>=len||len===Infinity)
+ const out=new Uint8Array(count);let p=0;for(const c of chunks){out.set(c,p);p+=c.length}
+ return out.subarray(0,len)
+ }
+ const dir=chain(u(48),Infinity),d=read(dir),entry=i=>[d.getUint32(i+116,true),d.getUint32(i+120,true)]
+ for(let i=0;i+128<=dir.length;i+=128){
+ const l=d.getUint16(i+64,true)
+ if(dir[i+66]!==2||l>64||l<2)continue
+ if(!/^(Workbook|Book)$/i.test(new TextDecoder('utf-16le').decode(dir.subarray(i,i+l-2))))continue
+ const [start,len]=entry(i)
+ if(len>=u(56))return chain(start,len)
+ const mini=chain(...entry(0)),mf=ints(chain(u(60),u(64)*size))
+ return chain(start,len,mf,n=>mini.subarray(n*64,n*64+64))
+ }
+ throw Error('Hittade ingen Excel-arbetsbok.')
+}
+function strings(parts){
+ let j=0,p=8
+ const byte=()=>{if(p===parts[j].length){j++;p=0;check(j<parts.length)}return parts[j][p++]}
+ const word=()=>byte()+256*byte(),count=read(parts[0]).getUint32(4,true),out=[]
+ check(count<=250000)
+ for(let i=0;i<count;i++){
+ const n=word(),f=byte(),runs=f&8?word():0,extra=f&4?word()+65536*word():0
+ let wide=f&1,s=''
+ for(let k=0;k<n;k++){
+ if(p===parts[j].length)wide=byte()&1
+ s+=String.fromCharCode(wide?word():byte())
+ }
+ check(extra<16000000);for(let k=0;k<4*runs+extra;k++)byte()
+ out.push(s)
+ }
+ return out
+}
+function parse(b){
+ const a=workbook(b),v=read(a),u=i=>v.getUint16(i,true)
+ let sst=[],sheets=0,active=false
+ const rows=new Map()
+ for(let p=0;p+4<=a.length;){
+ const t=u(p),l=u(p+2);p+=4;check(p+l<=a.length)
+ if(t===0x2f)throw Error('Lösenordsskyddade filer stöds inte.')
+ if(t===0x809){active=u(p+2)===16;if(active)sheets++}
+ if(t===10)active=false
+ if(t===252){
+ const parts=[a.subarray(p,p+l)];p+=l
+ while(p+4<=a.length&&u(p)===60){const n=u(p+2);p+=4;check(p+n<=a.length);parts.push(a.subarray(p,p+n));p+=n}
+ sst=strings(parts);continue
+ }
+ if(active&&t===253){
+ const row=u(p),col=u(p+2),val=sst[v.getUint32(p+6,true)]
+ check(row<20000&&col<256&&typeof val==='string')
+ if(!rows.has(row))rows.set(row,[])
+ rows.get(row)[col]=val
+ }
+ if(active&&[6,515,638,189,516].includes(t))throw Error('Ändrade celltyper. Välj en oförändrad export direkt från Peppi.')
+ p+=l
+ }
+ check(sheets===1&&rows.has(0),'Välj en Peppi-export med ett arbetsblad.')
+ const head=rows.get(0).map(x=>x.trim()),ix=cols.map(h=>{check(head.includes(h)&&head.indexOf(h)===head.lastIndexOf(h),'Kontrollera kolumnen '+h);return head.indexOf(h)})
+ const out=[]
+ for(const [i,row] of rows)if(i){
+ const raw=Object.fromEntries(ix.map((c,k)=>[fields[k],row[c]??'']))
+ if(Object.values(raw).some(x=>x.trim())){check(raw.courseCode.trim()&&raw.implementationCode.trim(),'Kod saknas på rad '+(i+1));out.push({row:i+1,raw})}
+ }
+ check(out.length,'Inga förverkliganden hittades.');return out
+}
+function date(s){
+ const m=s.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/)
+ if(!m)return null
+ const iso=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')
+ return Number.isFinite(Date.parse(iso))&&new Date(iso).toISOString().slice(0,10)===iso?iso:null
+}
+const unique=a=>[...new Set(a)],cmp=(a,b)=>a<b?-1:a>b?1:0
+function collect(sources){
+ const all=new Map()
+ for(const f of sources)for(const {raw,row} of f.rows){
+ const code=raw.implementationCode.trim()
+ if(!all.has(code))all.set(code,{code,variants:[],chosen:0,selected:false,partial:false,term:'',note:'',target:''})
+ const item=all.get(code)
+ let v=item.variants.find(x=>json(x.raw)===json(raw))
+ if(!v){v={raw,refs:[]};item.variants.push(v);if(item.variants.length>1)item.chosen=-1}
+ v.refs.push({sha256:f.hash,sheet:1,row})
+ }
+ return [...all.values()].sort((a,b)=>cmp(a.code,b.code))
+}
+function data(r){
+ const x=r.variants[Math.max(r.chosen,0)].raw,start=date(x.start),end=date(x.end),n=Number(x.credits.replace(',','.'))
+ return {courseCode:x.courseCode.trim(),implementationCode:r.code,name:x.nameFi.trim()||x.nameEn.trim(),startDate:start,endDate:end,term:start?(start.slice(5,7)<'08'?'VT ':'HT ')+start.slice(0,4):'',credits:x.credits.trim()&&isFinite(n)?n:null,groupLabels:unique(x.groups.split(/[,;]/).map(v=>v.trim()).filter(Boolean))}
+}
+function defaultLabel(x){
+ const words=x.name.match(/[\p{L}\d]+/gu)||[]
+ return (words.length>1?words.filter(w=>!['and','och','i','of','in'].includes(w.toLowerCase())).map(w=>w[0]).join(''):x.name.slice(0,4)).slice(0,10).toUpperCase()
+}
+function registry(o){
+ const good=x=>typeof x==='string'&&x.trim()===x&&x.length>0
+ check(o.schemaVersion==='0.1'&&good(o.registryRevision)&&Number.isFinite(Date.parse(o.generatedAt))&&Array.isArray(o.courses)&&Array.isArray(o.courseRuns),'Registret ska följa AI-LAB 0.1 med revision och datum.')
+ const courses=new Map(),runs=new Map()
+ for(const c of o.courses){check(good(c.courseId)&&good(c.name)&&!courses.has(c.courseId),'Ogiltigt eller dubbelt CourseID.');courses.set(c.courseId,{courseId:c.courseId,name:c.name,peppiCourseCode:c.peppiCourseCode||null})}
+ for(const r of o.courseRuns){check(good(r.courseRunId)&&courses.has(r.courseId)&&!runs.has(r.courseRunId),'Ogiltigt CourseRunID eller saknad kurs.');runs.set(r.courseRunId,{courseRunId:r.courseRunId,courseId:r.courseId,term:r.term,peppiImplementationCode:r.peppiImplementationCode,startDate:r.startDate,endDate:r.endDate,credits:r.credits})}
+ for(const g of o.groups||[])check(runs.has(g.courseRunId),'Grupp utan giltig omgång.')
+ return {courses,runs,revision:o.registryRevision,generatedAt:o.generatedAt,groups:o.groups||[]}
+}
+function assess(r,m,reg){
+ const x=data(r),a=m.get(x.courseCode)
+ const result=(status,reason,prior=null)=>({status,reason,prior})
+ if(r.chosen<0)return result('Konflikt','Välj källrad i detaljvyn.')
+ if(!x.name||!x.startDate||!x.endDate||x.startDate>x.endDate||x.credits===null)return result('Konflikt','Kontrollera namn, datum och studiepoäng i Peppi.')
+ if(!reg)return result('Granska','Ingen registerkopia. Kontrollera identiteten före registrering.')
+ if(a.target&&!reg.courses.has(a.target))return result('Konflikt','Tidigare vald kurs saknas i registret.')
+ const matches=[...reg.runs.values()].filter(t=>t.peppiImplementationCode===r.code)
+ const cc=[...reg.courses.values()].filter(t=>t.peppiCourseCode===x.courseCode)
+ if(matches.length>1||cc.length>1)return result('Konflikt','Flera registerträffar. Kontrollera källkopplingarna.')
+ const run=matches[0],course=run?reg.courses.get(run.courseId):cc[0]
+ if(course&&a.target&&a.target!==course.courseId)return result('Konflikt','Vald kurs avviker från registret.')
+ if(run&&((cc.length&&cc[0].courseId!==run.courseId)||(course.peppiCourseCode&&course.peppiCourseCode!==x.courseCode)))return result('Konflikt','Kurskoderna motsäger varandra.')
+ if(!run)return result(course||a.target?'Ny omgång':'Ny kurs',course?'Känd kurskod, kontrollera namn och omgång.':a.target?'Manuellt föreslagen koppling.':'Ingen kodträff. Kontrollera namnbyten.',course||null)
+ const prev={...run,name:course.name,groupLabels:reg.groups.filter(g=>g.courseRunId===run.courseRunId&&g.groupKind==='cohort').map(g=>g.groupCode)}
+ const changes=['name','startDate','endDate','credits'].filter(k=>prev[k]!=null&&String(prev[k])!==String(x[k]))
+ if(json([...prev.groupLabels].sort())!==json([...x.groupLabels].sort()))changes.push('groupLabels')
+ return result(changes.length?'Avvikelse':'Känd',changes.length?'Kontrollera '+changes.join(', '):'Samma omgångskod. Endast tillgängliga fält jämförda.',prev)
+}
+const crcTable=Array.from({length:256},(_,c)=>{for(let i=0;i<8;i++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c})
+function crc(bytes){let c=-1;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (~c)>>>0}
+function zip(files){
+ const parts=[],dir=[]
+ let offset=0,len=0
+ function header(...nums){const a=[];for(let n of nums)if(Array.isArray(n))a.push(n[0],n[0]>>>8,n[0]>>>16,n[0]>>>24);else a.push(n,n>>>8);return Uint8Array.from(a)}
+ for(const [key,value] of Object.entries(files)){
+ const b=typeof value==='string'?utf(value):value,k=utf(key),fields=[20,2048,0,0,33,[crc(b)],[b.length],[b.length],k.length,0]
+ const h=header([0x04034b50],...fields),d=header([0x02014b50],20,...fields,0,0,0,[0],[offset])
+ parts.push(h,k,b);dir.push(d,k);offset+=h.length+k.length+b.length;len+=d.length+k.length
+ }
+ if(dir.length/2>=65535||offset+len>=4294967295)check(false,'För stort paket.')
+ return new Blob([...parts,...dir,header([0x06054b50],0,0,dir.length/2,dir.length/2,[len],[offset],0)],{type:'application/zip'})
+}
+function defaults(list){
+ const map=new Map()
+ for(const r of list)for(const v of r.variants){
+ const x=data({...r,variants:[v],chosen:0})
+ if(!map.has(x.courseCode))map.set(x.courseCode,{short:defaultLabel(x),family:'',pack:'',target:'',relation:'review',comment:''})
+ }
+ return map
+}
+function proposal(r,m,reg){
+ const x=data(r),a=m.get(x.courseCode),test=assess(r,m,reg)
+ check(test.status!=='Konflikt','Lös konflikter före export.')
+ const courseId=test.prior?.courseId||(reg?a.target:null)||null
+ return {sourceRows:r.variants.flatMap((v,i)=>v.refs.map(ref=>({...ref,chosen:i===r.chosen,values:v.raw}))),prior:test.prior,action:test.status,reason:test.reason,courseId,courseRunId:test.prior?.courseRunId||null,proposed:{...x,term:r.term||x.term,shortName:a.short,family:a.family,package:a.pack,relation:a.relation,courseNote:a.comment,partialTeaching:r.partial,note:r.note},requiresApproval:true}
+}
+async function bundle(rows,m,reg,instance){
+ check(rows.length&&instance.trim(),'Välj rader och ange Peppi-instansen.')
+ const items=rows.map(r=>proposal(r,m,reg)).sort((a,b)=>cmp(a.proposed.implementationCode,b.proposed.implementationCode))
+ const selection=items.map(x=>x.proposed.implementationCode)
+ const exportId=crypto.randomUUID(),exportedAt=new Date().toISOString()
+ const manifest={schemaVersion:'0.1',toolVersion:'1.0',exportId,exportedAt,registryRevision:reg?.revision||null,scope:{kind:'registry'},source:{type:'peppi',instance:instance.trim(),objectKind:'implementation',externalId:null,sourceAt:null,url:null,files:unique(items.flatMap(x=>x.sourceRows.map(y=>y.sha256))).sort()},exportProfile:'peppi-review-v1',selection,selectionHash:await sha(utf(json(selection))),contentHash:await sha(utf(json(items.map(x=>[x.courseId,x.courseRunId,x.proposed])))),files:[],exclusions:['Endast valda förverkliganden och åtta källfält ingår. Personkolumner har utelämnats.'],warnings:['Förslag för manuell granskning. Bekräfta termin, namn, källkopplingar och grupper. Tomma värden innebär ingen radering.']}
+ if(!reg)manifest.warnings.push('Ingen registerkopia. Kontrollera alla nycklar i AI-LAB.')
+ const files={'index.md':'# Peppi · Underlag för granskning\n\n'+items.length+' förverkliganden. Ingen registrering eller ändring har utförts.\n\n[Förslag](peppi-proposals.json) · [Granskning](review.md)\n\nExport '+exportId+' · '+exportedAt+'\n','peppi-proposals.json':json({schemaVersion:'0.1',exportId,items}),'review.md':'# Granskning\n\n'+manifest.warnings.join('\n\n')+'\n\n'+items.map(({proposed:p,action})=>'    '+[p.implementationCode,p.shortName,p.name,p.term,action,p.partialTeaching?'Delansvar':''].join(' · ').replace(/[\r\n]/g,' ')).join('\n')}
+ for(const [path,s] of Object.entries(files)){const b=utf(s);manifest.files.push({path,originalName:null,role:path.split('.')[0],bytes:b.length,sha256:await sha(b),sourceObjectId:null})}
+ files['manifest.json']=json(manifest)
+ return {manifest,blob:zip(Object.fromEntries(Object.entries(files).map(([k,v])=>[exportId+'/'+k,v])))}
+}
+function draft(sources,list,map,instance){
+ return {format:'peppi-work-1',instance,sources,courses:[...map],edits:list.map(r=>({code:r.code,selected:r.selected,partial:r.partial,chosen:r.chosen,note:r.note,term:r.term||''}))}
+}
+function restore(o){
+ check(o.format==='peppi-work-1'&&Array.isArray(o.sources)&&o.sources.length&&typeof o.instance==='string','Ogiltig arbetskopia.')
+ const sources=o.sources.map(f=>{check(/^[a-f0-9]{64}$/.test(f.hash)&&Array.isArray(f.rows));return {hash:f.hash,rows:f.rows.map(({row,raw})=>{check(Number.isInteger(row)&&fields.every(k=>typeof raw[k]==='string')&&raw.courseCode.trim()&&raw.implementationCode.trim());return {row,raw:Object.fromEntries(fields.map(k=>[k,raw[k]]))}})}})
+ const list=collect(sources),map=defaults(list),edits=new Map(o.edits.map(e=>[e.code,e]))
+ for(const [k,v] of o.courses){check(map.has(k)&&Object.keys(map.get(k)).every(key=>typeof v[key]==='string'));for(const name of Object.keys(map.get(k)))map.get(k)[name]=v[name]}
+ for(const r of list){const e=edits.get(r.code);check(e&&Number.isInteger(e.chosen)&&e.chosen>=-1&&e.chosen<r.variants.length&&typeof e.note==='string'&&typeof e.term==='string');Object.assign(r,{selected:e.selected===true,partial:e.partial===true,note:e.note,chosen:e.chosen,term:e.term})}
+ return {sources,list,map}
+}
+const $=id=>document.getElementById(id)
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const opt=(v,s=v,selected=false)=>'<option value="'+e(v)+'" '+(selected?'selected':'')+'>'+e(s)+'</option>'
+let sources=[],list=[],map=new Map(),reg=null,visible=[],busy=false,dirty=false,editing,aliases
+function save(name,blob){
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function replaceOK(){return !dirty||confirm('Osparade ändringar försvinner. Vill du ersätta arbetsytan?')}
+function set(o,instance=''){
+ sources=o.sources;list=o.list;map=o.map;dirty=false
+ $('instance').value=instance;$('studio').hidden=!list.length;$('q').value='';$('state').selectedIndex=0
+ $('year').innerHTML=opt('','Alla startår')+unique(list.map(r=>data(r).startDate?.slice(0,4)).filter(Boolean)).sort().reverse().map(x=>opt(x)).join('')
+ $('status').textContent=list.length?'Underlaget är inläst. '+(sources[0]?.demo?'Fiktiva uppgifter. ':'')+'Kontrollera förslagen före export.':''
+ render()
+}
+function counter(){
+ const sel=list.filter(r=>r.selected),bad=sel.filter(r=>assess(r,map,reg).status==='Konflikt').length
+ $('counter').textContent=visible.length+' visas · '+sel.length+' valda totalt'
+ $('download').disabled=busy||!sel.length||bad>0
+ $('output').textContent=bad?bad+' valda rader med konflikt. Kontrollera dem först.':sel.length+' förverkliganden valda'
+}
+const fold=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+function render(){
+ $('registry').textContent=reg?'Register '+reg.revision+' · '+reg.generatedAt+' · '+reg.courses.size+' kurser. Kontrollera att instansen är rätt.':'Valfritt register · Utan register skapas förslag för manuell kontroll.'
+ $('removeReg').hidden=!reg
+ const total=sources.reduce((s,f)=>s+f.rows.length,0)
+ $('stats').innerHTML=[[sources.length,'Filer'],[total,'Källrader'],[list.length,'Förverkliganden'],[map.size,'Kurskoder'],[total-list.length,'Överlapp'],[list.filter(r=>assess(r,map,reg).status==='Konflikt').length,'Konflikter']].map(([n,s])=>'<div><b>'+n+'</b>'+s+'</div>').join('')
+ const q=$('q').value.trim().toLowerCase(),state=$('state').value,year=$('year').value
+ const all=list.map((r,i)=>({r,i,x:data(r),test:assess(r,map,reg)}))
+ aliases=new Map()
+ for(const {x} of all){const k=fold(x.name);if(!aliases.has(k))aliases.set(k,new Set());aliases.get(k).add(x.courseCode)}
+ visible=all.filter(({r,x,test})=>{
+ const a=map.get(x.courseCode)
+ const status={'Alla rader':true,'Valda':r.selected,'Omarkerade':!r.selected,'Överlapp':r.variants.length>1||r.variants[0].refs.length>1,'Namnträff':aliases.get(fold(x.name)).size>1,'Delansvar':r.partial}
+ return (!year||x.startDate?.startsWith(year))&&(status[state]||test.status===state)&&[x.name,x.courseCode,r.code,x.groupLabels.join(' '),a.family,a.short,a.pack,r.variants[Math.max(r.chosen,0)].raw.nameEn].join(' ').toLowerCase().includes(q)
+ }).sort((a,b)=>cmp(b.x.startDate||'',a.x.startDate||''))
+ $('rows').innerHTML=visible.map(({r,i,x,test})=>{
+ const a=map.get(x.courseCode),n=r.variants.reduce((z,v)=>z+v.refs.length,0)
+ return '<tr><td><input type="checkbox" aria-label="Välj '+e(r.code)+'" data-i="'+i+'" '+(r.selected?'checked':'')+'></td><td><strong>'+e(a.short)+' · '+e(x.name)+'</strong><small>'+e(r.code)+' · '+e(x.credits)+' sp'+(r.partial?' · Delansvar':'')+'</small></td><td>'+e(r.term||x.term)+'<small>'+e(x.startDate)+' – '+e(x.endDate)+'</small></td><td>'+e(x.groupLabels.join(', ')||'—')+'</td><td><span class="tag '+(['Konflikt','Avvikelse'].includes(test.status)?'warn':'')+'">'+test.status+'</span><small>'+(n>1?n+' källrader ':'')+(aliases.get(fold(x.name)).size>1?'Namnträff':'')+'</small></td><td><button class="secondary" data-edit="'+i+'">Redigera</button></td></tr>'
+ }).join('')
+ $('empty').hidden=visible.length>0;counter()
+}
+function edit(i,chosen=list[i].chosen){
+ const r=list[i],x=data({...r,chosen}),a=map.get(x.courseCode),t=assess({...r,chosen},map,reg)
+ editing={i,course:x.courseCode}
+ const field=(id,label,v)=>'<label>'+label+'<input maxlength="160" id="'+id+'" value="'+e(v)+'"></label>'
+ const others=[...aliases.get(fold(x.name))||[]].filter(c=>c!==x.courseCode)
+ const rel=[['review','Ej bedömt'],['separate','Självständig kurs'],['rename','Namnbyte'],['newcode','Ändrad kod'],['successor','Ersättningskurs']]
+ $('body').innerHTML='<h2>'+e(r.code)+'</h2><p>'+e(t.reason)+'</p>'+
+ (r.variants.length>1?'<label>Olika källvärden. Välj ett alternativ<select required id="variant">'+opt('','Välj källrad',chosen<0)+r.variants.map((v,j)=>opt(j,'Alternativ '+(j+1)+' · rad '+v.refs[0].row,j===chosen)).join('')+'</select></label>':'')+
+ '<details '+(r.variants.length>1?'open':'')+'><summary>Källvärden och registerjämförelse</summary><pre>'+e(json({peppi:r.variants,register:t.prior}))+'</pre></details><h3>'+e(x.name)+'</h3><small>Gemensamt för '+e(x.courseCode)+'. '+(others.length?'Jämför namnträffar '+e(others.join(', ')):'')+'</small><div class="grid">'+field('short','Kortnamn',a.short)+field('family','Kursfamilj',a.family)+field('pack','Kurspaket',a.pack)+'<label>Relation<select id="relation">'+rel.map(([k,v])=>opt(k,v,k===a.relation)).join('')+'</select></label><label>Föreslagen registerkurs<select id="target">'+opt('','Använd kodmatchning')+(reg?[...reg.courses.values()].map(c=>opt(c.courseId,c.courseId+' · '+c.name,a.target===c.courseId)).join(''):'')+(a.target&&!reg?.courses.has(a.target)?opt(a.target,a.target+' · ej verifierad',true):'')+'</select></label>'+field('comment','Kursnotering / tidigare kod',a.comment)+'</div><h3>Det här förverkligandet</h3><div class="grid">'+field('term','Termin',r.term||x.term)+'<label><input style="display:inline;width:auto" type="checkbox" id="partial" '+(r.partial?'checked':'')+'> Jag undervisade en del</label></div><label>Anteckning utan personuppgifter<textarea id="note" maxlength="800">'+e(r.note)+'</textarea></label><p></p>'
+ if($('variant'))$('variant').onchange=ev=>edit(i,ev.target.value===''?-1:Number(ev.target.value))
+ if(!$('dialog').open)$('dialog').showModal()
+}
+$('edit').onsubmit=ev=>{
+ ev.preventDefault();const r=list[editing.i],a=map.get(editing.course)
+ if($('variant'))r.chosen=Number($('variant').value)
+ for(const k of ['short','family','pack','target','relation','comment'])a[k]=$(k).value.trim()
+ r.term=$('term').value.trim();r.partial=$('partial').checked;r.note=$('note').value.trim();dirty=true
+ $('dialog').close();render()
+}
+$('cancel').onclick=()=>$('dialog').close()
+$('rows').onclick=ev=>{if(ev.target.hasAttribute('data-edit'))edit(Number(ev.target.dataset.edit))}
+$('rows').onchange=ev=>{list[ev.target.dataset.i].selected=ev.target.checked;dirty=true;if(['Valda','Omarkerade'].includes($('state').value))render();else counter()}
+for(const k of ['q','year','state'])$(k).oninput=render
+for(const k of ['all','none'])$(k).onclick=()=>{for(const {r} of visible)r.selected=k==='all';dirty=true;render()}
+$('instance').oninput=()=>{dirty=true;counter()}
+async function task(fn){
+ if(busy)return
+ busy=true;$('notice').textContent='';$('studio').inert=true;$('topTools').inert=true;$('pick').disabled=true
+ try{await fn()}catch(err){$('notice').textContent=err.message;$('notice').scrollIntoView({block:'center'});$('status').textContent='Åtgärden avbröts.'}
+ finally{busy=false;$('studio').inert=false;$('topTools').inert=false;$('pick').disabled=false;$('download').disabled=!list.some(r=>r.selected)||list.some(r=>r.selected&&assess(r,map,reg).status==='Konflikt')}
+}
+async function loadFiles(files){
+ if(!files.length||!replaceOK())return
+ check(files.reduce((a,f)=>a+f.size,0)<=32000000,'Välj högst 32 MB åt gången.')
+ const next=[]
+ for(const f of files){
+ $('status').textContent='Läser '+f.name+'…'
+ const b=new Uint8Array(await f.arrayBuffer())
+ try{next.push({hash:await sha(b),rows:parse(b)})}catch(err){throw Error(f.name+' · '+err.message)}
+ }
+ const l=collect(next);set({sources:next,list:l,map:defaults(l)})
+}
+for(const [btn,id] of [['pick','xls'],['open','work'],['register','reg']]){
+ $(btn).onclick=()=>$(id).click()
+ $(id).onchange=ev=>{
+ const files=[...ev.target.files];ev.target.value='';if(!files.length)return
+ task(async()=>{
+ if(id==='xls')return loadFiles(files)
+ check(files[0].size<40000000,'För stor JSON-fil.')
+ const o=JSON.parse(await files[0].text())
+ if(id==='reg'){reg=registry(o);render();return}
+ if(replaceOK())set(restore(o),o.instance)
+ })
+ }
+}
+$('removeReg').onclick=()=>{reg=null;render()}
+for(const k of ['dragover','dragleave','drop'])$('zone').addEventListener(k,ev=>{ev.preventDefault();$('zone').classList.toggle('active',k==='dragover');if(k==='drop'){const files=[...ev.dataTransfer.files];task(()=>loadFiles(files))}})
+$('save').onclick=()=>{save('Peppi-arbetskopia.json',new Blob([json(draft(sources,list,map,$('instance').value))],{type:'application/json'}));dirty=false}
+$('reset').onclick=()=>{if(replaceOK()){reg=null;set({sources:[],list:[],map:new Map()});$('notice').textContent=''}}
+$('demo').onclick=()=>task(async()=>{
+ if(!replaceOK())return
+ const raw={nameFi:'Exempelkurs i odling',nameEn:'Sample course',courseCode:'DEMO01',implementationCode:'DEMO01-1',start:'1.2.2030',end:'1.4.2030',credits:'3',groups:'Test A, Test B'}
+ const rows=[raw,{...raw,implementationCode:'DEMO01-2',start:'1.2.2031',end:'1.4.2031'},raw].map((raw,i)=>({row:i+2,raw}))
+ const f={demo:true,rows,hash:await sha(utf(json(rows)))},l=collect([f])
+ reg=null;set({sources:[f],list:l,map:defaults(l)},'demo.invalid')
+})
+$('download').onclick=()=>task(async()=>{
+ const instance=$('instance').value.trim().toLowerCase()
+ check(/^[a-z0-9.-]+\.[a-z]{2,}$/.test(instance),'Ange Peppis värdnamn utan https:// eller sökväg.')
+ const rows=list.filter(r=>r.selected)
+ const {manifest,blob}=await bundle(rows,map,reg,instance)
+ save('Peppi-'+manifest.exportId+'.zip',blob)
+ $('output').textContent='Skapat paket · '+rows.length+' förverkliganden · '+manifest.exportId
+})
+</script></html>
