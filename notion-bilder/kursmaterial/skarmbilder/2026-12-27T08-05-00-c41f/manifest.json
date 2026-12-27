@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-27T08:05:04.157Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f",
+  "images": [
+    {
+      "name": "grevinnan",
+      "description": "",
+      "filename": "01-grevinnan.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png",
+      "width": 1024,
+      "height": 1536
+    }
+  ]
+}

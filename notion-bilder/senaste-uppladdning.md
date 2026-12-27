@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-03 15:15:12
+Skapad: 2026-12-27 10:05:04
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f
 
 ## Bilder
 
-### figma-ai-credits
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png`
-- Storlek: 558 x 481 px
-- Beskrivning: figma-ai-credits
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png
-- Markdown: `![figma-ai-credits](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-03T13-15-10-7094/01-figma-ai-credits.png" alt="figma-ai-credits">`
+### grevinnan
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png`
+- Storlek: 1024 x 1536 px
+- Beskrivning: grevinnan
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png
+- Markdown: `![grevinnan](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-27T08-05-00-c41f/01-grevinnan.png" alt="grevinnan">`
 
 ## Prompt till ChatGPT
 
