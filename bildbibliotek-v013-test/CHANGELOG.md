@@ -1,5 +1,12 @@
 # Ändringslogg
 
+## v0.13a · 2026-12-27 · testfix
+
+- Verklig iPhone-publicering av en bild, logg och manifest bekräftades i GitHub.
+- Rättat felaktig variabel i framgångsmeddelandet. Skiljer bekräftad publicering från efterföljande exportfel.
+- Regressionstest kontrollerar även framgångsmeddelandet och fel efter bekräftad commit.
+- Ny cacheversion för testappen. Produktionsversionen v0.12 är oförändrad.
+
 ## v0.13 · 2026-12-27 · utvecklingsversion (ej publicerad)
 
 - AI-LAB Delivery Format 1.0 och bildmanifest -04.

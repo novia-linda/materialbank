@@ -1084,7 +1084,7 @@ async function copyDelivery(format){
  try{await navigator.clipboard.writeText(content);fallback.hidden=true;notify('Exporttexten kopierades.');}
  catch(e){fallback.hidden=false;fallback.value=content;fallback.focus();fallback.select();notify('Kopiera den markerade texten manuellt.');}
 }
-async function publish(){if(state.busy)return;if(!state.images.length){alert('L\u00e4gg till minst en bild.');return;}const token=$('token').value.trim();if(!token){alert('En begr\u00e4nsad GitHub-token beh\u00f6vs f\u00f6r publicering. Du kan alltid spara bilden lokalt utan token.');return;}if(!isConnected){alert('Anslut först till GitHub med knappen ovan.');return;}if(!$('publicOk').checked){alert('Kontrollera och bekr\u00e4fta att bilderna kan publiceras offentligt.');return;}let info;try{info=repoInfo();}catch(e){alert(e.message);return;}state.busy=true;$('publish').disabled=true;notify('F\u00f6rbereder bilder...');const git='https://api.github.com/repos/'+info.owner+'/'+info.repo;const createdAt=new Date().toISOString();const folder='notion-bilder/'+slugPath($('project').value)+'/'+nowStamp();const publicationInput={repository:info.owner+'/'+info.repo,branch:info.branch,batch:folder,project:$('project').value.trim(),course:$('deliveryCourse').value,run:$('deliveryRun').value,createdAt,privacyConfirmed:$('publicOk').checked};resetDelivery();let entries=[];
+async function publish(){if(state.busy)return;if(!state.images.length){alert('L\u00e4gg till minst en bild.');return;}const token=$('token').value.trim();if(!token){alert('En begr\u00e4nsad GitHub-token beh\u00f6vs f\u00f6r publicering. Du kan alltid spara bilden lokalt utan token.');return;}if(!isConnected){alert('Anslut först till GitHub med knappen ovan.');return;}if(!$('publicOk').checked){alert('Kontrollera och bekr\u00e4fta att bilderna kan publiceras offentligt.');return;}let info;try{info=repoInfo();}catch(e){alert(e.message);return;}state.busy=true;$('publish').disabled=true;notify('F\u00f6rbereder bilder...');const git='https://api.github.com/repos/'+info.owner+'/'+info.repo;const createdAt=new Date().toISOString();const folder='notion-bilder/'+slugPath($('project').value)+'/'+nowStamp();const publicationInput={repository:info.owner+'/'+info.repo,branch:info.branch,batch:folder,project:$('project').value.trim(),course:$('deliveryCourse').value,run:$('deliveryRun').value,createdAt,privacyConfirmed:$('publicOk').checked};resetDelivery();let entries=[];let confirmedCommit=null;
  try{
   const finalFiles=[];for(let i=0;i<state.images.length;i++){const it=state.images[i];const x=await exportOne(it);if(x.blob.size>9000000)throw Error(it.name+' \u00e4r \u00f6ver 9 MB. V\u00e4lj JPEG eller mindre bild.');let filename=String(i+1).padStart(2,'0')+'-'+normalize(it.name)+'.'+x.extension;finalFiles.push({it:{name:it.name,alt:it.alt,...(it.series?{series:clone(it.series)}:{})},...x,filename,path:folder+'/'+filename});}
   const manifestObj=BildDelivery.build({...publicationInput,files:finalFiles});
@@ -1097,12 +1097,13 @@ async function publish(){if(state.busy)return;if(!state.images.length){alert('L\
   if(!/^[a-f0-9]{40}$/i.test(commit.sha||''))throw Error('GitHub returnerade ingen giltig commit-SHA.');
   const updated=await githubCall(git,'/git/refs/heads/'+info.branch,token,'PATCH',{sha:commit.sha,force:false});
   if(updated?.object?.sha!==commit.sha)throw Error('GitHub bekräftade inte att grenen pekar på publiceringscommitten.');
+  confirmedCommit=commit.sha;
   state.baseDelivery=manifestObj;state.published=BildDelivery.withPublication(manifestObj,commit.sha);
   state.lastLog=BildDelivery.log(state.published);$('logPreview').textContent=state.lastLog;
   exportIds.forEach(id=>$(id).disabled=false);
   $('deliverySummary').textContent=manifestObj.images.length+' bilder · '+manifestObj.series.length+' bildserier · AI-LAB 1.0 · manifest -04';
- $('netStatus').textContent='Simulerad publicering';notify('Klart! '+manifest.length+' bild(er) och en logg har lagts i en gemensam commit.');
- }catch(e){notify('Ingen bekr\u00e4ftad publicering: '+e.message,true);}finally{state.busy=false;$('publish').disabled=false;}
+ $('netStatus').textContent='Simulerad publicering';notify('Simulerat! '+manifestObj.images.length+' bild(er) och en logg har lagts i en gemensam commit.');
+ }catch(e){notify(confirmedCommit?'Publicerat på GitHub (commit '+confirmedCommit+'), men efterföljande export eller visning misslyckades. Publicera inte igen: '+e.message:'Ingen bekr\u00e4ftad publicering: '+e.message,true);}finally{state.busy=false;$('publish').disabled=false;}
 }
 function init(){setupTheme();renderList();buildPalettes();renderLayers();initializeShortcutEditor();initPreviewControls();initSeriesEditor();
  $('showZoomSource').addEventListener('change',e=>{state.zoomGuidesVisible=e.target.checked;render();});
