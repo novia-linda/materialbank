@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "GitHub Bildbibliotek – v0.13 testversion",
+  "short_name": "Bildbibliotek TEST",
+  "description": "Skärmbildsredigering med två designlägen, flyttbart zoomkällområde, lager och GitHub-publicering",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f1",
+  "theme_color": "#456f67",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
