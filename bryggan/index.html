@@ -10,6 +10,9 @@
 @media(max-width:760px){header{height:78px;gap:16px}header .pill{margin-left:auto;font-size:13px;padding:8px 15px}.menu{display:block}.menu svg{width:26px;height:26px}nav{display:none;position:absolute;inset:78px 0 auto;background:#163e40;padding:24px 6%;font-size:17px;align-items:start;flex-direction:column;z-index:2}nav.open{display:flex}.logo{gap:7px}.intro{padding:110px 0 86px}.hero>img{object-position:65% center}.hero:after{background:linear-gradient(#071e28ad,#09242b59 22%,#09242ba8 65%,#08253199)}h1{font-size:clamp(51px,12.6vw,75px);margin:18px 0 22px}.tag{font-size:10px;letter-spacing:2px}.intro p{max-width:360px}.note{left:6%;font-size:11px}footer .wrap{align-items:start;flex-direction:column}.section{padding:46px 0}.grid{margin-top:25px}dialog .inside{padding:48px 23px 26px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.photo img{aspect-ratio:1.6}.card h3{font-size:31px;margin:16px 0 7px}.card p{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.people{padding:0 0 clamp(46px,6vw,96px)}.people h2{font-size:clamp(34px,3.2vw,52px)}.people img{display:block;width:100%;aspect-ratio:1;border-radius:15px;object-fit:cover}.people h3{margin:18px 0 6px;font-size:34px}.people strong{display:block;color:#894525;font-size:15px;font-weight:600}.people p{font-size:16px;margin-top:10px}.people small{display:block;margin-top:28px;color:#466060;font-size:13px}.about .split{padding-bottom:clamp(40px,5vw,70px)}.people .grid{margin-top:26px}
+@media(min-width:951px){.people strong{min-height:3.2em}}
+@media(min-width:1320px){.people strong{min-height:0}}
 </style></head>
 <body id="start">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sun" viewBox="0 0 54 46"><path d="M1 29q6-4 13 0t13 0 13 0 13 0M5 36q5-3 10 0t12 0 12 0 10 0M14 42q6 4 13 0t13 0M13 24a14 14 0 0 1 28 0M27 1v5M15 4l2 4M6 13l4 2M39 4l-2 4M48 13l-4 2M2 23h5m40 0h5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
@@ -25,8 +28,17 @@
 <section class="wrap section" id="upplev"><div class="tag">Hos oss</div><h2>Upplev Bryggan</h2><div class="grid" id="cards"></div></section>
 <section class="about" id="om"><div class="section wrap split"><div><div class="tag">Om oss</div><h2>Det gula huset<br>vid bryggan</h2></div><div>
 <p>Vi är Sofia och Daniel. I ett renoverat hus vid vattnet strax utanför Vasa har vi samlat det vi själva tycker om att göra tillsammans. Här kan en arbetsdag börja med kaffe på terrassen och sluta med lera mellan fingrarna.</p>
-<p>Sofia håller ihop verksamheten och Daniel ansvarar för caféet och maten. Emma hjälper till med bokningar och William berättar om vad som händer i huset.</p>
-<button class="pill" data-id="present">Presentkort och gåvor</button></div></div></section>
+<p>Funderar du på en personaldag eller en fest? Här kan du se vem av oss som hjälper dig med vad.</p>
+<button class="pill" data-id="present">Presentkort och gåvor</button></div></div>
+<section class="people wrap" id="team" aria-labelledby="teamtitle">
+<h2 id="teamtitle">Vi som jobbar på Bryggan</h2>
+<div class="grid">
+<article><img src="sofia.webp" loading="lazy" alt="Porträtt av Sofia" width="500" height="500" style="height:auto"><h3>Sofia</h3><strong>Delägare och verksamhetsansvarig</strong><p>Sofia planerar säsongens program och ser till att alla delar av huset fungerar tillsammans. Hon tar hand om särskilda önskemål och beslutar om undantag.</p></article>
+<article><img src="daniel.webp" loading="lazy" alt="Porträtt av Daniel" width="500" height="500" style="height:auto"><h3>Daniel</h3><strong>Delägare och caféansvarig</strong><p>Daniel ansvarar för caféet, serveringen och vår catering. Han hjälper dig att sätta ihop en meny för allt från en kaffepaus på mötet till en examensfest.</p></article>
+<article><img src="emma.webp" loading="lazy" alt="Porträtt av Emma" width="500" height="500" style="height:auto"><h3>Emma</h3><strong>Kundservice och bokningar</strong><p>Emma svarar på frågor om priser, aktiviteter och hur många som får plats. Hon kontrollerar kalendern och bekräftar din bokning.</p></article>
+<article><img src="william.webp" loading="lazy" alt="Porträtt av William" width="500" height="500" style="height:auto"><h3>William</h3><strong>Marknadsföring och kommunikation</strong><p>William fotograferar livet på Bryggan och skriver våra nyhetsbrev. Det är också han som berättar om nya kurser och kvällar i våra sociala medier.</p></article>
+</div><small>Personerna är fiktiva och porträtten är AI-genererade.</small>
+</section></section>
 <section class="wrap section split" id="fragor"><div><div class="tag">Bra att veta</div><h2>Vanliga frågor</h2></div>
 <div><details><summary>Vad kostar en mötesdag med lunch?</summary><p>Ett mötesrum för en heldag kostar 250 €. Lunch kostar 16 € per person. För tio personer blir det totalt 410 €. Kaffe och smörgås kan läggas till för 8 € per person.</p></details>
 <details><summary>Kan vi ordna en egen fest?</summary><p>Ja, vi tar emot förfrågningar om födelsedagar, examensfester och mindre familjefester. Datum, antal gäster och önskemål om mat behövs för ett prisförslag.</p></details>
