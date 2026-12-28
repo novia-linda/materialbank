@@ -13,12 +13,15 @@
 .people{padding:0 0 clamp(46px,6vw,96px)}.people h2{font-size:clamp(34px,3.2vw,52px)}.people img{display:block;width:100%;aspect-ratio:1;border-radius:15px;object-fit:cover}.people h3{margin:18px 0 6px;font-size:34px}.people strong{display:block;color:#894525;font-size:15px;font-weight:600}.people p{font-size:16px;margin-top:10px}.people small{display:block;margin-top:28px;color:#466060;font-size:13px}.about .split{padding-bottom:clamp(40px,5vw,70px)}.people .grid{margin-top:26px}
 @media(min-width:951px){.people strong{min-height:3.2em}}
 @media(min-width:1320px){.people strong{min-height:0}}
+
+#presenter{border-bottom:1px solid #b5c5bf}.gift .photo{position:relative}.gift img{aspect-ratio:1}.gift .cost{position:absolute;bottom:13px;right:13px;padding:5px 15px;background:#fff7e6;color:#173b3d;border-radius:22px;font-weight:650}.gift h3{margin-top:16px}.gift .link{font-size:14px}.giftintro{margin-top:20px;max-width:640px;color:#466060}#giftpic{width:100%;display:block;max-height:44vh;object-fit:contain;background:#f2ecde}#giftpic[hidden]{display:none}#giftpic:not([hidden])+.inside{padding-top:23px}.close{z-index:1}.giftbar{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:35px}.giftbar a{text-decoration:underline;text-underline-offset:4px}.giftbar button{background:#173f40;color:white}.giftbar button:hover{background:#326462}
+@media(min-width:761px) and (max-width:1050px){nav{gap:16px;font-size:14px}header .pill{padding:9px 14px}}
 </style></head>
 <body id="start">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sun" viewBox="0 0 54 46"><path d="M1 29q6-4 13 0t13 0 13 0 13 0M5 36q5-3 10 0t12 0 12 0 10 0M14 42q6 4 13 0t13 0M13 24a14 14 0 0 1 28 0M27 1v5M15 4l2 4M6 13l4 2M39 4l-2 4M48 13l-4 2M2 23h5m40 0h5"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
 <main><div class="hero"><img src="havet.webp" alt="Gult trähus med terrass och brygga vid vattnet i kvällsljus" fetchpriority="high">
 <div class="wrap"><header><a class="logo" href="#start"><svg aria-hidden="true"><use href="#sun"/></svg>Bryggan</a>
-<nav id="nav" aria-label="Huvudmeny"><a href="#upplev">Upplevelser</a><a href="#om">Om oss</a><a href="#fragor">Vanliga frågor</a></nav>
+<nav id="nav" aria-label="Huvudmeny"><a href="#upplev">Upplevelser</a><a href="#om">Om oss</a><a href="#presenter">Presenter</a><a href="#fragor">Vanliga frågor</a></nav>
 <button class="pill" data-id="alla">Prislista</button><button class="menu" aria-label="Meny" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></header>
 <div class="intro"><div class="tag">Vasa · Österbotten</div>
 <h1>Vi möts<br><em>vid havet.</em></h1>
@@ -29,7 +32,7 @@
 <section class="about" id="om"><div class="section wrap split"><div><div class="tag">Om oss</div><h2>Det gula huset<br>vid bryggan</h2></div><div>
 <p>Vi är Sofia och Daniel. I ett renoverat hus vid vattnet strax utanför Vasa har vi samlat det vi själva tycker om att göra tillsammans. Här kan en arbetsdag börja med kaffe på terrassen och sluta med lera mellan fingrarna.</p>
 <p>Funderar du på en personaldag eller en fest? Här kan du se vem av oss som hjälper dig med vad.</p>
-<button class="pill" data-id="present">Presentkort och gåvor</button></div></div>
+<a class="pill" href="#presenter">Presentkort och gåvor</a></div></div>
 <section class="people wrap" id="team" aria-labelledby="teamtitle">
 <h2 id="teamtitle">Vi som jobbar på Bryggan</h2>
 <div class="grid">
@@ -39,27 +42,36 @@
 <article><img src="william.webp" loading="lazy" alt="Porträtt av William" width="500" height="500" style="height:auto"><h3>William</h3><strong>Marknadsföring och kommunikation</strong><p>William fotograferar livet på Bryggan och skriver våra nyhetsbrev. Det är också han som berättar om nya kurser och kvällar i våra sociala medier.</p></article>
 </div><small>Personerna är fiktiva och porträtten är AI-genererade.</small>
 </section></section>
+<section class="wrap section" id="presenter">
+<div class="tag">Presenter från Bryggan</div><h2>En bit av skärgården</h2>
+<p class="giftintro">I varje presentförpackning finns vårt eget kaffe. Välj mellan en liten fikagåva och en hel låda att dela på runt kaffebordet.</p>
+<div class="grid"><button class="card gift" data-id="5"><span class="photo"><img alt="Presentförpackningen Fikastund med Bryggans kaffe" loading="lazy" src="gava0.webp"><span class="cost">19 €</span></span><h3>Fikastund</h3><p>Bryggans kaffe och en chokladkaka.</p><span class="link">Visa större bild <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<button class="card gift" data-id="6"><span class="photo"><img alt="Presentförpackningen Havtorn med Bryggans kaffe" loading="lazy" src="gava1.webp"><span class="cost">25 €</span></span><h3>Havtorn</h3><p>Bryggans kaffe, havtornssylt och havrekakor.</p><span class="link">Visa större bild <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<button class="card gift" data-id="7"><span class="photo"><img alt="Presentförpackningen Hjortron med Bryggans kaffe" loading="lazy" src="gava2.webp"><span class="cost">32 €</span></span><h3>Hjortron</h3><p>Bryggans kaffe, hjortronsylt, choklad och havrekakor.</p><span class="link">Visa större bild <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+<button class="card gift" data-id="8"><span class="photo"><img alt="Presentförpackningen Skärgårdslyx med Bryggans kaffe" loading="lazy" src="gava3.webp"><span class="cost">39 €</span></span><h3>Skärgårdslyx</h3><p>Bryggans kaffe, havtornssylt, hjortronsylt, choklad, havrekakor och gräddkola.</p><span class="link">Visa större bild <svg aria-hidden="true"><use href="#arrow"/></svg></span></button></div>
+<div class="giftbar"><button class="pill" data-id="present">Presentkort och priser</button><span>Presentkort finns på 25, 50 och 100 €.</span></div></section>
 <section class="wrap section split" id="fragor"><div><div class="tag">Bra att veta</div><h2>Vanliga frågor</h2></div>
 <div><details><summary>Vad kostar en mötesdag med lunch?</summary><p>Ett mötesrum för en heldag kostar 250 €. Lunch kostar 16 € per person. För tio personer blir det totalt 410 €. Kaffe och smörgås kan läggas till för 8 € per person.</p></details>
 <details><summary>Kan vi ordna en egen fest?</summary><p>Ja, vi tar emot förfrågningar om födelsedagar, examensfester och mindre familjefester. Datum, antal gäster och önskemål om mat behövs för ett prisförslag.</p></details>
-<details><summary>Finns det presentkort?</summary><p>Ja, välj mellan 25 €, 50 € och 100 €. Vi har även presentförpackningar med lokala produkter för 39 €.</p></details>
+<details><summary>Finns det presentkort?</summary><p>Ja, välj mellan 25 €, 50 € och 100 €. Vi har också <a href="#presenter" style="text-decoration:underline">fyra presentförpackningar</a> för 19, 25, 32 och 39 €.</p></details>
 <details><summary>Hur vet jag om ett datum är ledigt?</summary><p>Emma behöver kontrollera kalendern och bekräfta bokningen. Prislistan visar inga lediga tider. Bryggan är ett fiktivt övningsföretag och tar inte emot verkliga bokningar.</p></details>
 <details><summary>Kan jag besöka Bryggan på riktigt?</summary><p>Bryggan är ett övningsföretag skapat för kursen AI som medarbetare vid Yrkeshögskolan Novia. Företaget, personerna och priserna är påhittade. Bilderna är AI-genererade.</p></details></div></section></main>
 <footer><div class="wrap"><a class="logo" href="#start"><svg aria-hidden="true"><use href="#sun"/></svg>Bryggan</a><p>Fiktivt övningsföretag för kursen AI som medarbetare vid Yrkeshögskolan Novia. Inga verkliga köp eller bokningar.</p><a href="#start">Till toppen ↑</a></div></footer>
-<dialog aria-labelledby="heading"><button class="close" aria-label="Stäng">×</button><div class="inside"><h2 id="heading"></h2><p id="desc"></p><dl id="prices"></dl><small>Fiktiva kundpriser för undervisning. Inga bokningar görs här.</small><button class="pill" id="next"></button></div></dialog>
+<dialog aria-labelledby="heading"><button class="close" aria-label="Stäng">×</button><img hidden id="giftpic" alt=""><div class="inside"><h2 id="heading"></h2><p id="desc"></p><dl id="prices"></dl><small>Fiktiva kundpriser för undervisning. Inga bokningar görs här.</small><button class="pill" id="next"></button></div></dialog>
 <script>
 const data=[
 ['Möten vid havet','Samla kollegerna för en halvdag eller en hel dag med utsikt över vattnet.','För planeringsdagar, föreningsmöten och mindre konferenser. Kombinera mötesrummet med lunch eller en kreativ aktivitet.',[['Mötesrum, halvdag','150 €'],['Mötesrum, heldag','250 €']]],
 ['Café och mat','Ta en kaffepaus, stanna på lunch eller planera maten till nästa fest.','Daniel ordnar också catering och matlagningskvällar. Priset för en privat tillställning beror på sällskapets storlek och önskemål.',[['Kaffe och smörgås','8 €/person'],['Lunch','16 €/person']]],
 ['Keramikkväll','Forma något eget i lera tillsammans med vänner eller arbetskamrater.','Prova hur leran tar form under händerna. För grupper behöver Emma kontrollera datum och antal platser.',[['Keramikkväll','65 €/person']]],
 ['Blomsterbindning','Välj färger, kombinera former och bind en egen bukett.','En kreativ stund för kompisgänget eller som avslutning på en personaldag. Emma kontrollerar plats för gruppen.',[['Blomsterbindningskurs','55 €/person']]],
-['Presentkort och gåvor','','Ge bort en upplevelse eller en presentförpackning med lokala produkter.',[['Presentförpackning','39 €'],['Presentkort','25, 50 eller 100 €']]]];
+['Presentkort och gåvor','','Ge bort en upplevelse eller en presentförpackning med lokala produkter.',[['Presentkort','25, 50 eller 100 €']]],... [["Fikastund","","Bryggans kaffe och en chokladkaka.",[["Presentförpackning · Fikastund","19 €"]]],["Havtorn","","Bryggans kaffe, havtornssylt och havrekakor.",[["Presentförpackning · Havtorn","25 €"]]],["Hjortron","","Bryggans kaffe, hjortronsylt, choklad och havrekakor.",[["Presentförpackning · Hjortron","32 €"]]],["Skärgårdslyx","","Bryggans kaffe, havtornssylt, hjortronsylt, choklad, havrekakor och gräddkola.",[["Presentförpackning · Skärgårdslyx","39 €"]]]]];
 const q=s=>document.querySelector(s),d=q('dialog'),menu=q('.menu');
 q('#cards').innerHTML=data.slice(0,4).map(([title,p],i)=>'<button class="card" data-id="'+i+'"><span class="photo"><img alt="" src="bild'+i+'.webp"></span><h3>'+title+'</h3><p>'+p+'</p><span class="link">Läs mer och se pris <svg aria-hidden="true"><use href="#arrow"/></svg></span></button>').join('');
 function show(id){
 const all=id==='alla', item=data[id==='present'?4:+id];
+const pic=q('#giftpic');pic.hidden=!(+id>=5);if(!pic.hidden){pic.src='gava'+(+id-5)+'.webp';pic.alt='Bryggans presentförpackning '+item[0]}
 q('#heading').textContent=all?'Prislista':item[0];q('#desc').textContent=all?'Catering, privata fester och matlagningskvällar prissätts på förfrågan.':item[2];
-q('#prices').innerHTML=(all?data.flatMap(i=>i[3]):item[3]).map(([a,b])=>'<div class="row"><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
+q('#prices').innerHTML=(all?data.flatMap(i=>i[3]):id==='present'?data.slice(4).flatMap(i=>i[3]):item[3]).map(([a,b])=>'<div class="row"><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
 q('#next').textContent=all?'Stäng prislistan':'Visa hela prislistan';q('#next').onclick=()=>all?d.close():show('alla');if(!d.open)d.showModal();d.scrollTop=0;q('.close').focus()}
 document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>show(b.dataset.id));q('.close').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
 function toggle(on){q('#nav').classList.toggle('open',on);menu.setAttribute('aria-expanded',on)}
