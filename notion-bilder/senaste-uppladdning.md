@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:09:55
+Skapad: 2026-12-29 13:11:15
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-11-13-692b
 
 ## Bilder
 
-### choose-where-to-start
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png`
-- Storlek: 750 x 694 px
-- Beskrivning: choose-where-to-start
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png
-- Markdown: `![choose-where-to-start](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png" alt="choose-where-to-start">`
+### from-now-on
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-11-13-692b/01-from-now-on.png`
+- Storlek: 681 x 688 px
+- Beskrivning: from-now-on
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-11-13-692b/01-from-now-on.png
+- Markdown: `![from-now-on](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-11-13-692b/01-from-now-on.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-11-13-692b/01-from-now-on.png" alt="from-now-on">`
 
 ## Prompt till ChatGPT
 
