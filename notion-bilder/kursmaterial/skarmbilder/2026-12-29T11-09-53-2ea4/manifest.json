@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-29T11:09:55.962Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4",
+  "images": [
+    {
+      "name": "choose-where-to-start",
+      "description": "",
+      "filename": "01-choose-where-to-start.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-09-53-2ea4/01-choose-where-to-start.png",
+      "width": 750,
+      "height": 694
+    }
+  ]
+}
