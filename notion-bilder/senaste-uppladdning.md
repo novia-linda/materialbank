@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:34:12
+Skapad: 2026-12-29 13:35:21
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-35-18-2fed
 
 ## Bilder
 
-### arendeid-br-010
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png`
-- Storlek: 892 x 748 px
-- Beskrivning: arendeid-br-010
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png
-- Markdown: `![arendeid-br-010](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png" alt="arendeid-br-010">`
+### nytt-steg-01
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-35-18-2fed/01-nytt-steg-01.png`
+- Storlek: 1569 x 852 px
+- Beskrivning: nytt-steg-01
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-35-18-2fed/01-nytt-steg-01.png
+- Markdown: `![nytt-steg-01](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-35-18-2fed/01-nytt-steg-01.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-35-18-2fed/01-nytt-steg-01.png" alt="nytt-steg-01">`
 
 ## Prompt till ChatGPT
 
