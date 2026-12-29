@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-29T11:34:12.694Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04",
+  "images": [
+    {
+      "name": "arendeid-br-010",
+      "description": "",
+      "filename": "01-arendeid-br-010.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-34-10-2c04/01-arendeid-br-010.png",
+      "width": 892,
+      "height": 748
+    }
+  ]
+}
