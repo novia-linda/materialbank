@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:12:38
+Skapad: 2026-12-29 13:17:55
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-12-35-5143
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237
 
 ## Bilder
 
-### first-step-notion
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-12-35-5143/01-first-step-notion.png`
-- Storlek: 1704 x 829 px
-- Beskrivning: first-step-notion
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-12-35-5143/01-first-step-notion.png
-- Markdown: `![first-step-notion](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-12-35-5143/01-first-step-notion.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-12-35-5143/01-first-step-notion.png" alt="first-step-notion">`
+### ny-inkommande-arenden
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png`
+- Storlek: 1906 x 831 px
+- Beskrivning: ny-inkommande-arenden
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png
+- Markdown: `![ny-inkommande-arenden](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png" alt="ny-inkommande-arenden">`
 
 ## Prompt till ChatGPT
 
