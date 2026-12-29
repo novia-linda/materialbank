@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:00:55
+Skapad: 2026-12-29 13:04:27
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74
 
 ## Bilder
 
-### watch-by-to-data-source
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png`
-- Storlek: 700 x 804 px
-- Beskrivning: watch-by-to-data-source
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png
-- Markdown: `![watch-by-to-data-source](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png" alt="watch-by-to-data-source">`
+### query-search-06-inkommande-arenden
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png`
+- Storlek: 850 x 364 px
+- Beskrivning: query-search-06-inkommande-arenden
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png
+- Markdown: `![query-search-06-inkommande-arenden](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png" alt="query-search-06-inkommande-arenden">`
 
 ## Prompt till ChatGPT
 
