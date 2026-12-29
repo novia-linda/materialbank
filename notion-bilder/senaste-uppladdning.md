@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 12:58:36
+Skapad: 2026-12-29 13:00:55
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e
 
 ## Bilder
 
-### make-legacy-varning
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png`
-- Storlek: 814 x 798 px
-- Beskrivning: make-legacy-varning
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png
-- Markdown: `![make-legacy-varning](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png" alt="make-legacy-varning">`
+### watch-by-to-data-source
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png`
+- Storlek: 700 x 804 px
+- Beskrivning: watch-by-to-data-source
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png
+- Markdown: `![watch-by-to-data-source](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-00-53-857e/01-watch-by-to-data-source.png" alt="watch-by-to-data-source">`
 
 ## Prompt till ChatGPT
 
