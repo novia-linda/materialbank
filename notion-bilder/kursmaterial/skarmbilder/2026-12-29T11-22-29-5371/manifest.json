@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-29T11:22:32.461Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371",
+  "images": [
+    {
+      "name": "make-run-once-01",
+      "description": "",
+      "filename": "01-make-run-once-01.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png",
+      "width": 1896,
+      "height": 823
+    }
+  ]
+}

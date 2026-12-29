@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:20:10
+Skapad: 2026-12-29 13:22:32
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371
 
 ## Bilder
 
-### br-010
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png`
-- Storlek: 874 x 741 px
-- Beskrivning: br-010
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png
-- Markdown: `![br-010](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png" alt="br-010">`
+### make-run-once-01
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png`
+- Storlek: 1896 x 823 px
+- Beskrivning: make-run-once-01
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png
+- Markdown: `![make-run-once-01](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-22-29-5371/01-make-run-once-01.png" alt="make-run-once-01">`
 
 ## Prompt till ChatGPT
 
