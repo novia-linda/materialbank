@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-29T11:06:14.010Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36",
+  "images": [
+    {
+      "name": "make-limit-1",
+      "description": "",
+      "filename": "01-make-limit-1.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png",
+      "width": 753,
+      "height": 816
+    }
+  ]
+}

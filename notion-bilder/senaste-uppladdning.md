@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:04:27
+Skapad: 2026-12-29 13:06:14
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36
 
 ## Bilder
 
-### query-search-06-inkommande-arenden
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png`
-- Storlek: 850 x 364 px
-- Beskrivning: query-search-06-inkommande-arenden
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png
-- Markdown: `![query-search-06-inkommande-arenden](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-04-24-0c74/01-query-search-06-inkommande-arenden.png" alt="query-search-06-inkommande-arenden">`
+### make-limit-1
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png`
+- Storlek: 753 x 816 px
+- Beskrivning: make-limit-1
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png
+- Markdown: `![make-limit-1](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-06-10-8b36/01-make-limit-1.png" alt="make-limit-1">`
 
 ## Prompt till ChatGPT
 
