@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 12:56:51
+Skapad: 2026-12-29 12:58:36
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-56-49-0ae8
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb
 
 ## Bilder
 
-### notion-make-06-07
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-56-49-0ae8/01-notion-make-06-07.png`
-- Storlek: 954 x 919 px
-- Beskrivning: notion-make-06-07
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-56-49-0ae8/01-notion-make-06-07.png
-- Markdown: `![notion-make-06-07](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-56-49-0ae8/01-notion-make-06-07.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-56-49-0ae8/01-notion-make-06-07.png" alt="notion-make-06-07">`
+### make-legacy-varning
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png`
+- Storlek: 814 x 798 px
+- Beskrivning: make-legacy-varning
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png
+- Markdown: `![make-legacy-varning](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T10-58-32-7fdb/01-make-legacy-varning.png" alt="make-legacy-varning">`
 
 ## Prompt till ChatGPT
 
