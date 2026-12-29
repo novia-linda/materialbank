@@ -1,0 +1,18 @@
+{
+  "schema": "github-bildbibliotek-03",
+  "created": "2026-12-29T11:20:10.572Z",
+  "repository": "novia-linda/materialbank",
+  "branch": "main",
+  "batch": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3",
+  "images": [
+    {
+      "name": "br-010",
+      "description": "",
+      "filename": "01-br-010.png",
+      "path": "notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png",
+      "url": "https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png",
+      "width": 874,
+      "height": 741
+    }
+  ]
+}

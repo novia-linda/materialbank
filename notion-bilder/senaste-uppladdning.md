@@ -1,19 +1,19 @@
 # Senaste bilduppladdningen
 
-Skapad: 2026-12-29 13:17:55
+Skapad: 2026-12-29 13:20:10
 Repo: novia-linda/materialbank
 Projekt: kursmaterial/skarmbilder
-Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237
+Batch: notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3
 
 ## Bilder
 
-### ny-inkommande-arenden
-- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png`
-- Storlek: 1906 x 831 px
-- Beskrivning: ny-inkommande-arenden
-- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png
-- Markdown: `![ny-inkommande-arenden](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png)`
-- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-17-51-8237/01-ny-inkommande-arenden.png" alt="ny-inkommande-arenden">`
+### br-010
+- Fil: `notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png`
+- Storlek: 874 x 741 px
+- Beskrivning: br-010
+- Bildlänk: https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png
+- Markdown: `![br-010](https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png)`
+- HTML: `<img src="https://raw.githubusercontent.com/novia-linda/materialbank/main/notion-bilder/kursmaterial/skarmbilder/2026-12-29T11-20-07-b1b3/01-br-010.png" alt="br-010">`
 
 ## Prompt till ChatGPT
 
