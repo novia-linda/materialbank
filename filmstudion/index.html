@@ -330,6 +330,11 @@ h3{padding:.5em .9em}
 #bank3 .auto5 .pulse5{display:inline-block;width:.65em;height:.65em;border-radius:50%;background:#a984e5;margin-right:.35em;vertical-align:baseline}
 #bank3 .auto5 .shortmail5{font-size:.89em;line-height:1.33;margin:.32em 0;padding:.52em .6em;border:1px solid #dfe5e3;border-radius:.45em}
 #bank3 .auto5 .task5{grid-template-columns:3.85em 1fr 4.55em}
+
+/* Navigation for the second introduction */
+#interludejump{font-size:.77em;min-width:34px;padding:0 .4em}
+@media(max-width:600px){#interludejump{min-width:26px;font-size:11px}}
+@media(max-width:360px){footer>button:not(#play){min-width:23px}#interludejump{min-width:23px}footer{gap:2px;padding:0 2px}}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -1296,7 +1301,7 @@ function manualMailFilm(t,sc){
  if(n===15){tab=1;body=team()}
  if(n===16){tab=2;body=tasks(4)}
  if(n===17){body=head('Nästan samma rutin varje gång')+'<div class="repeat5"><div>1. Läsa mejlet</div><div>2. Välja ansvarig</div><div>3. Skriva och skicka vidare</div><div>4. Registrera i listan</div></div><div class="counter5"><span>4 mejl</span><strong>4 manuella registreringar</strong></div><div class="thought5">Tänk om jag bara kunde välja kategori … och resten sköttes automatiskt?</div>'+note('Emma har fortfarande ansvaret för att fördela ärendena.')}
- const frame='<div class="window manual5"><div class="bar">01 / 02　·　Emmas arbetsdag</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
+ const frame='<div class="window manual5"><div class="bar">INTRO 5–7　·　Emmas arbetsdag</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
  const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
  mouse.hidden=!el
@@ -1305,7 +1310,7 @@ function manualMailFilm(t,sc){
 
 
 function automateMailFilm(t,sc){
- const host=$('bank3'),n=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[n],u=t-start
+ const host=$('bank3'),idx=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[idx],n=idx+(sc.beatOffset||0),u=t-start
  $('title').textContent=title;$('sub').textContent=sub
  // A new batch of fictional mail: the previous day's cases remain untouched.
  const rules=[
@@ -1376,25 +1381,23 @@ function automateMailFilm(t,sc){
  if(n===16){tab=3;body=tasks(4)}
  if(n===17){body=head('Vad har förändrats?')+'<div class="cmp5"><div><strong>Före</strong><p>Läsa mejlet</p><p>Välja ansvarig</p><p>Skriva &amp; vidarebefordra</p><p>Registrera i Notion</p></div><div class="now5"><strong>Nu</strong><p class="manualkeep5">Läsa mejlet</p><p class="manualkeep5">Välja kategori</p><p class="automatic5">✓　Make</p><p class="automatic5">✓　Make</p></div></div>'+note('Emma fattar beslutet. Make gör det repetitiva arbetet.')}
  if(n===18){body=head('En sak återstår …')+'<div class="thought5">Jag behöver fortfarande öppna och läsa vartenda mejl. Kan min AI-medarbetare hjälpa mig också med det?</div>'+note('Nästa lektion: AI läser och bedömer, Make följer reglerna.')}
- const frame='<div class="window manual5 auto5"><div class="bar">02 / 02　·　Emma automatiserar</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
+ const frame='<div class="window manual5 auto5"><div class="bar">'+(sc.beatOffset?'02 / 02　·　Emma testar':'01 / 02　·　Emma bygger')+'</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
  const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
  mouse.hidden=!el
  if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect();mouse.style.left=((1-progress)*.75*b.width+progress*(r.left-b.left+.64*r.width))+'px';mouse.style.top=((1-progress)*.72*b.height+progress*(r.top-b.top+.6*r.height))+'px';mouse.style.transform='scale('+(1-.25*Math.sin(Math.PI*cl((progress-.85)/.15)))+')'}
 }
 
-const L5 = {
-  "tools": [
-    "Make",
-    "Notion"
-  ],
+const INTRO_CHOICE=7,INTRO_LEAD=10
+const INTRO2 = {
+  "tools": [],
   "content": [
-    "Låt ärendet starta flödet",
-    "Du kopplar ihop två databaser i Notion med Make."
+    "Måste jag verkligen göra allt själv?",
+    "Läsa. Fördela. Vidarebefordra. Registrera. Upprepa."
   ],
   "scenes": [
     {
-      "label": "Emma arbetar manuellt",
+      "label": "Emmas manuella arbetsdag",
       "view": "manualmail",
       "duration": 100,
       "parts": [
@@ -1489,11 +1492,25 @@ const L5 = {
           "Det enda som varierar är vem som tar hand om ärendet."
         ]
       ]
-    },
+    }
+  ],
+  "duration": 111
+}
+const L5 = {
+  "tools": [
+    "Make",
+    "Notion"
+  ],
+  "content": [
+    "Automation utan AI",
+    "Välj kategori – Make sköter resten enligt fasta regler."
+  ],
+  "scenes": [
     {
-      "label": "Emma automatiserar",
+      "label": "Emma bygger automationen",
       "view": "automail",
-      "duration": 111,
+      "duration": 22,
+      "beatOffset": 0,
       "parts": [
         [
           0,
@@ -1509,84 +1526,92 @@ const L5 = {
           13,
           "Jag bygger ett flöde i Make",
           "När jag valt en kategori utför Make de förutbestämda stegen."
-        ],
+        ]
+      ]
+    },
+    {
+      "label": "Emma testar automationen",
+      "view": "automail",
+      "duration": 89,
+      "beatOffset": 3,
+      "parts": [
         [
-          22,
+          0,
           "En ny omgång mejl",
           "Fyra nya mejl kommer in i vår simulerade infoinkorg."
         ],
         [
-          27,
+          5,
           "Jag läser och väljer kategori",
           "Det här handlar om leverantörer. Jag väljer Leverantörsfrågor."
         ],
         [
-          35,
+          13,
           "Make följer reglerna",
           "Kategorin pekar på Daniel. Make behöver inte förstå mejlet."
         ],
         [
-          42,
+          20,
           "Daniel får originalmejlet",
           "Samma ärende-ID och en standardtext följer med."
         ],
         [
-          48,
+          26,
           "Ärendet är redan registrerat",
           "Make har lagt till arbetsuppgiften i vår gemensamma lista."
         ],
         [
-          53,
+          31,
           "Nästa mejl",
           "Jag väljer Kampanjsamarbeten."
         ],
         [
-          61,
+          39,
           "En annan regel",
           "William får ansvaret. Sofia får en kopia."
         ],
         [
-          67,
+          45,
           "Två mottagare, en arbetsuppgift",
           "Make vidarebefordrar och registrerar enligt fördelningsnyckeln."
         ],
         [
-          72,
+          50,
           "Kundservice är mitt område",
           "Jag väljer Kundservice."
         ],
         [
-          76,
+          54,
           "Make ordnar resten",
           "Mejlet hamnar i min inkorg och arbetsuppgiften registreras."
         ],
         [
-          80,
+          58,
           "Sofia hanterar reklamationer",
           "Jag väljer Reklamationer."
         ],
         [
-          84,
+          62,
           "Make tilldelar Sofia",
           "Ärendet väntar på mänsklig behandling."
         ],
         [
-          88,
+          66,
           "Inkorgen är fördelad",
           "Fyra mejl har hanterats enligt samma fasta arbetsgång."
         ],
         [
-          93,
+          71,
           "Vi har kvar vår gemensamma lista",
           "Fyra nya uppgifter. Inget ärende är ännu klart."
         ],
         [
-          98,
+          76,
           "Automation utan AI",
           "Det repetitiva arbetet är borta, men jag väljer fortfarande kategori."
         ],
         [
-          105,
+          83,
           "Vad kan vi förenkla härnäst?",
           "Jag behöver fortfarande läsa varje mejl."
         ]
@@ -1749,6 +1774,27 @@ let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
 add(scene,new T.Mesh(new T.CircleGeometry(.51,48),new T.MeshBasicMaterial({map})),1.4,1.64,z+.1)
 m(scene,0xffd699,1.4,1.64,z,.56,.56,.095)
 }
+
+/* The second chapter's sign stands between the existing lesson 4 and 5 markers. */
+const introGate=group(scene,2.1,0,44.3)
+introGate.visible=false
+for(const x of [-.87,.87])m(introGate,0x704734,x,.86,0,.115,1.72,.13,box)
+m(introGate,0xaf8055,0,1.88,0,2.72,1.43,.17,box)
+m(introGate,0x174d50,0,1.88,.085,2.59,1.31,.035,box)
+{
+ const c=document.createElement('canvas');c.width=1024;c.height=512
+ const a=c.getContext('2d')
+ a.fillStyle='#174d50';a.fillRect(0,0,1024,512)
+ a.strokeStyle='#e3ba82';a.lineWidth=7;a.strokeRect(21,21,982,470)
+ a.textAlign='center'
+ a.fillStyle='#ffdc91';a.font='bold 33px system-ui';a.fillText('INTRODUKTION TILL LEKTION 5–7',512,86)
+ a.fillStyle='#fff4dc';a.font='bold 72px Georgia';a.fillText('Måste jag verkligen',512,194)
+ a.font='bold 86px Georgia';a.fillText('göra allt själv?',512,288)
+ a.fillStyle='#dceae5';a.font='39px system-ui';a.fillText('Läsa · fördela · vidarebefordra',512,378);a.fillText('registrera · upprepa',512,434)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+ add(introGate,new T.Mesh(new T.PlaneGeometry(2.58,1.29),new T.MeshBasicMaterial({map})),0,1.88,.106)
+}
+
 const e=group(scene),skin=0xe99568,hair=0x512932,coat=0x087376,navy=0x253650
 m(e,coat,0,1.02,0,.33,.47,.23)
 m(e,0xffad39,0,1.36,0,.32,.115,.26)
@@ -1774,17 +1820,20 @@ let petals=Array.from({length:95},()=>m(scene,0xffb3bc,R()*10-5,R()*6,R()*15,.04
 let time=0,run=false,last=performance.now(),prev=-1,buttons=[],cl=x=>Math.min(1,Math.max(0,x)),smooth=x=>cl(x)**2*(3-2*cl(x))
 
 for(const m of modules)m.duration=6+m.scenes.reduce((n,x)=>n+x.duration,0)
-const starts=modules.map((m,i)=>modules.slice(0,i).reduce((a,b)=>a+b.duration,0)),total=starts[6]+L7.duration+7
+const introAt=modules.slice(0,4).reduce((a,b)=>a+b.duration,0)
+const starts=modules.map((m,i)=>modules.slice(0,i).reduce((a,b)=>a+b.duration,0)+(i>=4?INTRO2.duration:0)),total=starts[6]+L7.duration+7
+let introButton
 let phase=-1,chosen=-1,solo=false,repeat=false,shown=-1
 function range(){
  if(chosen<0)return [0,total]
+ if(chosen===INTRO_CHOICE)return [introAt+(solo?INTRO_LEAD:0),introAt+INTRO2.duration-(solo?1:0)]
  let a=starts[chosen]
  if(phase>=0){let m=modules[chosen],t=a+5+(phase?m.scenes[0].duration:0);return [t,t+m.scenes[phase].duration]}
  return [a+(solo?5:0),a+modules[chosen].duration-(solo?1:0)]
 }
 function playing(flag){run=flag; $('play').textContent=run?'Ⅱ Paus':'▶ Spela';shown=-1}
 function toggle(){if(time>=range()[1]-.001)time=range()[0];playing(!run)}
-function pick(j,p=-1){if(j===0)p=-1;phase=p;if(j<0)screenMode(false);
+function pick(j,p=-1){if(j===0||j===INTRO_CHOICE)p=-1;phase=p;if(j<0)screenMode(false);
  chosen=j;$('part').value=j+':'+p
  time=range()[0];playing(true);$('desk').hidden=true
 }
@@ -1800,16 +1849,29 @@ $('all').onclick=()=>{screenMode(false);repeat=false;$('repeat').classList.remov
 $('play').onclick=toggle;$('seek').oninput=()=>time=+$('seek').value
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
 onkeydown=a=>{if(a.code=='Escape')$('desk').hidden=true;if(a.code=='Space'&&!['BUTTON','SELECT'].includes(a.target.tagName)){a.preventDefault();toggle()}}
-lessons.forEach((v,i)=>{let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of (i?[-1,0,1]:[-1]))group.append(new Option('L'+(i+1)+' · '+(p<0?(i?'Hela lektionen':'Introduktion'):modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)})
+lessons.forEach((v,i)=>{
+ if(i===4){
+  const g=document.createElement('optgroup');g.label='Del II – Introduktion till lektion 5–7'
+  g.append(new Option('Intro 5–7 · Emmas arbetsdag',INTRO_CHOICE+':-1'));$('part').append(g)
+  introButton=document.createElement('button');introButton.id='interludejump';introButton.textContent='II';introButton.title='Introduktion till lektion 5–7';introButton.setAttribute('aria-label','Introduktion till lektion 5–7')
+  introButton.onclick=()=>{if(chosen>=0)pick(INTRO_CHOICE);else{time=introAt;playing(true)}}
+  $('clock').before(introButton)
+ }
+ let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of (i?[-1,0,1]:[-1]))group.append(new Option('L'+(i+1)+(i===4&&p>=0?(p===0?'A':'B'):'')+' · '+(p<0?(i?'Hela lektionen':'Introduktion'):modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)
+})
 function draw(){
-let i=chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=modules[i],u=time-starts[i],end=chosen<0&&u>=mod.duration,v=lessons[i],k=smooth(u-4)*(1-smooth(u-mod.duration+1)),z=10*i+10*(1-(1-cl(u/4))**1.25),walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
-let cut=5+mod.scenes[0].duration,p=i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(p?cut:5),key=2*i+p
+let interlude=chosen===INTRO_CHOICE||(chosen<0&&time>=introAt&&time<starts[4]),i=interlude?4:chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=interlude?INTRO2:modules[i],u=time-(interlude?introAt:starts[i]),end=!interlude&&chosen<0&&u>=mod.duration,v=mod.content,k=smooth(u-(interlude?INTRO_LEAD-1:4))*(1-smooth(u-mod.duration+1)),route=1-(1-cl(u/4))**1.25,z=interlude?40+5*route:i===4?45+5*route:10*i+10*route,walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
+let cut=5+mod.scenes[0].duration,p=interlude||i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(interlude?INTRO_LEAD:p?cut:5),key=interlude?14:2*i+p
+introGate.visible=interlude
+introButton.classList.toggle('on',interlude)
 $('feed').style.opacity=phase<0&&p===0?smooth((cut-u)*2):1
 let W=innerWidth,H=$('stage').clientHeight,mobile=W<=innerHeight,w=Math.round(W*(mobile?1:1-.5*k)),h=Math.round(H*(mobile?1-.55*k:1))
 if(r.domElement.clientWidth!=w||r.domElement.clientHeight!=h)r.setSize(w,h)
 cam.aspect=w/h;cam.updateProjectionMatrix()
 let dist=Math.max(H<430?7.8:6.6,4.7/cam.aspect)*(1-k)+Math.max(2.88,1.9/cam.aspect)*k
-cam.position.set(.35+k*.62,1.67+.12*k,z+dist);cam.lookAt(.32*(1-k),(H<430?.49:.78)*(1-k)+1.37*k,z)
+let gateView=interlude?smooth((u-1.6)/1.8)*(1-smooth((u-8.1)/1.8)):0
+dist+=gateView*(mobile?1:-1.05)
+cam.position.set(.35+k*.62+.82*gateView,1.67+.12*k+.21*gateView,z+dist);cam.lookAt(.32*(1-k)+1.15*gateView,(H<430?.49:.78)*(1-k)+1.37*k+.55*gateView,z)
 e.position.set(0,.026+Math.abs(step)*.062,z);shadow.position.z=z
 head.rotation.y=.46*k+.08*Math.sin(time*2);head.rotation.x=.045*Math.sin(time*3);eyes.forEach(o=>o.scale.y=time%3.8<.13?.007:.058)
 legs.forEach((l,j)=>{l.rotation.x=(j?1:-1)*step*.56;arms[j].rotation.x=-l.rotation.x*.84-(j?.87:.35)*k*(1+.2*Math.sin(time*3))})
@@ -1820,26 +1882,26 @@ $('caption').style.width=w+'px';$('caption').style.bottom=H-h+'px'
 document.querySelector("header").style.opacity=1-k
 let intro=time<2.8||end
 $('title').style.fontSize=k>.2&&!mobile?'3vw':''
-$('tag').textContent=end?'BRYGGAN   /   7 AV 7':intro?'EN KURSFILM I SJU STEG':'LEKTION  0'+(i+1)+'   /   07'
+$('tag').textContent=interlude?'INTRODUKTION TILL LEKTION 5–7':end?'BRYGGAN   /   7 AV 7':intro?'EN KURSFILM I SJU STEG':'LEKTION  0'+(i+1)+'   /   07'
 $('title').textContent=end?'Vad skulle du förenkla?':intro?'AI som medarbetare':v[0]
 $('sub').textContent=end?'Välj en återkommande uppgift i din egen vardag.':intro?'Följ Emma på Bryggan från första frågan till ett eget arbetsflöde.':v[1]
-let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
+let opacity=interlude?0:smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7&&key!==8&&key!==9
-if(key===8||key===9){
+$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7&&key!==8&&key!==9&&key!==14
+if(key===8||key===9||key===14){
  if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
  $('story').hidden=true
  $('panel').querySelector('section').className=''
  for(const id of ['phase','feed','app'])$(id).style.display='none'
- buttons.forEach((b,j)=>b.className=j===4?'on':'')
+ buttons.forEach((b,j)=>b.className=!interlude&&j===4?'on':'')
  prev=key
  }
- if(key===9)automateMailFilm(Math.max(0,local),sc)
- else if(local>=-1)manualMailFilm(Math.max(0,local),sc)
+ if(key===14){if(local>=-1)manualMailFilm(Math.max(0,local),sc)}
+ else if(local>=-1)automateMailFilm(Math.max(0,local),sc)
 }else if(key===6||key===7){
  if(prev!==key){
  $('logos').classList.remove('trio')
