@@ -31,8 +31,36 @@ h3:before{display:none}h3{padding:.75em 1em;background:#eeeae2}
 div.msg{padding:.55em .85em}
 h3{padding:.5em .9em}
 @media(max-aspect-ratio:1/1){section{font-size:min(3.45vw,1.56dvh)}}
+#story{position:absolute;inset:0;background:#fffefa;border-radius:.32em;overflow:hidden;font-size:1em;line-height:1.35}
+#story nav{display:flex;background:#dce7e5;padding:.52em .45em 0;gap:.22em;font-size:.83em}
+#story nav span{padding:.68em .7em;border-radius:.6em .6em 0 0;white-space:nowrap}
+#story nav .active{background:#fffefa}
+#story .pad{padding:6%}
+#story strong{display:block;font: bold 1.48em Georgia;margin:.4em 0}
+#story b{font-size:.75em;letter-spacing:.08em;margin-bottom:.8em}
+#story .sea{padding:6%;color:white;background:linear-gradient(165deg,#88beb7 30%,#387e84 30.5%,#185763 68%,#154756 69%);text-shadow:0 1px 5px #163c46}
+#story .sea strong{font-size:2em}
+#story hr{border:0;border-top:1px solid #d5dedc;margin:1.15em 0}
+#story .letter{background:#e2efff;padding:1em;color:#185980;border-radius:.6em}
+#story small{color:#49657b;letter-spacing:0;font-weight:400}
+#story i{position:absolute;font-style:normal;font-size:1.55em;color:#152839;text-shadow:0 1px 3px white}
+#story .future{background:#193e46;color:white;height:100%;padding:5%}
+#story .future b{color:#ffd590}
+#story .future p{font:1.42em/1.4 Georgia;color:#fff4d9}
+#story .step{margin:.5em 0;padding:.57em .8em;border-radius:.55em;background:#f7f6ef;color:#143840;font-size:.94em}
+#story .center{text-align:center;padding:6%}
+#story .center>svg{width:3.3em;height:3.3em;margin:0}
+#story .field,#story .action{padding:.6em;border:1px solid #ccd9d8;margin:.6em 0;border-radius:.6em}
+#story .action{background:#174850;color:white}
+#story .ok{background:#27744b}
+#story em{float:right;color:#18713e;font-weight:bold}
+#story .dots{position:absolute;bottom:3%;left:30%;width:40%;display:flex;gap:3%}
+#story .dots span{background:#b4c9c8;height:.28em;border-radius:20px;flex:1}
+#story .dots .now{background:#ec905b;flex:2}
+#logos.trio{font-size:min(3.35vw,1.65em);max-width:96vw;gap:.38em;padding:.6em}
+@media(min-width:601px){#logos.trio{font-size:min(1.6vw,2.4vh)}}
 </style>
-<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span></section></aside><div id="logos"></div>
+<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
@@ -71,65 +99,51 @@ THE SOFTWARE.
 </script><script>
 
 const L1 = {
-  "tools": [
-    "Claude"
-  ],
-  "content": [
-    "Vem gör vad?",
-    "Du lär dig skilja på AI och automation."
-  ],
-  "scenes": [
-    {
-      "label": "Emma skapar",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude  /  Ny chatt",
-      "messages": [
-        [
-          "KUND",
-          "Kan vi boka en keramikkväll för åtta? Vad kostar det?"
-        ],
-        [
-          "EMMA",
-          "Skriv ett kort svar. Fråga efter datum och markera vilka fakta som saknas."
-        ],
-        [
-          "GRÄNS",
-          "Gissa inget pris. Jag läser utkastet innan jag skickar det."
-        ]
-      ]
-    },
-    {
-      "label": "Emma använder",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude  /  Första utkastet",
-      "messages": [
-        [
-          "AI",
-          "Hej! Vad roligt att ni vill komma på keramikkväll. Vilket datum önskar ni?"
-        ],
-        [
-          "AI  ·  SAKNAS",
-          "Jag behöver prislistan för att räkna ut totalpriset."
-        ],
-        [
-          "EMMA",
-          "AI hjälper mig med texten. Att spara varje nytt ärende kan jag automatisera senare."
-        ]
-      ]
-    }
-  ]
+ tools:['Claude','Notion','Make'],
+ content:['Välkommen till Bryggan','Möt Emma och upptäck vad hon vill lära sig.'],
+ scenes:[{label:'Introduktion',duration:57}],
+ chapters:[
+ [0,'Välkommen till Bryggan','Möt Emma och hennes kollegor.'],
+ [6,'Ett nytt mejl','Emma tar hand om kundernas frågor.'],
+ [10,'Vad behöver Emma veta?','Pris, kaffe och en ledig tid – vem kan bekräfta bokningen?'],
+ [18,'Emmas mål efter kursen','Så här vill jag kunna arbeta efter kursen …'],
+ [36,'Tillbaka till kursstarten','Emma öppnar kursens tre verktyg.'],
+ [42,'Tre användarkonton','Emma skapar ett konto i varje tjänst.'],
+ [52,'Nu är vi redo att börja!','Nästa steg blir att ge AI en roll.']
+ ]
+}
+let introFrame=''
+function showIntro(t){
+ const no=L1.chapters.findLastIndex(x=>x[0]<=t),[start,title,sub]=L1.chapters[no],s=t-start
+ const view=$('story'),apps=L1.tools
+ $('title').textContent=title;$('sub').textContent=sub
+ const idx=no===4?Math.min(2,Math.floor(s/2)):no===5?Math.min(2,Math.floor(s/3.3)):2
+ const tabs=(names,active)=>'<nav>'+names.map((a,j)=>'<span class="'+(active===j?'active':'')+'">'+(apps.includes(a)?icon(a):'')+a+'</span>').join('')+'</nav>'
+ const mail=tabs(['Bryggan','✉　Inkorg'],1)
+ const goal=['En kund frågar om en chokladkväll.','Emma registrerar frågan i Notion.','Make skapar en uppgift åt Emma.','Claude läser produktbladet och skriver ett utkast.','Emma kontrollerar tiden, granskar och skickar svaret.']
+ const cursor=(x,y)=>'<i style="left:'+x+'%;top:'+y+'%">➤</i>'
+ const key=[no,idx,Math.floor(s/2.3),s>=11.5,s>=1,s%3.3>=2.1,s>3].join('-')
+ if(introFrame!==key){
+ introFrame=key
+ let html=''
+ if(no===0)html=tabs(['Bryggan','✉　Inkorg'],0)+'<div class="sea"><strong>Bryggan</strong>Upplevelser vid havet</div><div class="pad"><b>VI SOM JOBBAR HÄR</b>Emma　 Daniel　 William　 Sofia<hr>Chokladkväll vid havet　→</div>'
+ if(no===1)html=mail+'<div class="pad"><strong>Inkorg '+(s>=1?'· 1':'')+'</strong>'+(s>=1?'<div class="letter"><b>●　NYTT KUNDMEJL</b>Chokladkväll vid havet<br><small>Hej! Vi är 14 personer …</small></div>':'')+'<hr>Veckans personalmöte<hr>Leverans av material</div>'+cursor(76,38)
+ if(no===2)html=mail+'<div class="pad"><b>←　INKORG　　　TILL EMMA</b><strong>Chokladkväll vid havet</strong>Hej!<br><br>Vi är 14 personer som vill boka Chokladkväll vid havet nästa fredag.<br><br>'+['Vad kostar det, ','ingår kaffe ','och kan ni bekräfta bokningen?'].map((a,j)=>'<span class="question">'+a+'</span>').join('')+'</div>'
+ if(no===3)html='<div class="future"><b>FRAMTIDSBILD　 /　 EFTER KURSEN</b><strong>Emmas mål</strong>'+(s<11.5?goal.map((a,j)=>'<div class="step">'+(['✉',icon('Notion'),icon('Make'),icon('Claude'),'✓'][j])+' '+a+'</div>').join(''):'<p>”Jag vill kunna delegera delar av mitt arbete till AI och automation, samtidigt som jag behåller kontrollen.”</p>')+'</div>'
+ if(no===4||no===5){
+ const done=no===5&&s%3.3>=2.1
+ html=tabs(apps.slice(0,no===4?idx+1:3),idx)+'<div class="center">'+icon(apps[idx])+'<strong>'+apps[idx]+'</strong>'+(no===4?['Skriv och granska kundsvar','Samla kunskap och ärenden','Automatisera återkommande steg'][idx]:'<div class="field">emma@bryggan.example</div><div class="action '+(done?'ok':'')+'">'+(done?'✓　Konto skapat':'Skapa konto')+'</div>')+'</div>'+(no===5&&!done?cursor(59,73):'')
+ }
+ if(no===6)html='<div class="pad"><strong>Allt klart!</strong>'+apps.map(a=>'<div class="step">'+icon(a)+a+'<em>✓</em></div>').join('')+'<br>Nu är vi redo att börja!</div>'
+ view.innerHTML=html+'<div class="dots">'+L1.chapters.map((_,j)=>'<span class="'+(j===no?'now':'')+'"></span>').join('')+'</div>'
+ }
+ view.style.opacity=.4+.6*smooth(s*3)
+ view.querySelectorAll('.question').forEach((el,j)=>el.style.background=s>2+1.5*j?'#ffe39d':'transparent')
+ if(no===3)view.querySelectorAll('.step').forEach((el,j)=>{el.style.opacity=smooth((s-j*2.3)*3);el.style.transform='translateY('+10*(1-el.style.opacity)+'px)'})
+ const row=view.querySelector('.letter')
+ if(row){row.style.transform='translateY('+(-24*(1-smooth((s-1)*2)))+'px)';row.style.opacity=smooth((s-1)*2)}
+ const pointer=view.querySelector('i')
+ if(pointer)pointer.style.transform='translate(2em,'+(5*(1-smooth(no===1?(s-2)/1.6:s/1.8)))+'em) rotate(-130deg)'
 }
 const L2 = {
   "tools": [
@@ -568,7 +582,7 @@ function range(){
 }
 function playing(flag){run=flag; $('play').textContent=run?'Ⅱ Paus':'▶ Spela';shown=-1}
 function toggle(){if(time>=range()[1]-.001)time=range()[0];playing(!run)}
-function pick(j,p=-1){phase=p;if(j<0)screenMode(false);
+function pick(j,p=-1){if(j===0)p=-1;phase=p;if(j<0)screenMode(false);
  chosen=j;$('part').value=j+':'+p
  time=range()[0];playing(true);$('desk').hidden=true
 }
@@ -584,10 +598,10 @@ $('all').onclick=()=>{screenMode(false);repeat=false;$('repeat').classList.remov
 $('play').onclick=toggle;$('seek').oninput=()=>time=+$('seek').value
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
 onkeydown=a=>{if(a.code=='Escape')$('desk').hidden=true;if(a.code=='Space'&&!['BUTTON','SELECT'].includes(a.target.tagName)){a.preventDefault();toggle()}}
-lessons.forEach((v,i)=>{let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of [-1,0,1])group.append(new Option('L'+(i+1)+' · '+(p<0?'Hela lektionen':modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)})
+lessons.forEach((v,i)=>{let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of (i?[-1,0,1]:[-1]))group.append(new Option('L'+(i+1)+' · '+(p<0?(i?'Hela lektionen':'Introduktion'):modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)})
 function draw(){
 let i=chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=modules[i],u=time-starts[i],end=chosen<0&&u>=mod.duration,v=lessons[i],k=smooth(u-4)*(1-smooth(u-mod.duration+1)),z=10*i+10*(1-(1-cl(u/4))**1.25),walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
-let cut=5+mod.scenes[0].duration,p=phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(p?cut:5),key=2*i+p
+let cut=5+mod.scenes[0].duration,p=i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(p?cut:5),key=2*i+p
 $('feed').style.opacity=phase<0&&p===0?smooth((cut-u)*2):1
 let W=innerWidth,H=$('stage').clientHeight,mobile=W<=innerHeight,w=Math.round(W*(mobile?1:1-.5*k)),h=Math.round(H*(mobile?1-.55*k:1))
 if(r.domElement.clientWidth!=w||r.domElement.clientHeight!=h)r.setSize(w,h)
@@ -609,12 +623,29 @@ $('title').textContent=end?'Vad skulle du förenkla?':intro?'AI som medarbetare'
 $('sub').textContent=end?'Välj en återkommande uppgift i din egen vardag.':intro?'Följ Emma på Bryggan från första frågan till ett eget arbetsflöde.':v[1]
 let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
+if(i===0){
+ if(prev!==0){
+ $('logos').classList.add('trio')
+ $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
+ $('story').hidden=false
+ $('panel').querySelector('section').className=''
+ for(const id of ['phase','feed','app'])$(id).style.display='none'
+ buttons.forEach((b,j)=>b.className=j===0?'on':'')
+ prev=0
+ }
+ if(u>=4)showIntro(Math.max(0,u-5))
+}else{
 if(prev!==key){
+$('logos').classList.remove('trio')
+$('story').hidden=true
+for(const id of ['phase','feed','app'])$(id).style.display=''
+
 $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
 $('panel').querySelector('section').className=sc.view
 prev=key;$('phase').textContent=(p?'02  /  02   ·   ':'01  /  02   ·   ')+sc.label;$('phase').className=p?'use':'';$('app').innerHTML=icon(sc.view=='make'?'Make':sc.view=='notion'?'Notion':'Claude')+sc.app;$('feed').replaceChildren();sc.messages.forEach(([name,msg],j)=>{let d=document.createElement('div');d.className='msg '+(sc.view=='make'?'flow '+(j==2?'done':''):name=='EMMA'?'mine':'');d.innerHTML=(sc.view=='make'?icon(name.includes('NOTION')?'Notion':'Make'):'')+'<b>'+name+'</b>'+msg.replaceAll('\n','<br>');$('feed').append(d)});buttons.forEach((b,j)=>b.className=i===j?'on':'')}
 Array.from($('feed').children).forEach((d,j)=>{let f=smooth((local-sc.cues[j])*1.8);d.style.opacity=f;d.style.transform='translateY('+18*(1-f)+'px)'})
 
+}
 if(opacity>0){
 const badge=$('logos'),foot=new T.Vector3(0,0,z).project(cam)
 const y=$('tag').getBoundingClientRect().top-badge.offsetHeight-(H<430?6:16)
