@@ -120,16 +120,17 @@ function showIntro(t){
  const idx=no===4?Math.min(2,Math.floor(s/2)):no===5?Math.min(2,Math.floor(s/3.3)):2
  const tabs=(names,active)=>'<nav>'+names.map((a,j)=>'<span class="'+(active===j?'active':'')+'">'+(apps.includes(a)?icon(a):'')+a+'</span>').join('')+'</nav>'
  const mail=tabs(['Bryggan','✉　Inkorg'],1)
- const goal=['En kund frågar om en chokladkväll.','Emma registrerar frågan i Notion.','Make skapar en uppgift åt Emma.','Claude läser produktbladet och skriver ett utkast.','Emma kontrollerar tiden, granskar och skickar svaret.']
  const cursor=(x,y)=>'<i style="left:'+x+'%;top:'+y+'%">➤</i>'
- const key=[no,idx,Math.floor(s/2.3),s>=11.5,s>=1,s%3.3>=2.1,s>3].join('-')
+ const toolsIntro=no===3&&s>=10
+ if(toolsIntro){$('title').textContent='Kursens tre verktyg';$('sub').textContent='Emma börjar med gratisversionerna.'}
+ const key=[no,idx,s>=10,s>=1,s%3.3>=2.1,s>3].join('-')
  if(introFrame!==key){
  introFrame=key
  let html=''
  if(no===0)html=tabs(['Bryggan','✉　Inkorg'],0)+'<div class="sea"><strong>Bryggan</strong>Upplevelser vid havet</div><div class="pad"><b>VI SOM JOBBAR HÄR</b>Emma　 Daniel　 William　 Sofia<hr>Chokladkväll vid havet　→</div>'
  if(no===1)html=mail+'<div class="pad"><strong>Inkorg '+(s>=1?'· 1':'')+'</strong>'+(s>=1?'<div class="letter"><b>●　NYTT KUNDMEJL</b>Chokladkväll vid havet<br><small>Hej! Vi är 14 personer …</small></div>':'')+'<hr>Veckans personalmöte<hr>Leverans av material</div>'+cursor(76,38)
  if(no===2)html=mail+'<div class="pad"><b>←　INKORG　　　TILL EMMA</b><strong>Chokladkväll vid havet</strong>Hej!<br><br>Vi är 14 personer som vill boka Chokladkväll vid havet nästa fredag.<br><br>'+['Vad kostar det, ','ingår kaffe ','och kan ni bekräfta bokningen?'].map((a,j)=>'<span class="question">'+a+'</span>').join('')+'</div>'
- if(no===3)html='<div class="future"><b>FRAMTIDSBILD　 /　 EFTER KURSEN</b><strong>Emmas mål</strong>'+(s<11.5?goal.map((a,j)=>'<div class="step">'+(['✉',icon('Notion'),icon('Make'),icon('Claude'),'✓'][j])+' '+a+'</div>').join(''):'<p>”Jag vill kunna delegera delar av mitt arbete till AI och automation, samtidigt som jag behåller kontrollen.”</p>')+'</div>'
+ if(no===3)html=toolsIntro?'<div class="future"><b>KURSSTART</b><strong>På väg mot målet</strong><p>För att nå sitt mål använder Emma gratisversionerna av Claude, Notion och Make under kursen.</p></div>':'<div class="future"><b>FRAMTIDSBILD　 /　 EFTER KURSEN</b><strong>Emmas mål</strong><p>”Jag vill kunna delegera delar av mitt arbete till AI och automation, samtidigt som jag behåller kontrollen.”</p></div>'
  if(no===4||no===5){
  const done=no===5&&s%3.3>=2.1
  html=tabs(apps.slice(0,no===4?idx+1:3),idx)+'<div class="center">'+icon(apps[idx])+'<strong>'+apps[idx]+'</strong>'+(no===4?['Skriv och granska kundsvar','Samla kunskap och ärenden','Automatisera återkommande steg'][idx]:'<div class="field">emma@bryggan.example</div><div class="action '+(done?'ok':'')+'">'+(done?'✓　Konto skapat':'Skapa konto')+'</div>')+'</div>'+(no===5&&!done?cursor(59,73):'')
@@ -137,9 +138,8 @@ function showIntro(t){
  if(no===6)html='<div class="pad"><strong>Allt klart!</strong>'+apps.map(a=>'<div class="step">'+icon(a)+a+'<em>✓</em></div>').join('')+'<br>Nu är vi redo att börja!</div>'
  view.innerHTML=html+'<div class="dots">'+L1.chapters.map((_,j)=>'<span class="'+(j===no?'now':'')+'"></span>').join('')+'</div>'
  }
- view.style.opacity=.4+.6*smooth(s*3)
+ view.style.opacity=.4+.6*smooth((toolsIntro?s-10:s)*3)
  view.querySelectorAll('.question').forEach((el,j)=>el.style.background=s>2+1.5*j?'#ffe39d':'transparent')
- if(no===3)view.querySelectorAll('.step').forEach((el,j)=>{el.style.opacity=smooth((s-j*2.3)*3);el.style.transform='translateY('+10*(1-el.style.opacity)+'px)'})
  const row=view.querySelector('.letter')
  if(row){row.style.transform='translateY('+(-24*(1-smooth((s-1)*2)))+'px)';row.style.opacity=smooth((s-1)*2)}
  const pointer=view.querySelector('i')
