@@ -213,6 +213,18 @@ h3{padding:.5em .9em}
 #bank3 .incoming{padding:.85em;background:#dcecff;color:#1b5083;border-radius:.55em}
 #bank3 .finalmail{font-size:.94em;line-height:1.28}
 #bank3 .wa .balloon{padding:.46em .7em;margin-top:.46em;font-size:.94em}
+#bank3 .s4 .page{padding:.75em 1em}
+#bank3 .s4 .zip4{padding:.72em;background:#e6f0ff;color:#194779;border-radius:.6em;margin:.4em 0;overflow-wrap:anywhere}
+#bank3 .s4 .toggle4{margin:.65em 0;padding:.75em;border:1px solid #e3e3de;border-radius:.7em}
+#bank3 .s4 .toggle4 span{float:right;background:#166655;color:white;padding:.16em .5em;border-radius:1em;font-size:.83em}
+#bank3 .s4 .fixed4{background:#154c47;color:white;padding:.72em 1em;border-radius:.7em}
+#bank3 .s4 .fixed4 .note{color:#c3efdc;font-size:.73em;letter-spacing:.1em}
+#bank3 .s4 .recipe4{font-size:.94em;line-height:1.42;border-left:3px solid #c46540;padding:.38em .6em;background:#f8f6f1;margin-bottom:.3em}
+#bank3 .s4 .pick4{display:flex;gap:.45em;margin:.9em 0}
+#bank3 .s4 .pick4 span{flex:1;background:#f0efea;border-radius:2em;padding:.58em .16em;text-align:center;font-size:.92em}
+#bank3 .s4 .pick4 .chosen4{background:#ffdfb3;color:#603514;box-shadow:inset 0 0 0 1px #da884c;font-weight:700}
+#bank3 .s4 .facts4{font-size:1.05em;background:#faf5eb;padding:.85em;border-radius:.5em}
+#bank3 .s4 .facts4 strong{display:block;font-size:1.36em;margin-top:.18em}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -830,6 +842,79 @@ const L3 = {
     }
   ]
 }
+function createSkillFilm(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[n],u=t-start
+ if(t>=0){$('title').textContent=title;$('sub').textContent=sub}
+ const book='bryggan-boka-aktivitet',review='bryggan-granska-utkast'
+ const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>'
+ const typed=(s,seconds)=>s.slice(0,Math.floor(s.length*cl(u/seconds)))
+ const pack=(name,status)=>'<div class="zip4"><strong>↓　'+name+'.zip</strong>'+note(status)+'</div>'
+ const active=(name,desc)=>{
+ const progress=name===review?smooth(u/1.1):n===3?smooth((u-8.5)/.86):1
+ return '<div class="toggle4"><span style="background:'+(progress<1?'#9a9d99':'#166655')+'"><i style="display:inline-block;width:2em;text-align:left"><i style="display:inline-block;background:white;width:.85em;height:.85em;border-radius:50%;transform:translateX('+progress+'em)"></i></i>'+(progress===1?' På':'')+'</span><strong>'+name+'</strong>'+note(progress<1?'Installerar …':desc)+'<div style="background:#edf0eb"><div style="height:3px;background:#31936f;width:'+progress*100+'%"></div></div></div>'
+ }
+ const apps=[icon('Notion')+'Kalender',icon('Claude')+'Claude','WhatsApp']
+ let body='',tab=1,aim='',f=0
+ function point(sel,at){aim=sel;f=smooth((u-at)/.75)}
+ if(n===0){
+ tab=0
+ body=note('10 Bokningskalender　 /　 Verkstaden')+head('Bryggans bokningar')+card('22 jan　 ·　 Chokladkväll<br>18–20　 ·　 14 personer')+card('29 jan　 ·　 Chokladkväll<br>18–20　 ·　 12 personer')+note('Kontrollera tid → godkänna → registrera')
+ if(u>4.5)point('.tab1',4.7)
+ }
+ if(n===1){
+ body=note('Claude　 /　 Ny chatt')+ask(typed('Skapa en Skill för att boka olika upplevelser. Hämta pris, längd och gruppgränser från Notion. Kontrollera kalendern. Föreslå andra tider vid krock. Vänta på mitt godkännande innan du bokar. Läs tillbaka bokningen.',5.3))+(u<7?btn('Skicka ↑'):note('✳　Förbereder ett arbetsrecept …'))
+ if(u>5&&u<7)point('.cta',5.9)
+ }
+ if(n===2){
+ body=note('Claude　 /　 Förslag att granska')+head('SKILL.md')+'<div class="recipe4"><strong># Boka aktivitet</strong><br>1. Läs produktblad och prislista.<br>2. Kontrollera grupp och tidsintervall.<br>3. Föreslå en ledig tid.<br><strong>4. Vänta på Emmas godkännande.</strong><br>5. Kontrollera tiden igen och boka.<br>6. Läs tillbaka och verifiera.</div>'+(u>4.6?btn('Godkänn och skapa ZIP'):'')
+ if(u>6)point('.cta',6.8)
+ }
+ if(n===3){
+ if(u<2.8){
+ body=head('Din Skill är klar')+pack(book,u<1.7?'Hämta ZIP-fil':'✓ Sparad i Hämtade filer')
+ if(u<1.9)point('.zip4',.55)
+ }else if(u<5.4){
+ body=note('Claude　 /　 Plugins')+head('Plugins')+btn('＋ Add')+(u>3.95?card('↑　Upload plugin'):'')
+ if(u<4)point('.cta',2.9);else point('.card',4.3)
+ }else if(u<8.5){
+ body=head('Hämtade filer')+pack(book,u<6.45?'ZIP-fil':'✓ Markerad')+btn('Öppna')
+ if(u<6.6)point('.zip4',5.5);else point('.cta',7.4)
+ }else body=head('Installerade Skills')+active(book,'Boka olika upplevelser med samma arbetsgång.')
+ }
+ if(n===4){
+ const j=Number(u>=5.2),event=j?'Chokladkväll':'Keramikkväll',fields=j?['2 timmar','49 €','12','588 €']:['2,5 timmar','65 €','10','650 €']
+ body='<div class="fixed4">'+note('AKTIV SKILL　 ·　 OFÖRÄNDRAD')+'<strong>'+book+'</strong></div><div class="pick4">'+['Keramikkväll','Chokladkväll'].map((a,i)=>'<span class="choice'+i+(i===j?' chosen4':'')+'">'+a+'</span>').join('')+'</div>'+note(icon('Notion')+'Uppgifter från Notion')+'<div class="facts4" style="opacity:'+(.35+.65*smooth((u-j*5.2)*2.5))+'">'+fields[0]+'　 ·　 '+fields[1]+' per person<br><strong>'+fields[2]+' × '+fields[1]+' = '+fields[3]+'</strong></div>'+note('Exempel på prisberäkning · Ingen bokning görs.')
+ if(u>3.8&&u<6)point('.choice1',4.1)
+ }
+ if(n===5){
+ tab=2
+  const portrait='<svg viewBox="0 0 80 80" aria-label="Sofia"><circle cx="40" cy="40" r="40" fill="#ffdbad"/><path fill="#9d3658" d="M13 69Q40 43 67 69Q40 91 13 69"/><path fill="#883d24" d="M12 55Q4 5 40 4Q76 4 69 60L59 65L21 65Z"/><ellipse cx="40" cy="36" rx="23" ry="25" fill="#f3b482"/><path fill="#9a482b" d="M14 37Q8 9 37 7Q69 4 66 40Q43 30 39 15Q30 29 14 37"/><g stroke="#452929" fill="none" stroke-width="2"><circle cx="30" cy="37" r="8"/><circle cx="50" cy="37" r="8"/><path d="M38 37h4M34 50Q40 56 46 50"/></g><circle cx="30" cy="37" r="2"/><circle cx="50" cy="37" r="2"/></svg>'
+ body='<div class="wa"><div class="top">'+portrait+'<div><strong>Sofia · Bryggan</strong><br>online</div><span style="margin-left:auto">WhatsApp</span></div><div class="balloon">Jag har gjort en Skill som granskar kundmejl före utskick. Vill du ha den?</div>'+(u>3?'<div class="balloon out">Ja tack! 😊</div>':'')+(u>4.8?'<div class="balloon">'+pack(review,u<7?'Hämta bilaga':'✓ Sparad i Hämtade filer')+'</div>':'')+'</div>'
+ if(u>5&&u<7.3)point('.zip4',5.95)
+ }
+ if(n===6){
+ body=note('Hämtade filer　 /　 Förhandsgranskning')+head('Sofias SKILL.md')+card('Granska ett färdigt kundmejl mot underlaget. Markera löften om bokningar eller rabatter som saknar stöd. Skriv inte om mejlet och skicka ingenting.')+(u>3.7?btn('Plugins → Add → Upload plugin'):'')
+ if(u>4)point('.cta',4.9)
+ }
+ if(n===7){
+ body=head('Hämtade filer')+note(book+'.zip')+pack(review,'✓ Markerad')+btn('Öppna')
+ point('.cta',1.7)
+ }
+ if(n===8){
+ body=head('Installerade Skills')+active(book,'Mitt recept för bokningsförfrågningar.')+active(review,'Sofias recept för att granska kundmejl.')+(u>1.1?ok('✓　Båda är aktiverade'):'')
+ }
+ const frame='<div class="window s4"><div class="bar">01 / 02　·　Emma skapar</div>'+(tab===2?body:'<nav>'+apps.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+'<div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
+ mouse.hidden=!el
+ if(el){
+ const r=el.getBoundingClientRect(),h=host.getBoundingClientRect()
+ mouse.style.left=((1-f)*.75*h.width+f*(r.left-h.left+.6*r.width))+'px'
+ mouse.style.top=((1-f)*.7*h.height+f*(r.top-h.top+.6*r.height))+'px'
+ mouse.style.transform='scale('+(1-.28*Math.sin(Math.PI*cl((f-.85)/.15)))+')'
+ }
+}
+
 const L4 = {
   "tools": [
     "Claude",
@@ -840,31 +925,58 @@ const L4 = {
     "Du gör en återanvändbar instruktion för en viss uppgift."
   ],
   "scenes": [
-    {
-      "label": "Emma skapar",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude  /  Ny Skill",
-      "messages": [
-        [
-          "EMMA",
-          "Använd receptet Grupp­svar när en kund frågar om en gruppbokning."
-        ],
-        [
-          "STEG 1 OCH 2",
-          "Läs produktbladet i Notion. Kontrollera gruppstorleken och räkna ut priset."
-        ],
-        [
-          "STEG 3",
-          "Fråga efter uppgifter som saknas. Lämna svaret som utkast."
-        ]
-      ]
-    },
+{
+  "label": "Emma skapar",
+  "view": "skills",
+  "duration": 68,
+  "parts": [
+    [
+      0,
+      "Samma steg varje gång",
+      "Kan jag lära min AI-medarbetare hur jag brukar boka?"
+    ],
+    [
+      6,
+      "Jag beskriver arbetet",
+      "Jag vill ha ett recept som fungerar för alla våra upplevelser."
+    ],
+    [
+      14,
+      "Jag granskar receptet",
+      "Claude ska alltid fråga mig innan en bokning registreras."
+    ],
+    [
+      22,
+      "Jag installerar min Skill",
+      "Jag hämtar ZIP-filen och öppnar den i Claude."
+    ],
+    [
+      32,
+      "Ett recept, olika evenemang",
+      "Arbetsgången ligger i Skillen. Pris och längd hämtas från Notion."
+    ],
+    [
+      43,
+      "Sofia delar med sig",
+      "En kollega har redan gjort ett recept för att granska kundmejl."
+    ],
+    [
+      51,
+      "Vad får receptet göra?",
+      "Jag läser instruktionerna innan jag installerar Sofias Skill."
+    ],
+    [
+      57,
+      "Jag installerar Sofias Skill",
+      "Jag väljer hennes ZIP-fil i Claude."
+    ],
+    [
+      60,
+      "Två recept redo att användas",
+      "Jag kan skapa egna Skills och återanvända mina kollegors."
+    ]
+  ]
+},
     {
       "label": "Emma använder",
       "view": "chat",
@@ -1187,8 +1299,19 @@ let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4&&key!==5
-if(key===4||key===5){
+$('bank3').hidden=key!==4&&key!==5&&key!==6
+if(key===6){
+ if(prev!==6){
+ $('logos').classList.remove('trio')
+ $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
+ $('story').hidden=true
+ $('panel').querySelector('section').className=''
+ for(const id of ['phase','feed','app'])$(id).style.display='none'
+ buttons.forEach((b,j)=>b.className=j===3?'on':'')
+ prev=6
+ }
+ if(local>=-1)createSkillFilm(Math.max(0,local),sc)
+}else if(key===4||key===5){
  if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
