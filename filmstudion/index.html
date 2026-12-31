@@ -104,8 +104,49 @@ h3{padding:.5em .9em}
 #projectDemo .finish .docs{margin-top:.26em}
 #projectDemo .finish .line{margin:.25em 0}
 #projectDemo .menu{top:1.5em}
+#testB{position:absolute;inset:0;background:#fff;color:#202e37;overflow:hidden;border-radius:.32em;container-type:size}
+#testB .screen{font:500 min(3.88cqw,4.1cqh)/1.32 system-ui;height:100%}
+#testB .bar{background:#7042a2;color:white;padding:.5em 1em;font-weight:650}
+#testB nav{display:flex;gap:.24em;background:#e6e9eb;padding:.45em .45em 0;font-size:.88em}
+#testB nav span{flex:1;padding:.55em .24em;text-align:center;border-radius:.54em .54em 0 0;white-space:nowrap;color:#526068}
+#testB nav .on{background:white;color:#131d25;font-weight:700}
+#testB svg{width:1.2em;height:1.2em}
+#testB .page{padding:.92em 1.15em}
+#testB .heading{font:bold 1.21em/1.18 Georgia;margin:.4em 0 .65em}
+#testB .meta{font-size:.83em;color:#586878;margin-bottom:.6em}
+#testB .mail{white-space:pre-line;line-height:1.42}
+#testB .draft{font-size:.95em}
+#testB .blue{background:#b4d7ff;color:#13376a}
+#testB .green{background:#d4f4dc;color:#11573f}
+#testB .action{display:inline-block;background:#1367b2;color:white;padding:.47em 1em;border-radius:.45em;margin-top:.75em;font-weight:600}
+#testB .chat{background:#faf9f5;height:100%}
+#testB .box{background:white;border:1px solid #dededb;box-shadow:0 3px 8px #0001;padding:.8em;border-radius:.9em;margin:.8em 0}
+#testB .go{display:block;width:1.9em;text-align:center;margin:.45em 0 0 auto;background:#c66841;padding:.3em;color:white;border-radius:.5em}
+#testB .answer{font:1.1em/1.42 Georgia;white-space:pre-line}
+#testB .kbd{position:absolute;bottom:6%;right:5%;background:#172a38ed;color:white;padding:.45em .85em;border-radius:.6em;border-bottom:3px solid #73869a;box-shadow:0 2px 6px #0003}
+#testB .slot{display:flex;border-top:1px solid #e6e5e3;padding:.32em;align-items:center;font-size:.94em}
+#testB .slot time{width:4em;color:#757570}
+#testB .slot span{padding:.34em .6em;border-radius:.3em;flex:1;background:#edf0f7}
+#testB .slot .open{background:#edf8f2;color:#176346;border:1px dashed #7eb697}
+#testB .slot .saved,#testB .saved{background:#d9ecff;color:#184d83;border-left:.3em solid #418ed3;padding:.7em}
+#testB .form{border:1px solid #ddd;border-radius:.55em;padding:.9em;box-shadow:0 5px 15px #0001}
+#testB .prop{padding:.45em 0;border-top:1px solid #eee}
+#testB .prop span{color:#777;display:inline-block;width:38%}
+#testB .sent{text-align:center;margin-top:12%}
+#testB .check{margin:auto;border-radius:50%;background:#d3f2e3;color:#19775a;font-size:2em;width:1.7em;line-height:1.7}
+#testB .pointer{position:absolute;width:1.1em;height:1.45em;background:#15191c;clip-path:polygon(0 0,100% 58%,58% 58%,80% 91%,57% 100%,36% 66%,0 87%);pointer-events:none}
+#testB .page{padding:.68em .95em}
+#testB .answer{font-size:1.04em;line-height:1.24}
+#testB .mail{line-height:1.27}
+#testB .chat .box{padding:.48em .7em;margin:.48em 0}
+#testB .slot{padding:.2em}
+#testB .prop{padding:.33em 0}
+#testB .form{padding:.7em}
+#testB .draft{font-size:.94em}
+#testB .heading{margin:.25em 0 .4em}
+#testB .kbd{bottom:4%;right:3%}
 </style>
-<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div></section></aside><div id="logos"></div>
+<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
@@ -243,6 +284,71 @@ function projectDemo(t,sc){
  mouse.style.cssText='left:'+x+'%;top:'+y+'%;opacity:'+cl(37-t)
 }
 
+function testBooking(t,sc){
+ const host=$('testB'),part=sc.parts.findLastIndex(x=>x[0]<=t)
+ if(t>=0){$('title').textContent=sc.parts[part][1];$('sub').textContent=sc.parts[part][2]}
+ const tab=t<6?0:t<18?1:t<23?0:t<35?2:0
+ const question='Hej!\n\nVi är 14 personer som vill boka Chokladkväll vid havet nästa fredag. Vad kostar det, ingår kaffe och kan ni bekräfta bokningen?'
+ const first='Hej!\nVad roligt att ni vill komma på Chokladkväll vid havet!\n\n'
+ const pending='Jag ska kontrollera om tiden är ledig. '
+ const rest='Jag återkommer om priset och om kaffe ingår.\n\nVänliga hälsningar\nEmma, Bryggan'
+ const draft=first+pending+rest
+ const confirmation='Jag har kollat kalendern. Fredag 22 januari kl. 18–20 passar utmärkt! Jag bekräftar bokningen för 14 personer. '
+ const type=(s,a,d)=>s.slice(0,Math.floor(s.length*cl((t-a)/d)))
+ const heading=s=>'<div class="heading">'+s+'</div>',meta=s=>'<div class="meta">'+s+'</div>'
+ const action=s=>'<span class="action">'+s+'</span>'
+ const mark=(s,f)=>'<span class="blue">'+s.slice(0,Math.ceil(f*s.length))+'</span>'+s.slice(Math.ceil(f*s.length))
+ let html='',keys='',target='',motion=0
+ const point=(selector,start)=>{target=selector;motion=smooth((t-start)/.75)}
+ if(t<6||t>=18&&t<19.3){
+ html=meta('←　INKORG　　　TILL EMMA')+heading('Chokladkväll vid havet')+'<div class="mail">'+(t<6?mark(question,cl((t-2)/1.3)):question)+'</div>'+action('↩　Svara')
+ if(t>=3.4&&t<5)keys='Ctrl + C'
+ if(t>=18)point('.action',18)
+ else if(t>4.8)point('.tab1',4.9)
+ else point('.mail',1.8)
+ }else if(t<18){
+ html=meta('Projects　/　Bryggan – AI-medarbetaren')
+ if(t<9.5){
+ html+=heading('Bryggan – AI-medarbetaren')+'<div class="box mail">'+(t<7.3?'How can I help you today?':question)+'<span class="go">↑</span></div>'
+ if(t>=7.3&&t<8.65)keys='Ctrl + V'
+ if(t>8.5)point('.go',8.55);else point('.box',6)
+ }else{
+ html+='<div class="box">Vi är 14 personer som vill boka …</div>'+icon('Claude')+(t<10.7?' Claude tänker'+'.'.repeat(1+Math.floor((t-9.5)*2)):'<div class="answer">'+mark(type(draft,10.7,2.4),cl((t-15)/1.1))+'</div>')
+ if(t>=16.1&&t<17.45)keys='Ctrl + C'
+ if(t>17)point('.tab0',17.1);else if(t>14.7)point('.answer',14.7)
+ }
+ }else if(tab===0&&t<43){
+ let line=t<36?pending:t<37?mark(pending,t-36):'<span class="green">'+type(confirmation,37,3.8)+'</span>'
+ html=meta('↩　Svara　 ·　 Till kunden')+heading('Sv: Chokladkväll vid havet')+'<div class="mail draft">'+(t<20.3?'│':first+line+rest)+'</div>'+action('Sänd　➤')
+ if(t>=20.3&&t<21.7)keys='Ctrl + V'
+ if(t<22)point('.draft',19.3);else if(t<23)point('.tab2',22);else if(t>=41)point('.action',41.3)
+ }else if(tab===2){
+ html=meta('Bryggan　 /　 10 Bokningskalender')+heading('Fredag 22 januari 2027')
+ const slot=(time,label,cls='')=>'<div class="slot"><time>'+time+'</time><span class="'+cls+'">'+label+'</span></div>'
+ if(t<27||t>=32.5){
+ html+=meta('Verkstaden　 ·　 Dagsvy')+slot('16–17','Personalmöte')+slot('17–18','Förberedelser')+(t<27?slot('18–19','＋ Ledig','open')+slot('19–20','Ledig','open'):slot('18–20','Chokladkväll vid havet<br>14 personer · Emma','saved'))+slot('20–21','Städning')
+ if(t<27)point('.open',25.6)
+ else{html+='<div class="green">✓　Bokningen är sparad</div>';point('.tab0',34)}
+ }else{
+ const prop=(key,val,start)=>'<div class="prop"><span>'+key+'</span>'+(t>=start?val:'—')+'</div>'
+ html+='<div class="form"><strong>'+ (type('Chokladkväll vid havet',27,1.3)||'Ny bokning')+'</strong>'+prop('Tid','18.00–20.00',28.5)+prop('Lokal','Verkstaden',29.2)+prop('Deltagare','14 personer',30)+prop('Ansvarig','Emma',30.7)+action('Spara bokning')+'</div>'
+ point('.action',31.4)
+ }
+ }else html='<div class="sent"><div class="check">✓</div>'+heading('Meddelandet har skickats')+'Chokladkväll vid havet<br>22 januari · kl. 18–20 · 14 personer</div>'
+ const frame='<div class="screen"><div class="bar">02 / 02　·　Emma testar</div><nav>'+['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Kalender'].map((a,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+a+'</span>').join('')+'</nav><div class="page '+(tab===1?'chat':'')+'">'+html+'</div>'+(keys?'<div class="kbd">'+keys+'</div>':'')+'<div class="pointer"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const cursor=host.querySelector('.pointer'),el=target&&host.querySelector(target)
+ cursor.hidden=!el
+ if(el){
+ const r=el.getBoundingClientRect(),h=host.getBoundingClientRect(),select=t<6&&target==='.mail'||target==='.answer'
+ let f=select?cl((t-(t<6?2:15))/(t<6?1.3:1.1)):.54
+ let x=r.left-h.left+r.width*f,y=r.top-h.top+r.height*f
+ cursor.style.left=(x*motion+h.width*.72*(1-motion))+'px'
+ cursor.style.top=(y*motion+h.height*.56*(1-motion))+'px'
+ cursor.style.transform='scale('+(Math.abs(t-[6,9.5,18,19.3,23,27,32.5,35,43].find(v=>v>t))<.2?.76:1)+')'
+ }
+}
+
 const L2 = {
   "tools": [
     "Claude"
@@ -315,31 +421,53 @@ const L2 = {
     ]
   ]
 },
-    {
-      "label": "Emma använder",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude Projects  /  Kundservice",
-      "messages": [
-        [
-          "EMMA",
-          "Svara kunden i projektet Bryggans kundservice."
-        ],
-        [
-          "AI",
-          "Hej! Vad roligt att ni vill skapa tillsammans. Vilket datum passar er?"
-        ],
-        [
-          "EMMA",
-          "Bra, tonen passar Bryggan och ingen bokning är bekräftad."
-        ]
-      ]
-    }
+{
+  "label": "Emma testar",
+  "duration": 47,
+  "view": "booking",
+  "parts": [
+    [
+      0,
+      "Ett första test",
+      "Jag kopierar kundens mejl."
+    ],
+    [
+      6,
+      "Samma projekt",
+      "Jag klistrar in frågan utan att upprepa instruktionerna."
+    ],
+    [
+      10.7,
+      "Ett svarsförslag",
+      "AI saknar pris och uppgifter om kaffe. Jag behöver också kontrollera tiden."
+    ],
+    [
+      18,
+      "Tillbaka till inkorgen",
+      "Jag klistrar in utkastet i mitt svar."
+    ],
+    [
+      23,
+      "Är tiden ledig?",
+      "Jag kontrollerar att lokalen är ledig från kl. 18 till 20."
+    ],
+    [
+      27,
+      "Jag bokar tiden",
+      "Jag lägger själv in 14 personer i kalendern."
+    ],
+    [
+      35,
+      "Jag bekräftar bokningen",
+      "Jag kompletterar utkastet med tiden jag just bokade."
+    ],
+    [
+      43,
+      "Svaret är skickat",
+      "AI förbereder. Emma granskar, kompletterar och fattar beslut."
+    ]
+  ]
+}
   ]
 }
 const L3 = {
@@ -760,17 +888,19 @@ $('sub').textContent=end?'Välj en återkommande uppgift i din egen vardag.':int
 let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
-if(key===2){
- if(prev!==2){
+$('testB').hidden=key!==3
+if(key===2||key===3){
+ if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML='<span>'+icon('Claude')+'Claude</span>'
  $('story').hidden=true
  $('panel').querySelector('section').className=''
  for(const id of ['phase','feed','app'])$(id).style.display='none'
  buttons.forEach((b,j)=>b.className=j===1?'on':'')
- prev=2
+ prev=key
  }
- if(local>=-1)projectDemo(Math.max(0,local),sc)
+ if(key===3)testBooking(Math.max(0,local),sc)
+ else if(local>=-1)projectDemo(Math.max(0,local),sc)
 }else if(i===0){
  if(prev!==0){
  $('logos').classList.add('trio')
