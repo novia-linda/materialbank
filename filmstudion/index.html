@@ -192,9 +192,23 @@ h3{padding:.5em .9em}
 #bank3 .grid3 div{padding:.27em .26em;line-height:1.13;overflow-wrap:anywhere}
 #bank3 .grid3+.msg3,#bank3 .grid3+.good{padding:.42em;margin:.42em 0;font-size:.94em}
 #bank3 .rest svg{margin:0}
+#bank3 .testing .bar{background:#7042a2}
+#bank3 .testing .page{padding:.68em .95em}
+#bank3 .testing .reply{line-height:1.27}
+#bank3 .testing .row{padding:.32em .1em}
+#bank3 .testing .msg3{padding:.55em .75em;margin:.3em 0 .45em .65em}
+#bank3 .testing .cta{margin:.23em 0}
+#bank3 .shortcut{position:absolute;bottom:5%;right:5%;background:#162e37;color:white;padding:.5em 1em;border-radius:.6em}
+#bank3 .thought{font:1.26em/1.35 Georgia;background:#fff0d9;color:#513422;border-radius:1em 1em 1em 0;padding:.85em;margin:.6em 0}
+#meeting3{position:absolute;top:11%;max-width:min(86%,27em);font-size:clamp(14px,min(2vw,3vh),32px);color:#163d42;background:#fff9ed;padding:.8em 1.15em;box-shadow:0 .45em 1em #17333b22;border-radius:1em}
+#meeting3.emma{right:51%;border-bottom-right-radius:0}
+#meeting3.sofia{left:51%;border-bottom-left-radius:0;background:#ffe6ec;color:#722844}
+#meeting3 b{letter-spacing:.13em}
+@media(max-aspect-ratio:1/1){#meeting3.emma{right:11%}#meeting3.sofia{left:11%}#meeting3{top:14%;max-width:78%}}
+@media(max-height:500px){#meeting3{top:12%;font-size:12px;max-width:40%}}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
-<button id="studio">Regissörsläge ▾</button>
+<div id="meeting3" hidden></div><button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
 <select aria-label="Hastighet" id="speed"><option value="0.25">0,25 ×</option><option value="0.5">0,5 ×</option><option value="0.75">0,75 ×</option><option value="1" selected>Normal hastighet</option><option value="1.5">1,5 ×</option></select>
@@ -615,6 +629,75 @@ function bankFilm(t,sc){
  cursor.style.top=((1-progress)*.45*b.height+progress*(r.top-b.top+.6*r.height))+'px'}
 }
 
+function testKnowledge(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(a=>t>=a[0]),[start,title,sub]=sc.parts[n],u=t-start
+ $('title').textContent=title;$('sub').textContent=sub
+ const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',reply=s=>'<div class="reply">'+icon('Claude')+s+'</div>'
+ const typed=(s,begin,len)=>s.slice(0,Math.floor(s.length*cl((u-begin)/len)))
+ const mail='Hej! Vi är ett arbetslag på 12 personer som gärna skulle komma på en chokladkväll hos er nästa fredag. Vad kostar det? Hur länge håller ni på? Ingår kaffe? Får vi ta hem chokladen vi har gjort?'
+ const fact='Deltagarna får ta hem den choklad de själva tillverkat under kvällen.'
+ const fresh=note('Bryggan – AI-medarbetaren　 /　 Ny chatt')
+ const tabs=['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Notion','Kalender']
+ let tab=1,body='',point='',progress=0,keys=''
+ function aim(sel,at){point=sel;progress=smooth((u-at)/.75)}
+ if(n===0){
+ tab=0
+ const split=Math.floor(mail.length*cl((u-5)/1.2))
+ body=note('INKORG　 /　 Maria → Emma')+head('Chokladkväll vid havet')+'<div class="question"><span style="background:#bedcff">'+mail.slice(0,split)+'</span>'+mail.slice(split)+'</div><br>Hälsningar<br>Maria'
+ if(u>=6.15&&u<7.4)keys='Ctrl + C'
+ if(u>7)aim('.tab1',7);else aim('.question',4.6)
+ }
+ if(n===1){
+ body=fresh+ask(typed('Använd vår kunskapsbank i Notion. Läs utan att göra några ändringar.',0,2.1)+(u>=2.6?'<br><br>'+mail:''))+btn('Skicka ↑')
+ if(u>=2.6&&u<4)keys='Ctrl + V'
+ if(u>=4)aim('.cta',4)
+ }
+ if(n===2){
+ body=icon('Claude')+'　→　'+icon('Notion')+' Bryggan'+head('Chokladkväll vid havet')
+ const rows=['Produktblad　 ·　 6–16 personer','Längd　 ·　 2 timmar','Prislista　 ·　 49 € per person','Material, handledning och kaffe ingår','Ta hem chokladen? Uppgift saknas.']
+ body+=rows.map((r,j)=>'<div class="row" style="opacity:'+smooth((u-j*1.12)*2.5)+';color:'+(j===4?'#965211':'#146153')+'">'+(j===4?'?　':'✓　')+r+'</div>').join('')
+ if(u>5.8)body+='<div class="good" style="font-size:1.16em;text-align:center"><strong>12 × 49 € = 588 €</strong></div>'
+ }
+ if(n===3){
+ body=note('Claude　 /　 Utkast till Maria')+'<div class="reply">'+typed('Hej Maria!',0,.25)+'<p>'+typed('Vad roligt att ni vill komma på chokladkväll! Aktiviteten tar två timmar och kostar 49 € per person, totalt 588 € för er tolv. Material, handledning och kaffe ingår.',.25,2.4)+'</p>'+typed('Jag återkommer om tiden och om ni får ta hem chokladen.',2.65,1.1)+(u>3.75?'<br><br>Vänliga hälsningar<br>Emma, Bryggan':'')+'</div>'
+ }
+ if(n===4){
+ body=reply('Intern kommentar till Emma')+head('Två saker återstår')+card('Får deltagarna ta hem chokladen? Det framgår inte av produktbladet.')+card('Vilken tid passar gruppen? Kontrollera datum, tid och lokal innan du bekräftar.')
+ }
+ if(n===5){
+ body=note('PERSONALMÖTE　 /　 BRYGGAN')+head('Emma och Sofia')+ask('Får deltagarna ta hem chokladen de tillverkar?')+(u>=5?ok('Sofia: Ja, självklart! Det ingår i upplevelsen.'):'')
+ }
+ if(n===6){
+ body=fresh+ask(typed('Sofia har bekräftat att deltagarna får ta hem sin egen choklad. Var hör beskedet hemma? Föreslå en ändring och vänta på mitt godkännande.',0,3.8))
+ if(u>=4)body+=reply('Jag föreslår ett tillägg i produktbladet för Chokladkväll vid havet.')+card('”'+fact+'”')
+ if(u>=7.4)body+=btn('Godkänn uppdateringen')
+ if(u>=8)aim('.cta',8)
+ }
+ if(n===7){
+ tab=2
+ body=note('03 Tjänster　 /　 TJ-05')+head('Chokladkväll vid havet')+card('2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe ingår.')+ok(typed(fact,.35,1.8))+(u>3?note('✓　Sparat och återläst i Notion'):'')
+ if(u>4.8)aim('.tab1',4.9)
+ }
+ if(n===8){
+ body=fresh+ask(typed('Får deltagarna ta hem chokladen efter en Chokladkväll vid havet?',0,1.9))
+ if(u>=2)body+=note(icon('Notion')+' Läser produktbladet i Notion …')
+ if(u>=3.3)body+=reply('Ja, deltagarna får ta hem den choklad de själva har tillverkat under kvällen.')+ok('Källa · 03 Tjänster → Chokladkväll vid havet')
+ if(u>6.8)aim('.tab3',6.9)
+ }
+ if(n===9){
+ tab=3
+ body=note('10 Bokningskalender　 /　 Emma')+head('Vilken tid passar Maria?')+card('Nästa fredag　 ·　 12 personer<br>Önskad starttid saknas.')+note('Emma behöver själv')+['fråga Maria om datum och tid','kontrollera lokal och hela tidsintervallet','registrera bokningen och bekräfta'].map((x,j)=>u>j*.82?'<div class="row">□　'+x+'</div>':'').join('')
+ if(u>3.4)body=head('Emma funderar …')+'<div class="thought">”Det här gör jag ju på samma sätt varje gång. Kunde jag lära min AI-medarbetare hur jag brukar göra?”</div>'+note('Nästa steg　 /　 Lektion 4')
+ }
+ const frame='<div class="window testing"><div class="bar">02 / 02　·　Emma testar</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>'+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const mouse=host.querySelector('.mouse'),el=point&&host.querySelector(point)
+ mouse.hidden=!el
+ if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect(),f=point==='.question'?cl((u-5)/1.2):.57
+ mouse.style.left=((1-progress)*.7*b.width+progress*(r.left-b.left+f*r.width))+'px'
+ mouse.style.top=((1-progress)*.58*b.height+progress*(r.top-b.top+f*r.height))+'px'}
+}
+
 const L3 = {
   "tools": [
     "Claude",
@@ -702,31 +785,63 @@ const L3 = {
     ]
   ]
 },
-    {
-      "label": "Emma använder",
-      "view": "notion",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Notion  /  Kunskapsbank",
-      "messages": [
-        [
-          "EMMA",
-          "Läs produktbladet och räkna ut priset. Du får bara läsa."
-        ],
-        [
-          "KERAMIKKVÄLL  ·  PRODUKTBLAD",
-          "6–16 deltagare  ·  65 € per person\n2,5 timmar med material, handledning och kaffe."
-        ],
-        [
-          "AI",
-          "Åtta personer ryms inom gruppgränsen. 8 × 65 € = 520 € totalt."
-        ]
-      ]
-    }
+{
+  "label": "Emma testar",
+  "duration": 76,
+  "view": "testbank",
+  "parts": [
+    [
+      0,
+      "Ett nytt kundmejl",
+      "Maria vill boka en chokladkväll för tolv personer."
+    ],
+    [
+      8,
+      "En ny projektchatt",
+      "Nu ska vi se om du hittar informationen själv."
+    ],
+    [
+      13,
+      "Claude läser i Notion",
+      "Den här gången behöver jag inte öppna Excel."
+    ],
+    [
+      21,
+      "Ett nästan färdigt svar",
+      "Claude hittar priset och räknar för tolv personer."
+    ],
+    [
+      30,
+      "Vad saknas?",
+      "Jag behöver kontrollera två saker innan jag svarar."
+    ],
+    [
+      35,
+      "Personalmöte på Bryggan",
+      "Jag frågar Sofia vad som gäller."
+    ],
+    [
+      45,
+      "Jag ber om ett förslag",
+      "Jag vill se exakt vad som ska ändras först."
+    ],
+    [
+      54,
+      "Ett nytt besked",
+      "Nu kan nästa kollega hitta svaret i produktbladet."
+    ],
+    [
+      60,
+      "Finns svaret kvar?",
+      "Jag testar i en ny chatt och kontrollerar källan."
+    ],
+    [
+      68,
+      "Samma steg varje gång",
+      "Jag sköter fortfarande bokningen själv."
+    ]
+  ]
+}
   ]
 }
 const L4 = {
@@ -1029,6 +1144,45 @@ let u=group(e,s*.31,1.26);arms.push(u);m(u,coat,0,-.225,0,.11,.32,.12);m(u,skin,
 add(head,new T.Mesh(new T.TorusGeometry(.082,.012,8,24,2.08),new T.MeshBasicMaterial({color:0x852d32})),0,-.103,.421).rotation.z=3.67
 m(head,skin,0,-.06,.446,.046,.039,.037)
 let shadow=m(scene,0xc58c62,0,.015,0,.51,.012,.31)
+const sofia=e.clone(),sh=sofia.children[3],sofiaShade=shadow.clone()
+scene.add(sofia,sofiaShade)
+sofia.visible=sofiaShade.visible=false
+sofia.scale.setScalar(.97)
+sofia.traverse(o=>{
+ if(o.material===materials[coat])o.material=materials[0x983f5f]??=new T.MeshStandardMaterial({color:0x983f5f})
+ if(o.material===materials[hair])o.material=materials[0x99492c]??=new T.MeshStandardMaterial({color:0x99492c})
+ if(o.material===materials[0xffad39])o.material=materials[0xf7dec0]??=new T.MeshStandardMaterial({color:0xf7dec0})
+})
+sh.children[1].visible=false
+for(let dir of [-1,1]){
+ m(sh,0x99492c,.36*dir,-.07,-.15,.16,.46,.29)
+ add(sh,new T.Mesh(new T.TorusGeometry(.117,.012,8,36),new T.MeshBasicMaterial({color:0x473238})),dir*.154,.006,.455)
+}
+m(sh,0x473238,0,.01,.46,.048,.009,.009)
+function staffMeeting(local,f,z){
+ const t=local-35,respond=t>=5
+ e.position.x=shadow.position.x=-.64*f
+ head.rotation.y+=f*.45
+ head.rotation.x+=f*(respond?.07:.025)*Math.sin(t*5)
+ sofia.visible=sofiaShade.visible=f>.01
+ sofia.position.set(.66+(1-f)*1.8,.025,z)
+ sofiaShade.position.set(sofia.position.x,.015,z)
+ sofia.rotation.y=-.44;sh.rotation.y=-.28
+ sh.rotation.x=(respond?.04:.075)*Math.sin(t*4)
+ sofia.children[5].rotation.x=-.3-.74*smooth((t-4.9)*2)*(1-smooth(t-8))
+ if(f>0){
+ cam.position.lerp(new T.Vector3(0,1.5,z+Math.max(4.75,3.4/cam.aspect)),f)
+ cam.lookAt(.32*(1-f),1.37+.29*f,z)
+ }
+ const bubble=$('meeting3')
+ bubble.hidden=f<=0
+ if(f>0){
+ bubble.className=respond?'sofia':'emma'
+ bubble.style.opacity=f*smooth(Math.abs(t-5)*4)
+ bubble.innerHTML=respond?'<b>SOFIA</b>Ja, självklart! Det ingår i upplevelsen.':'<b>EMMA</b>Får deltagarna ta hem chokladen de tillverkar?'
+ }
+}
+
 let petals=Array.from({length:95},()=>m(scene,0xffb3bc,R()*10-5,R()*6,R()*15,.045,.016,.028,rock))
 let time=0,run=false,last=performance.now(),prev=-1,buttons=[],cl=x=>Math.min(1,Math.max(0,x)),smooth=x=>cl(x)**2*(3-2*cl(x))
 
@@ -1064,6 +1218,8 @@ function draw(){
 let i=chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=modules[i],u=time-starts[i],end=chosen<0&&u>=mod.duration,v=lessons[i],k=smooth(u-4)*(1-smooth(u-mod.duration+1)),z=10*i+10*(1-(1-cl(u/4))**1.25),walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
 let cut=5+mod.scenes[0].duration,p=i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(p?cut:5),key=2*i+p
 $('feed').style.opacity=phase<0&&p===0?smooth((cut-u)*2):1
+let meeting=key===5&&!solo?smooth((local-35)*1.25)*(1-smooth((local-44.2)*1.25)):0
+k*=1-meeting
 let W=innerWidth,H=$('stage').clientHeight,mobile=W<=innerHeight,w=Math.round(W*(mobile?1:1-.5*k)),h=Math.round(H*(mobile?1-.55*k:1))
 if(r.domElement.clientWidth!=w||r.domElement.clientHeight!=h)r.setSize(w,h)
 cam.aspect=w/h;cam.updateProjectionMatrix()
@@ -1073,6 +1229,7 @@ e.position.set(0,.026+Math.abs(step)*.062,z);shadow.position.z=z
 head.rotation.y=.46*k+.08*Math.sin(time*2);head.rotation.x=.045*Math.sin(time*3);eyes.forEach(o=>o.scale.y=time%3.8<.13?.007:.058)
 legs.forEach((l,j)=>{l.rotation.x=(j?1:-1)*step*.56;arms[j].rotation.x=-l.rotation.x*.84-(j?.87:.35)*k*(1+.2*Math.sin(time*3))})
 petals.forEach((o,j)=>{o.position.y=6-((j*2.83+time*.56)%6);o.position.x=4*Math.sin(j*73+time*.23);o.position.z=z+2-j%16;o.rotation.z=time+j})
+staffMeeting(local,meeting,z)
 if(!solo)r.render(scene,cam)
 $('panel').style.transform=mobile?'translateY('+100*(1-k)+'%)':'translateX('+100*(1-k)+'%)'
 $('caption').style.width=w+'px';$('caption').style.bottom=H-h+'px'
@@ -1086,18 +1243,19 @@ let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4
-if(key===4){
- if(prev!==4){
+$('bank3').hidden=key!==4&&key!==5
+if(key===4||key===5){
+ if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
  $('story').hidden=true
  $('panel').querySelector('section').className=''
  for(const id of ['phase','feed','app'])$(id).style.display='none'
  buttons.forEach((b,j)=>b.className=j===2?'on':'')
- prev=4
+ prev=key
  }
- if(local>=-1)bankFilm(Math.max(0,local),sc)
+ if(key===5)testKnowledge(local,sc)
+ else if(local>=-1)bankFilm(Math.max(0,local),sc)
 }else if(key===2||key===3){
  if(prev!==key){
  $('logos').classList.remove('trio')
