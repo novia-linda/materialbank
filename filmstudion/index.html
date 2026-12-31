@@ -248,6 +248,44 @@ h3{padding:.5em .9em}
 #bank3 .test4b .dim4{background:#eeeeeb;color:#777}
 #bank3 .test4b .sent4{text-align:center;margin:10% auto 0}
 #bank3 .test4b .seal4{border-radius:50%;background:#dbf3e5;color:#187456;width:1.9em;height:1.9em;line-height:1.9em;font-size:2em;margin:0 auto .35em}
+
+/* Lesson 5A only – the manual mail process */
+#bank3 .manual5 .bar{background:#155358}
+#bank3 .manual5 .page{padding:.69em .9em}
+#bank3 .manual5 .head{margin:.25em 0 .45em}
+#bank3 .manual5 .note{font-size:.77em}
+#bank3 .manual5 nav{font-size:.8em}
+#bank3 .manual5 .mail5{position:relative;padding:.58em .65em;margin:.32em 0;border-radius:.45em;background:#f3f5f4;border-left:.23em solid #bdc9c7;line-height:1.24}
+#bank3 .manual5 .mail5.sel5{background:#e2effd;border-color:#4086be}
+#bank3 .manual5 .mail5.done5{background:#f0f3f0;color:#6b756e;border-color:#91aa96}
+#bank3 .manual5 .from5{font-size:.77em;color:#52666b;margin-bottom:.14em}
+#bank3 .manual5 .mail5.done5 .from5{color:#5d6e65}
+#bank3 .manual5 .mail5 strong{display:block;font-size:.95em}
+#bank3 .manual5 .read5{padding:.72em;border:1px solid #dfe5e4;border-radius:.5em;line-height:1.4;margin:.5em 0;background:#fff}
+#bank3 .manual5 .addr5{display:grid;grid-template-columns:2.6em 1fr;gap:.22em .4em;align-items:center;font-size:.84em;margin:.28em 0 .64em}
+#bank3 .manual5 .field5{background:#f5f6f5;border:1px solid #e0e5e3;border-radius:.35em;padding:.33em .45em;min-height:1.85em;overflow-wrap:anywhere}
+#bank3 .manual5 .field5.live5{border-color:#5799c9;background:#edf5ff}
+#bank3 .manual5 .body5{min-height:3em;border:1px solid #dce5e1;border-radius:.45em;padding:.48em .62em;margin:.42em 0;font-size:.91em;line-height:1.33;white-space:pre-wrap}
+#bank3 .manual5 .original5{border-left:.21em solid #b5c3cb;padding:.34em .5em;background:#f4f6f7;color:#52636c;font-size:.76em;line-height:1.25;margin:.4em 0}
+#bank3 .manual5 .cta{margin:.25em 0;padding:.43em .72em;font-size:.92em}
+#bank3 .manual5 .sent5{background:#e3f2e8;color:#1b653e;border-radius:.4em;padding:.46em .65em;margin:.32em 0;font-size:.88em}
+#bank3 .manual5 .form5{display:grid;grid-template-columns:5.25em 1fr;gap:.31em .43em;align-items:center;font-size:.87em;margin:.5em 0}
+#bank3 .manual5 .form5 label{color:#60706e;font-size:.88em}
+#bank3 .manual5 .owner5{display:inline-block;background:#e4edf9;color:#214e77;padding:.15em .38em;border-radius:.35em;font-weight:650}
+#bank3 .manual5 .status5{display:inline-block;background:#eeedeb;color:#545e60;padding:.14em .48em;border-radius:1em;font-size:.87em}
+#bank3 .manual5 .task5{display:grid;grid-template-columns:3.85em 1fr 4.65em;gap:.4em;align-items:center;padding:.5em .38em;border-bottom:1px solid #e2e5e2;font-size:.84em;line-height:1.23}
+#bank3 .manual5 .task5 small{color:#5b6b69;font-size:.86em;letter-spacing:0;font-weight:500;display:block;margin-top:.17em}
+#bank3 .manual5 .task5.new5{background:#e6f4ea;border-radius:.3em}
+#bank3 .manual5 .task5 .id5{color:#536967;font-size:.8em}
+#bank3 .manual5 .team5{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin:.6em 0}
+#bank3 .manual5 .person5{border:1px solid #dfe5e1;border-radius:.5em;padding:.6em;font-size:.88em}
+#bank3 .manual5 .person5 strong{display:block;font-size:1.12em;margin-bottom:.18em;color:#155358}
+#bank3 .manual5 .person5 em{display:block;font-size:.83em;color:#58696a;font-style:normal;margin-top:.25em}
+#bank3 .manual5 .counter5{display:flex;justify-content:space-between;font-size:.85em;color:#38534f;align-items:center;padding:.4em .15em;margin-top:.35em}
+#bank3 .manual5 .counter5 strong{font-size:1.17em;color:#155358}
+#bank3 .manual5 .repeat5{display:grid;grid-template-columns:1fr 1fr;gap:.35em;margin:.63em 0}
+#bank3 .manual5 .repeat5 div{padding:.48em .6em;border-radius:.45em;background:#edf2f0;color:#254d47;font-size:.88em}
+#bank3 .manual5 .thought5{background:#fff0d9;color:#513422;border-radius:.6em;font:1.06em/1.3 Georgia;padding:.67em;margin:.6em 0}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -1156,6 +1194,71 @@ const L4 = {
     }
   ]
 }
+
+function manualMailFilm(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[n],u=t-start
+ $('title').textContent=title;$('sub').textContent=sub
+ const cases=[
+ {id:'BR-021',from:'Leverantören',subject:'Leveransbesked',short:'Försenad leverans',mail:'Hej! Leveransen blir två dagar försenad. Kan ni bekräfta att den nya leveransdagen fungerar?',owner:'Daniel',cc:'',task:'Kontrollera ny leveransdag',deadline:'2 feb',memo:'Daniel, kan du kontrollera den nya leveransdagen? Återkom senast 2 februari.'},
+ {id:'BR-022',from:'Lokaltidningen',subject:'Förslag till annonssamarbete',short:'Annonssamarbete',mail:'Hej! Vi erbjuder Bryggan annonsplats i vårt vårnummer. Vill ni få ett prisförslag?',owner:'William',cc:'Sofia',task:'Bedöm annonsförslaget',deadline:'—',memo:'William, bedöm förslaget. Sofia får kopia för kännedom.'},
+ {id:'BR-023',from:'Kristina',subject:'Vad ingår i keramikkvällen?',short:'Keramikkväll – vad ingår?',mail:'Hej! Vi är åtta personer. Vad ingår i priset för en keramikkväll?',owner:'Emma',cc:'',task:'Besvara kundens prisfråga',deadline:'—',memo:'Jag tar den här kundfrågan i min egen inkorg.'},
+ {id:'BR-024',from:'Maria',subject:'Begäran om kompensation',short:'Begäran om kompensation',mail:'Hej! Vi blev inte nöjda med vårt besök. Kan ni ge oss kompensation?',owner:'Sofia',cc:'',task:'Bedöm reklamationen',deadline:'—',memo:'Sofia, kan du bedöma reklamationen innan vi svarar kunden?'}
+ ]
+ const tabs=['✉ Infoinkorg','✉ Inkorgar',icon('Notion')+'Ärenden']
+ const head=x=>'<div class="head">'+x+'</div>',note=x=>'<div class="note">'+x+'</div>',btn=x=>'<span class="cta">'+x+'</span>',sent=x=>'<div class="sent5">✓　'+x+'</div>'
+ const typed=(x,at,dur)=>x.slice(0,Math.floor(x.length*cl((u-at)/dur)))
+ const prop=(x,on=false)=>'<div class="field5'+(on?' live5':'')+'">'+x+'</div>'
+ let tab=0,body='',aim='',progress=0
+ function point(sel,at,dur=.7){aim=sel;progress=smooth((u-at)/dur)}
+ function inbox(done,selected=-1){
+  return note('BRYGGANS SIMULERADE E-POST')+head('Infoinkorg　'+(4-done)+' nya')+cases.map((c,i)=>'<div class="mail5 m'+i+(i<done?' done5':i===selected?' sel5':'')+'"><div class="from5">'+(i<done?'✓ Fördelat　':'●　')+c.from+'</div><strong>'+c.subject+'</strong></div>').join('')
+ }
+ function read(c){
+  return note('INFOINKORG　/　Från '+c.from)+head(c.subject)+'<div class="read5">'+c.mail+'</div>'+btn('Vidarebefordra　↗')
+ }
+ function forward(c,fast=false){
+  const toAt=fast?.2:.8,ccAt=fast?.5:2,bodyAt=fast?.75:2.65,dur=fast?1:2.8,sendAt=fast?2.45:5.9
+  if(u>=sendAt)return note('INFOINKORG　/　Vidarebefordrat manuellt')+head(c.subject)+sent('Till '+c.owner+(c.cc?'　·　CC '+c.cc:'')+'.')+'<div class="body5">'+c.id+'　'+c.memo+'</div>'+note('Originalmejlet följer med. Ärendet är ännu inte registrerat i Notion.')
+  const to=typed(c.owner,toAt,fast?.42:.8),cc=c.cc?typed(c.cc,ccAt,fast?.42:.7):'—'
+  return note('INFOINKORG　/　Skriv vidarebefordran')+head('VB: '+c.subject)+'<div class="addr5"><span>Till</span>'+prop(to,u>=toAt&&u<bodyAt)+'<span>CC</span>'+prop(cc,u>=ccAt&&u<bodyAt&&!!c.cc)+'</div><div class="body5">'+typed(c.id+' – '+c.memo,bodyAt,dur)+'</div><div class="original5">Originalmejl · '+c.from+'<br>'+c.mail+'</div>'+btn('Skicka　➤')
+ }
+ function form(c,fast=false){
+  const a=fast?[.15,.42,.7,1.05,1.3,1.55]:[.4,1.35,2.2,3.8,4.7,5.55],end=fast?2.35:6.8
+  if(u>=end)return tasks(cases.indexOf(c)+1,true)
+  const values=[c.id,'1 feb 2027',c.task,c.owner,c.deadline,'Ny'],labels=['Ärende-ID','Datum','Kort ärende','Ansvarig','Deadline','Status']
+  return note(icon('Notion')+'GEMENSAM ÄRENDELISTA')+head('Ny arbetsuppgift')+'<div class="form5">'+labels.map((l,i)=>'<label>'+l+'</label>'+prop(u>=a[i]?(i===3?'<span class="owner5">'+values[i]+'</span>':i===5?'<span class="status5">'+values[i]+'</span>':typed(values[i],a[i],fast?.26:i===2?1.15:.45)):'',u>=a[i]&&u<(a[i+1]??end))).join('')+'</div>'+btn('Spara ärendet')
+ }
+ function tasks(count,flash=false){
+  return note(icon('Notion')+'GEMENSAM ÄRENDELISTA')+head('Arbetsuppgifter　'+count)+'<div class="task5"><span class="id5">ID</span><strong>Ärende / deadline</strong><strong>Ansvarig</strong></div>'+cases.slice(0,count).map((c,i)=>'<div class="task5'+(flash&&i===count-1?' new5':'')+'"><span class="id5">'+c.id+'</span><div><strong>'+c.task+'</strong><small>1 feb'+(c.deadline!=='—'?' · senast '+c.deadline:'')+'</small></div><div><span class="owner5">'+c.owner+'</span><small><span class="status5">Ny</span></small></div></div>').join('')+(flash?sent(cases[count-1].id+' sparad i ärendelistan.'):note('Ny = tilldelad, men ännu inte utförd.'))
+ }
+ function team(){
+  return note('BRYGGANS PERSONLIGA INKORGAR')+head('Mejlen är fördelade')+'<div class="team5">'+[['Daniel','Leveransbesked','1 nytt ärende'],['William','Annonssamarbete','1 nytt ärende'],['Emma','Keramikkväll','1 nytt ärende'],['Sofia','Reklamation','1 nytt ärende · 1 CC']].map(([name,topic,meta])=>'<div class="person5"><strong>✉　'+name+'</strong>'+topic+'<em>'+meta+'</em></div>').join('')+'</div>'+note('Kopia till Sofia är information – inte en extra arbetsuppgift.')
+ }
+ if(n===0){body=inbox(0,u>1.3?0:-1);if(u>1.5)point('.m0',1.6)}
+ if(n===1){body=read(cases[0]);if(u>3.7)point('.cta',3.8)}
+ if(n===2){body=forward(cases[0]);if(u>5&&u<5.9)point('.cta',5.0)}
+ if(n===3){tab=2;body=form(cases[0]);if(u>6&&u<6.8)point('.cta',6)}
+ if(n===4){tab=1;body=note('PERSONLIG INKORG　/　DANIEL')+head('Ny vidarebefordran')+'<div class="mail5 sel5"><div class="from5">Från Emma　·　BR-021</div><strong>VB: Leveransbesked</strong></div><div class="body5">'+cases[0].memo+'</div>'+note('Originalmejlet följer med.')+sent('En arbetsuppgift väntar på Daniel.')}
+ if(n===5){body=inbox(1,1);if(u>1.2)point('.m1',1.2)}
+ if(n===6){body=read(cases[1]);if(u>2.6)point('.cta',2.6)}
+ if(n===7){body=forward(cases[1]);if(u>5&&u<5.9)point('.cta',5)}
+ if(n===8){tab=2;body=form(cases[1]);if(u>6&&u<6.8)point('.cta',6)}
+ if(n===9){const c=cases[2];body=read(c);if(u>2.7)point('.cta',2.7)}
+ if(n===10){body=forward(cases[2],true);if(u>1.9&&u<2.45)point('.cta',1.9,.45)}
+ if(n===11){tab=2;body=form(cases[2],true);if(u>1.85&&u<2.35)point('.cta',1.85,.45)}
+ if(n===12){body=read(cases[3]);if(u>2.7)point('.cta',2.7)}
+ if(n===13){body=forward(cases[3],true);if(u>1.9&&u<2.45)point('.cta',1.9,.45)}
+ if(n===14){tab=2;body=form(cases[3],true);if(u>1.85&&u<2.35)point('.cta',1.85,.45)}
+ if(n===15){tab=1;body=team()}
+ if(n===16){tab=2;body=tasks(4)}
+ if(n===17){body=head('Nästan samma rutin varje gång')+'<div class="repeat5"><div>1. Läsa mejlet</div><div>2. Välja ansvarig</div><div>3. Skriva och skicka vidare</div><div>4. Registrera i listan</div></div><div class="counter5"><span>4 mejl</span><strong>4 manuella registreringar</strong></div><div class="thought5">Tänk om jag bara kunde välja kategori … och resten sköttes automatiskt?</div>'+note('Emma har fortfarande ansvaret för att fördela ärendena.')}
+ const frame='<div class="window manual5"><div class="bar">01 / 02　·　Emmas arbetsdag</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
+ mouse.hidden=!el
+ if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect();mouse.style.left=((1-progress)*.75*b.width+progress*(r.left-b.left+.64*r.width))+'px';mouse.style.top=((1-progress)*.72*b.height+progress*(r.top-b.top+.6*r.height))+'px';mouse.style.transform='scale('+(1-.25*Math.sin(Math.PI*cl((progress-.85)/.15)))+')'}
+}
+
 const L5 = {
   "tools": [
     "Make",
@@ -1167,27 +1270,99 @@ const L5 = {
   ],
   "scenes": [
     {
-      "label": "Emma skapar",
-      "view": "make",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Make  /  Nytt scenario",
-      "messages": [
+      "label": "Emma arbetar manuellt",
+      "view": "manualmail",
+      "duration": 100,
+      "parts": [
         [
-          "01   NOTION  ·  BEVAKA",
-          "Välj databasen 06 Inkommande ärenden. Bevaka ändringar."
+          0,
+          "En vanlig morgon på Bryggan",
+          "Fyra nya mejl i vår gemensamma infoinkorg."
         ],
         [
-          "02   MAKE  ·  FILTER",
-          "Gå vidare om kategorin är Kundärende och uppgift saknas."
+          5,
+          "Vem behöver få det här?",
+          "Leveransbeskedet hör till Daniel. Jag öppnar mejlet."
         ],
         [
-          "03   NOTION  ·  SKAPA",
-          "Kopiera rubrik och datum till 07 Arbetsuppgifter. Länka uppgiften till ärendet."
+          11,
+          "Jag vidarebefordrar",
+          "Till Daniel, med ärendenummer och en kort kommentar."
+        ],
+        [
+          19,
+          "Jag registrerar ärendet",
+          "Jag fyller i datum, uppgift, ansvarig, eventuell deadline och status."
+        ],
+        [
+          28,
+          "Två ställen, samma ärende",
+          "Daniel får originalmejlet och har en arbetsuppgift i Notion."
+        ],
+        [
+          34,
+          "Nästa mejl",
+          "Nu handlar det om marknadsföring."
+        ],
+        [
+          38,
+          "William tar hand om det",
+          "Det är ett erbjudande om annonsplats."
+        ],
+        [
+          43,
+          "Jag skriver igen",
+          "William får mejlet. Sofia får kopia för kännedom."
+        ],
+        [
+          51,
+          "Tillbaka till Notion",
+          "Jag registrerar annonsförslaget som Williams ärende."
+        ],
+        [
+          59,
+          "En fråga jag kan ta själv",
+          "Jag skickar den vidare till min egen inkorg."
+        ],
+        [
+          63,
+          "Jag skickar till mig själv",
+          "Då finns kundtråden på rätt ställe."
+        ],
+        [
+          67,
+          "Och registrerar igen",
+          "Jag behöver fortfarande komma ihåg arbetsuppgiften."
+        ],
+        [
+          71,
+          "Ett känsligare kundärende",
+          "Sofia behöver bedöma reklamationen."
+        ],
+        [
+          75,
+          "Jag vidarebefordrar till Sofia",
+          "Ingen kompensation utlovas till kunden."
+        ],
+        [
+          79,
+          "Samma registrering en gång till",
+          "Ärendet är nytt och väntar på Sofia."
+        ],
+        [
+          83,
+          "Alla har fått sitt",
+          "Fyra personliga inkorgar, men vi delar samma ärendelista."
+        ],
+        [
+          88,
+          "Inga ärenden är ännu klara",
+          "De är fördelade – arbetet återstår."
+        ],
+        [
+          93,
+          "Tänk om resten gick automatiskt?",
+          "Det enda som varierar är vem som tar hand om ärendet."
         ]
       ]
     },
@@ -1451,8 +1626,19 @@ let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7
-if(key===6||key===7){
+$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7&&key!==8
+if(key===8){
+ if(prev!==key){
+ $('logos').classList.remove('trio')
+ $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
+ $('story').hidden=true
+ $('panel').querySelector('section').className=''
+ for(const id of ['phase','feed','app'])$(id).style.display='none'
+ buttons.forEach((b,j)=>b.className=j===4?'on':'')
+ prev=key
+ }
+ if(local>=-1)manualMailFilm(Math.max(0,local),sc)
+}else if(key===6||key===7){
  if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
