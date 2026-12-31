@@ -386,6 +386,45 @@ h3{padding:.5em .9em}
 #bank3 .ai6 .compare6 p:last-child{border:0}
 #bank3 .ai6 .bottom6{background:#e3f1e8;color:#17563c;border-radius:.45em;padding:.55em .65em;font-size:.86em;line-height:1.3}
 #bank3 .ai6 .preview6{border-left:.21em solid #d98b4d;border-radius:.25em;background:#fdf4ea;color:#5e4733;padding:.5em .6em;margin:.38em 0;font-size:.85em}
+
+/* Lesson 6B only – clear and uncertain mail */
+#bank3 .test6 .bar{background:#7042a2}
+#bank3 .test6 .page{padding:.64em .9em}
+#bank3 .test6 .head{margin:.22em 0 .4em}
+#bank3 .test6 .note{font-size:.77em}
+#bank3 .test6 .case6{display:flex;justify-content:space-between;align-items:center;gap:.45em;margin:.2em 0 .46em;font-size:.81em;color:#52666b}
+#bank3 .test6 .case6 strong{color:#174f4f}
+#bank3 .test6 .subject6{font:bold 1.24em/1.17 Georgia;margin:.28em 0 .55em}
+#bank3 .test6 .original6{background:#f3f5f4;border-left:.23em solid #aebfb9;border-radius:.37em;padding:.57em .65em;margin:.4em 0;font-size:.89em;line-height:1.35}
+#bank3 .test6 .original6 small{display:block;color:#546a68;font-size:.79em;letter-spacing:0;font-weight:650;margin-bottom:.3em}
+#bank3 .test6 .summary6{background:#fff0df;border-left:.23em solid #d98b4d;color:#795024;border-radius:.37em;padding:.53em .65em;margin:.36em 0;font-size:.86em;line-height:1.28}
+#bank3 .test6 .summary6 strong{display:block;color:#88471e;margin-bottom:.22em}
+#bank3 .test6 .warn6{background:#fff0d9;color:#83521d;border-radius:.45em;padding:.59em .67em;margin:.42em 0;font-size:.87em;line-height:1.33}
+#bank3 .test6 .warn6 strong{display:block;margin-bottom:.22em}
+#bank3 .test6 .blocked6{background:#f8e6e2;color:#8f4036}
+#bank3 .test6 .pass6{background:#e5f3e8;color:#245e42}
+#bank3 .test6 .stamp6{display:inline-block;font-size:.8em;padding:.18em .42em;border-radius:.4em;background:#dceee2;color:#246246;font-weight:650}
+#bank3 .test6 .stamp6.wait6{background:#fff0d9;color:#82511f}
+#bank3 .test6 .mini6{display:flex;align-items:center;gap:.35em;color:#4f625e;font-size:.8em}
+#bank3 .test6 .review6{background:#e5f2e7;border:1px solid #cfe5d6;color:#255b40;border-radius:.55em;padding:.57em .65em;margin:.4em 0;font-size:.89em;line-height:1.3}
+#bank3 .test6 .review6 strong{display:block;margin-bottom:.2em}
+#bank3 .test6 .reviewbtn6{background:#1d6b4c}
+#bank3 .test6 .result6{border:1px solid #dae7de;background:#f4f8f4;border-radius:.5em;padding:.55em .62em;margin:.45em 0;font-size:.9em}
+#bank3 .test6 .result6 .taskid6{color:#456461;font-size:.8em}
+#bank3 .test6 .result6 strong{display:block;margin:.24em 0;color:#204e3f}
+#bank3 .test6 .result6 .status6{display:flex;justify-content:space-between;gap:.25em;font-size:.85em;margin-top:.4em}
+#bank3 .test6 .log6{margin:.4em 0;font-size:.83em}
+#bank3 .test6 .logrow6{display:grid;grid-template-columns:3.85em 1fr 4.8em;gap:.35em;align-items:start;padding:.5em .35em;border-bottom:1px solid #e1e7e1;line-height:1.23}
+#bank3 .test6 .logrow6 strong{display:block;color:#275147}
+#bank3 .test6 .logrow6 small{display:block;color:#62706a;letter-spacing:0;font-weight:500;font-size:.84em;margin-top:.22em}
+#bank3 .test6 .logrow6 .stamp6{font-size:.88em}
+#bank3 .test6 .testpair6{display:grid;grid-template-columns:1fr 1fr;gap:.45em;margin:.55em 0}
+#bank3 .test6 .testpair6>div{border-radius:.5em;border:1px solid #d7e6da;background:#eaf5ec;padding:.57em;font-size:.87em;line-height:1.28}
+#bank3 .test6 .testpair6>div:nth-child(2){background:#fff0d9;border-color:#f1ddbd}
+#bank3 .test6 .testpair6 strong{display:block;margin:.28em 0 .43em;color:#245e42}
+#bank3 .test6 .testpair6>div:nth-child(2) strong{color:#85521b}
+#bank3 .test6 .testpair6 p{margin:.36em 0}
+#bank3 .test6 .value6.wait6{background:#ffead0;color:#85521b;font-weight:700}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -1733,6 +1772,86 @@ function buildAIFlowFilm(t,sc){
  if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect();mouse.style.left=((1-progress)*.75*b.width+progress*(r.left-b.left+.64*r.width))+'px';mouse.style.top=((1-progress)*.72*b.height+progress*(r.top-b.top+.6*r.height))+'px';mouse.style.transform='scale('+(1-.25*Math.sin(Math.PI*cl((progress-.85)/.15)))+')'}
 }
 
+
+function testAIFlowFilm(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[n],u=t-start
+ $('title').textContent=title;$('sub').textContent=sub
+ const cases=[
+ {id:'BR-029',from:'Leverantören',subject:'Ändrad leveransdag för kaffet',mail:'Hej! Leveransen av kaffe blir på måndag i stället för fredag. Kan ni bekräfta att det fungerar?',cat:'Leverantörsfrågor',owner:'Daniel',summary:'Leverantören flyttar kaffeleveransen från fredag till måndag och ber om besked.',review:false,reason:'Tydlig leverantörsfråga.',task:'Kontrollera ny leveransdag'},
+ {id:'BR-030',from:'Maria',subject:'Tidigare löfte om kompensation',mail:'Hej! Vi var inte nöjda med vårt besök. Den jag pratade med lovade 20 % kompensation. Kan ni bekräfta det?',cat:'Reklamationer',owner:'Sofia',summary:'Maria uppger att hon tidigare lovats 20 % kompensation och ber om bekräftelse.',review:true,reason:'Tidigare löfte kan inte verifieras. Mänskligt beslut krävs.',task:'Bedöm reklamation och tidigare löfte'}
+ ]
+ const tabs=['✉ Infoinkorg','AI · Bedömning',icon('Make')+'Make',icon('Notion')+'Logg']
+ const head=x=>'<div class="head">'+x+'</div>',note=x=>'<div class="note">'+x+'</div>',ai=x=>'<span class="ai6label">'+x+'</span>',make=x=>'<span class="make6label">'+x+'</span>',human=x=>'<span class="human6label">'+x+'</span>'
+ const stamp=(x,wait=false)=>'<span class="stamp6'+(wait?' wait6':'')+'">'+x+'</span>',btn=(x,cls='')=>'<span class="cta '+cls+'">'+x+'</span>',sent=x=>'<div class="sent5">✓　'+x+'</div>'
+ let tab=0,body='',aim='',progress=0
+ function point(sel,at,dur=.7){aim=sel;progress=smooth((u-at)/dur)}
+ function original(c){return '<div class="original6"><small>ORIGINALMEJL　·　'+c.from+'</small>'+c.mail+'</div>'}
+ function meta(c,text=''){return '<div class="case6"><strong>'+c.id+'</strong><span>'+text+'</span></div>'}
+ function originalView(c,num){
+  return note('SIMULERAD INFOINKORG　/　TEST '+num)+meta(c,'Från '+c.from)+head(c.subject)+original(c)+note('Make ger AI originaltexten. Emma behöver inte först välja kategori.')
+ }
+ function aiView(c){
+  const values=[['Kategori',c.cat],['Sammanfattning',c.summary],['Granskning behövs',c.review?'Ja':'Nej – för fördelningen'],['Motivering',c.reason]]
+  return ai('AI · FÖRSLAG')+meta(c,'Test '+(c.review?2:1))+head('AI läser och bedömer')+'<div class="fields6">'+values.map(([l,v],i)=>'<label>'+l+'</label><div class="value6'+(u<.55+i*1.35?' pending6':c.review&&i===2?' wait6':'')+'">'+(u>=.55+i*1.35?(c.review&&i===2?'⚠　':'')+v:'…')+'</div>').join('')+'</div>'+note('AI föreslår. AI väljer inte mottagare och skickar inget.')
+ }
+ function checkView(c){
+  const checks=['Obligatoriska uppgifter finns','Tillåten kategori: '+c.cat,'Ärende-ID är nytt']
+  return make('MAKE · REGELKONTROLL')+meta(c)+head('Make kontrollerar')+checks.map((v,i)=>'<div class="check6'+(u>=.65+i*1.18?' pass6':'')+'"><span class="right6">'+(u>=.65+i*1.18?'✓':'○')+'</span>'+v+'</div>').join('')+(u>=4.1?(c.review?'<div class="warn6"><strong>⚠　Granskning behövs = Ja</strong>Regeln stoppar automatisk fördelning. Emma får granska originalet.</div>':'<div class="check6 pass6"><span class="right6">✓</span>Granskning behövs = Nej</div><div class="same6">'+c.cat+' → '+c.owner+'　·　CC —</div>'):'')+note(c.review?'Ingen vidarebefordran, arbetsuppgift eller kundsvar ännu.':'Mottagaren hämtas ur den fasta nyckeln.')
+ }
+ function personal(c){
+  return note('SIMULERAD PERSONLIG INKORG　/　'+c.owner.toUpperCase())+meta(c,'Från Bryggans infoinkorg')+head('VB: '+c.subject)+'<div class="summary6"><strong>AI-SAMMANFATTNING</strong>'+c.summary+'</div>'+original(c)+(c.review?'<div class="warn6"><strong>⚠　Beslut behövs</strong>Inget löfte om kompensation har godkänts.</div>':note('Ärendet är tilldelat. Daniel avgör om den nya leveransdagen fungerar.'))
+ }
+ function task(c){
+  return note(icon('Notion')+'GEMENSAM ÄRENDELISTA')+head('Arbetsuppgift skapad')+'<div class="result6"><span class="taskid6">'+c.id+'　·　3 feb 2027</span><strong>'+c.task+'</strong><div class="status6"><span>Ansvarig: <span class="owner5">'+c.owner+'</span></span><span class="status5">Ny</span></div>'+note('Deadline: —')+'</div>'+sent('Original och uppgift har samma ärende-ID.')+(c.review?note('Reklamationen väntar på Sofias bedömning. Ingen kompensation beslutad.') :note('Ingen kund- eller leverantörsbekräftelse har skickats.'))
+ }
+ if(n===0){
+  body=note('SIMULERAT SCENARIO　/　TESTKÖRNING')+head('Två mejl att prova')+cases.map((c,i)=>'<div class="mail5 m'+i+(i===0?' sel5':'')+'"><div class="from5">TEST '+(i+1)+'　·　'+c.id+'　·　'+c.from+'</div><strong>'+c.subject+'</strong></div>').join('')+(u<3.6?btn('▶ Kör test 1'):sent('Test 1 startat'))+note('Emma startar testet, men kategoriserar inte mejlet.')
+  if(u>2.65&&u<3.6)point('.cta',2.65)
+ }
+ if(n===1){body=originalView(cases[0],1)}
+ if(n===2){tab=1;body=aiView(cases[0])}
+ if(n===3){tab=2;body=checkView(cases[0])}
+ if(n===4){tab=0;body=personal(cases[0])}
+ if(n===5){tab=3;body=task(cases[0])}
+ if(n===6){
+  const c=cases[1]
+  body=note('SIMULERAD INFOINKORG　/　TEST 2')+meta(c,'Från Maria')+head(c.subject)+original(c)+(u<4.2?btn('▶ Kör test 2'):sent('Test 2 startat'))+note('Emma testar om flödet känner igen ett ärende som behöver granskning.')
+  if(u>3.1&&u<4.2)point('.cta',3.1)
+ }
+ if(n===7){tab=1;body=aiView(cases[1])}
+ if(n===8){tab=2;body=checkView(cases[1])}
+ if(n===9){
+  const c=cases[1]
+  body=human('EMMA · GRANSKNINGSVY')+meta(c,stamp('Väntar på granskning',true))+head('Emma öppnar originalmejlet')+original(c)+'<div class="summary6"><strong>AI FLAGGADE GRANSKNING</strong>'+c.reason+'</div>'+note('Inget har skickats vidare. Emma kontrollerar om fördelningen är rimlig.')
+ }
+ if(n===10){
+  const c=cases[1]
+  body=human('EMMA · MÄNSKLIGT BESLUT')+meta(c)+head('Vad får Make göra?')+'<div class="review6"><strong>Fördelning: Reklamationer</strong>Enligt reglerna är Sofia ansvarig. Jag godkänner att ärendet går vidare till henne.</div><div class="warn6"><strong>Skilj fördelning från sakbeslut</strong>Jag godkänner inte kompensation eller ett kundsvar.</div>'+(u<4.5?btn('Godkänn fördelning','reviewbtn6'):sent('Fördelning godkänd av Emma.'))+note('Maria har ännu inte fått något svar.')
+  if(u>3.1&&u<4.5)point('.reviewbtn6',3.1)
+ }
+ if(n===11){
+  const c=cases[1];tab=2
+  body=make('MAKE · FORTSÄTTER EFTER GODKÄNNANDE')+meta(c)+head('Fasta regler – nu får flödet fortsätta')+'<div class="same6">Reklamationer → Sofia　·　CC —</div><div class="process5">'+[['Mottagare','Sofia, enligt nyckeln'],['Vidarebefordrar','Original + AI-sammanfattning och markering'],['Registrerar','En arbetsuppgift · samma ID · Ny']].map(([l,v],i)=>'<div class="node5'+(u>=1+i*1.4?' done5':' wait5')+'"><span class="num5">'+(u>=1+i*1.4?'✓':i+1)+'</span><div><strong>'+l+'</strong><small>'+v+'</small></div><span class="tick5"></span></div>').join('')+'</div>'+note('Make utför det Emma har godkänt. Kompensation beslutas inte av flödet.')
+ }
+ if(n===12){body=personal(cases[1])}
+ if(n===13){tab=3;body=task(cases[1])}
+ if(n===14){
+  tab=3
+  body=note(icon('Notion')+'SIMULERAT RESULTAT · TEST 1 OCH 2')+head('Två ärenden, två vägar')+'<div class="log6"><div class="logrow6"><span>ID</span><strong>Ärende</strong><strong>Status</strong></div>'+cases.map(c=>'<div class="logrow6"><span>'+c.id+'</span><div><strong>'+c.owner+' · '+c.task+'</strong><small>'+(c.review?'Emma godkände fördelningen':'Automatisk fördelning')+'</small></div><div>'+stamp('Fördelat')+'<small>Uppgift: Ny</small></div></div>').join('')+'</div><div class="bottom6">2 fördelade mejl, 2 arbetsuppgifter. Inga kundsvar eller kompensationslöften.</div>'
+ }
+ if(n===15){
+  body=note('SIMULERAT TESTRESULTAT')+head('Båda testerna lyckades')+'<div class="testpair6"><div>'+ai('TEST 1')+'<strong>✓ Tydligt mejl</strong><p>AI bedömde.</p><p>Make fördelade.</p><p>Emma behövde inte öppna mejlet.</p></div><div>'+human('TEST 2')+'<strong>✓ Osäkert mejl</strong><p>AI flaggade.</p><p>Make väntade.</p><p>Emma granskade före fördelning.</p></div></div>'+note('Att stanna på rätt ställe är också ett gott testresultat.')
+ }
+ if(n===16){
+  body=head('Jag behöver inte läsa allt längre')+'<div class="repeat5"><div>AI läser och bedömer.</div><div>Make följer reglerna.</div><div>Emma granskar undantag.</div><div>Ansvarig tar beslut.</div></div><div class="thought5">Tänk om nästa steg är en agent som kan ta hand om vissa tydliga kundfrågor själv?</div>'+note('Nästa lektion: en självständigt arbetande agent, inom ett tydligt mandat.')
+ }
+ const frame='<div class="window manual5 auto5 ai6 test6"><div class="bar">02 / 02　·　Emma testar AI-flödet</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div><div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
+ mouse.hidden=!el
+ if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect();mouse.style.left=((1-progress)*.75*b.width+progress*(r.left-b.left+.64*r.width))+'px';mouse.style.top=((1-progress)*.72*b.height+progress*(r.top-b.top+.6*r.height))+'px';mouse.style.transform='scale('+(1-.25*Math.sin(Math.PI*cl((progress-.85)/.15)))+')'}
+}
+
 const L6 = {
   "tools": [
     "Make",
@@ -1801,27 +1920,94 @@ const L6 = {
       ]
     },
     {
-      "label": "Emma använder",
-      "view": "make",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Make  /  02 Godkännande",
-      "messages": [
+      "label": "Emma testar AI-flödet",
+      "view": "testaiautomail",
+      "duration": 116,
+      "parts": [
         [
-          "01   NOTION  ·  ARBETSUPPGIFT",
-          "Kontrollera lediga tider  ·  Emma\nVäntar på godkännande"
+          0,
+          "Dags att testa",
+          "Jag startar testet med två olika mejl."
         ],
         [
-          "02   EMMA",
-          "Jag har kollat kalendern. Det är ledigt kl. 18. Jag godkänner tiden och skickar svaret."
+          5,
+          "Test 1 – ett tydligt mejl",
+          "Leverantören vill ändra leveransdagen för kaffet."
         ],
         [
-          "03   NOTION  ✓",
-          "Emma har bekräftat bokningen.\nStatus uppdaterad till Klar."
+          11,
+          "AI bedömer innehållet",
+          "En leverantörsfråga. AI sammanfattar och bedömer att fördelningen inte behöver granskas."
+        ],
+        [
+          19,
+          "Make följer fasta regler",
+          "Förslaget klarar regelkontrollen. Fördelningsnyckeln pekar på Daniel."
+        ],
+        [
+          27,
+          "Daniel får original och sammanfattning",
+          "Make skickar internt i den simulerade inkorgen. Daniel avgör leveransfrågan."
+        ],
+        [
+          34,
+          "Arbetsuppgiften finns redan",
+          "Make registrerar i Notion. Jag behöver inte öppna mejlet."
+        ],
+        [
+          40,
+          "Test 2 – ett mer komplicerat mejl",
+          "Maria hänvisar till ett tidigare löfte om kompensation."
+        ],
+        [
+          47,
+          "AI känner igen ett undantag",
+          "AI föreslår Reklamationer, men flaggar att ett mänskligt beslut krävs."
+        ],
+        [
+          55,
+          "Make stannar",
+          "Kategorin är giltig, men granskningsbehovet gör att fördelningen pausas."
+        ],
+        [
+          63,
+          "Nu behöver jag läsa originalet",
+          "Jag granskar mejlet och ser vad kunden faktiskt har skrivit."
+        ],
+        [
+          71,
+          "Jag godkänner bara fördelningen",
+          "Sofia får bedöma reklamationen. Jag lovar inte kunden någon kompensation."
+        ],
+        [
+          79,
+          "Make får fortsätta",
+          "Nu vidarebefordrar Make och registrerar enligt den fasta nyckeln."
+        ],
+        [
+          86,
+          "Sofia får allt underlag",
+          "Originalmejlet, AI:s sammanfattning och information om att beslut behövs."
+        ],
+        [
+          93,
+          "Ett nytt ärende till Sofia",
+          "Arbetsuppgiften ligger kvar som Ny tills Sofia tar hand om den."
+        ],
+        [
+          99,
+          "Vi har kvar spårbarheten",
+          "Samma ärende-ID i original, vidarebefordran och ärendelistan."
+        ],
+        [
+          106,
+          "Att stanna är också att lyckas",
+          "AI hjälpte mig med bedömningen – Make följde reglerna i båda fallen."
+        ],
+        [
+          111,
+          "Nästa steg?",
+          "Kan en agent ta hand om vissa helt tydliga kundfrågor själv?"
         ]
       ]
     }
@@ -2004,7 +2190,7 @@ lessons.forEach((v,i)=>{
   introButton.onclick=()=>{if(chosen>=0)pick(INTRO_CHOICE);else{time=introAt;playing(true)}}
   $('clock').before(introButton)
  }
- let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of (i?[-1,0,1]:[-1]))group.append(new Option('L'+(i+1)+(i===4&&p>=0?(p===0?'A':'B'):i===5&&p===0?'A':'')+' · '+(p<0?(i?'Hela lektionen':'Introduktion'):modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)
+ let group=document.createElement('optgroup');group.label=(i+1)+' · '+v[0];for(let p of (i?[-1,0,1]:[-1]))group.append(new Option('L'+(i+1)+((i===4||i===5)&&p>=0?(p===0?'A':'B'):'')+' · '+(p<0?(i?'Hela lektionen':'Introduktion'):modules[i].scenes[p].label),i+':'+p));$('part').append(group);let b=document.createElement('button');b.textContent=i+1;b.title=v[0];b.onclick=()=>{if(chosen>=0)pick(i,phase);else{time=starts[i];playing(true)}};buttons.push(b);$('clock').before(b)
 })
 function draw(){
 let interlude=chosen===INTRO_CHOICE||(chosen<0&&time>=introAt&&time<starts[4]),i=interlude?4:chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=interlude?INTRO2:modules[i],u=time-(interlude?introAt:starts[i]),end=!interlude&&chosen<0&&u>=mod.duration,v=mod.content,k=smooth(u-(interlude?INTRO_LEAD-1:4))*(1-smooth(u-mod.duration+1)),route=1-(1-cl(u/4))**1.25,z=interlude?40+5*route:i===4?45+5*route:10*i+10*route,walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
@@ -2037,8 +2223,8 @@ let opacity=interlude?0:smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7&&key!==8&&key!==9&&key!==10&&key!==14
-if(key===10){
+$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7&&key!==8&&key!==9&&key!==10&&key!==11&&key!==14
+if(key===10||key===11){
  if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML='<span style="color:#a65c29">AI</span> + '+mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
@@ -2048,7 +2234,8 @@ if(key===10){
  buttons.forEach((b,j)=>b.className=j===5?'on':'')
  prev=key
  }
- if(local>=-1)buildAIFlowFilm(Math.max(0,local),sc)
+ if(key===11)testAIFlowFilm(Math.max(0,local),sc)
+ else if(local>=-1)buildAIFlowFilm(Math.max(0,local),sc)
  else {$('title').textContent='AI i automationen';$('sub').textContent='AI bedömer. Make utför enligt fasta regler.'}
 }else if(key===8||key===9||key===14){
  if(prev!==key){
