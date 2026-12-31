@@ -200,15 +200,16 @@ h3{padding:.5em .9em}
 #bank3 .testing .cta{margin:.23em 0}
 #bank3 .shortcut{position:absolute;bottom:5%;right:5%;background:#162e37;color:white;padding:.5em 1em;border-radius:.6em}
 #bank3 .thought{font:1.26em/1.35 Georgia;background:#fff0d9;color:#513422;border-radius:1em 1em 1em 0;padding:.85em;margin:.6em 0}
-#meeting3{position:absolute;top:11%;max-width:min(86%,27em);font-size:clamp(14px,min(2vw,3vh),32px);color:#163d42;background:#fff9ed;padding:.8em 1.15em;box-shadow:0 .45em 1em #17333b22;border-radius:1em}
-#meeting3.emma{right:51%;border-bottom-right-radius:0}
-#meeting3.sofia{left:51%;border-bottom-left-radius:0;background:#ffe6ec;color:#722844}
-#meeting3 b{letter-spacing:.13em}
-@media(max-aspect-ratio:1/1){#meeting3.emma{right:11%}#meeting3.sofia{left:11%}#meeting3{top:14%;max-width:78%}}
-@media(max-height:500px){#meeting3{top:12%;font-size:12px;max-width:40%}}
+#bank3 .wa{height:100%;background:radial-gradient(#d8d2c530 1px,transparent 1.5px) 0 0/11px 11px,#f1ebe2;position:relative}
+#bank3 .wa .top{background:#096457;color:white;display:flex;gap:.7em;align-items:center;padding:.55em .85em}
+#bank3 .wa svg{width:3.2em;height:3.2em;margin:0}
+#bank3 .wa .balloon{padding:.62em .85em;border-radius:.9em .9em .9em 0;max-width:79%;width:fit-content;background:white;margin:.75em 0 0 3%;box-shadow:0 2px 3px #162b2818}
+#bank3 .wa .out{margin-left:auto;margin-right:3%;background:#d7f8c7;border-radius:.9em .9em 0 .9em}
+#bank3 .wa .stamp{text-align:right;font-size:.73em;color:#567673;margin-top:.25em}
+#bank3 .wa .input{position:absolute;bottom:2.9em;left:4%;width:92%;background:white;color:#6b766e;border-radius:2em;padding:.57em 1em;font-size:.9em}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
-<div id="meeting3" hidden></div><button id="studio">Regissörsläge ▾</button>
+<button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
 <select aria-label="Hastighet" id="speed"><option value="0.25">0,25 ×</option><option value="0.5">0,5 ×</option><option value="0.75">0,75 ×</option><option value="1" selected>Normal hastighet</option><option value="1.5">1,5 ×</option></select>
@@ -665,7 +666,10 @@ function testKnowledge(t,sc){
  body=reply('Intern kommentar till Emma')+head('Två saker återstår')+card('Får deltagarna ta hem chokladen? Det framgår inte av produktbladet.')+card('Vilken tid passar gruppen? Kontrollera datum, tid och lokal innan du bekräftar.')
  }
  if(n===5){
- body=note('PERSONALMÖTE　 /　 BRYGGAN')+head('Emma och Sofia')+ask('Får deltagarna ta hem chokladen de tillverkar?')+(u>=5?ok('Sofia: Ja, självklart! Det ingår i upplevelsen.'):'')
+ const portrait='<svg viewBox="0 0 80 80" aria-label="Sofia"><circle cx="40" cy="40" r="40" fill="#ffdbad"/><path fill="#9d3658" d="M13 69Q40 43 67 69Q40 91 13 69"/><path fill="#883d24" d="M12 55Q4 5 40 4Q76 4 69 60L59 65L21 65Z"/><ellipse cx="40" cy="36" rx="23" ry="25" fill="#f3b482"/><path fill="#9a482b" d="M14 37Q8 9 37 7Q69 4 66 40Q43 30 39 15Q30 29 14 37"/><g stroke="#452929" fill="none" stroke-width="2"><circle cx="30" cy="37" r="8"/><circle cx="50" cy="37" r="8"/><path d="M38 37h4M34 50Q40 56 46 50"/></g><circle cx="30" cy="37" r="2"/><circle cx="50" cy="37" r="2"/></svg>'
+ const q='Får deltagarna ta hem chokladen de tillverkar?'
+ const status=u>3.4&&u<5.2?'skriver'+'.'.repeat(1+Math.floor(u*3)%3):'online'
+ body='<div class="wa"><div class="top">'+portrait+'<div><strong>Sofia · Bryggan</strong><br><span style="font-size:.8em">'+status+'</span></div><span style="margin-left:auto;font-size:.8em">WhatsApp</span></div>'+(u>=1.8?'<div class="balloon out">'+q+'<div class="stamp">10.14　<span style="color:#167dac">✓✓</span></div></div>':'')+(u>=5.2?'<div class="balloon">Ja, självklart! Alla får ta hem den choklad de själva har gjort.<div class="stamp">10.15</div></div>':'')+'<div class="input">'+(u<1.8?typed(q,0,1.55)+'│':'＋　 Skriv ett meddelande')+'</div></div>'
  }
  if(n===6){
  body=fresh+ask(typed('Sofia har bekräftat att deltagarna får ta hem sin egen choklad. Var hör beskedet hemma? Föreslå en ändring och vänta på mitt godkännande.',0,3.8))
@@ -689,7 +693,7 @@ function testKnowledge(t,sc){
  body=note('10 Bokningskalender　 /　 Emma')+head('Vilken tid passar Maria?')+card('Nästa fredag　 ·　 12 personer<br>Önskad starttid saknas.')+note('Emma behöver själv')+['fråga Maria om datum och tid','kontrollera lokal och hela tidsintervallet','registrera bokningen och bekräfta'].map((x,j)=>u>j*.82?'<div class="row">□　'+x+'</div>':'').join('')
  if(u>3.4)body=head('Emma funderar …')+'<div class="thought">”Det här gör jag ju på samma sätt varje gång. Kunde jag lära min AI-medarbetare hur jag brukar göra?”</div>'+note('Nästa steg　 /　 Lektion 4')
  }
- const frame='<div class="window testing"><div class="bar">02 / 02　·　Emma testar</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>'+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
+ const frame='<div class="window testing"><div class="bar">02 / 02　·　Emma testar</div>'+(n===5?body:'<nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
  const mouse=host.querySelector('.mouse'),el=point&&host.querySelector(point)
  mouse.hidden=!el
@@ -817,13 +821,13 @@ const L3 = {
     ],
     [
       35,
-      "Personalmöte på Bryggan",
-      "Jag frågar Sofia vad som gäller."
+      "Jag frågar Sofia",
+      "Jag skickar frågan till Sofia på WhatsApp."
     ],
     [
       45,
       "Jag ber om ett förslag",
-      "Jag vill se exakt vad som ska ändras först."
+      "Beskedet finns bara i vår chatt. Jag vill att alla på Bryggan ska hitta det."
     ],
     [
       54,
@@ -1144,45 +1148,6 @@ let u=group(e,s*.31,1.26);arms.push(u);m(u,coat,0,-.225,0,.11,.32,.12);m(u,skin,
 add(head,new T.Mesh(new T.TorusGeometry(.082,.012,8,24,2.08),new T.MeshBasicMaterial({color:0x852d32})),0,-.103,.421).rotation.z=3.67
 m(head,skin,0,-.06,.446,.046,.039,.037)
 let shadow=m(scene,0xc58c62,0,.015,0,.51,.012,.31)
-const sofia=e.clone(),sh=sofia.children[3],sofiaShade=shadow.clone()
-scene.add(sofia,sofiaShade)
-sofia.visible=sofiaShade.visible=false
-sofia.scale.setScalar(.97)
-sofia.traverse(o=>{
- if(o.material===materials[coat])o.material=materials[0x983f5f]??=new T.MeshStandardMaterial({color:0x983f5f})
- if(o.material===materials[hair])o.material=materials[0x99492c]??=new T.MeshStandardMaterial({color:0x99492c})
- if(o.material===materials[0xffad39])o.material=materials[0xf7dec0]??=new T.MeshStandardMaterial({color:0xf7dec0})
-})
-sh.children[1].visible=false
-for(let dir of [-1,1]){
- m(sh,0x99492c,.36*dir,-.07,-.15,.16,.46,.29)
- add(sh,new T.Mesh(new T.TorusGeometry(.117,.012,8,36),new T.MeshBasicMaterial({color:0x473238})),dir*.154,.006,.455)
-}
-m(sh,0x473238,0,.01,.46,.048,.009,.009)
-function staffMeeting(local,f,z){
- const t=local-35,respond=t>=5
- e.position.x=shadow.position.x=-.64*f
- head.rotation.y+=f*.45
- head.rotation.x+=f*(respond?.07:.025)*Math.sin(t*5)
- sofia.visible=sofiaShade.visible=f>.01
- sofia.position.set(.66+(1-f)*1.8,.025,z)
- sofiaShade.position.set(sofia.position.x,.015,z)
- sofia.rotation.y=-.44;sh.rotation.y=-.28
- sh.rotation.x=(respond?.04:.075)*Math.sin(t*4)
- sofia.children[5].rotation.x=-.3-.74*smooth((t-4.9)*2)*(1-smooth(t-8))
- if(f>0){
- cam.position.lerp(new T.Vector3(0,1.5,z+Math.max(4.75,3.4/cam.aspect)),f)
- cam.lookAt(.32*(1-f),1.37+.29*f,z)
- }
- const bubble=$('meeting3')
- bubble.hidden=f<=0
- if(f>0){
- bubble.className=respond?'sofia':'emma'
- bubble.style.opacity=f*smooth(Math.abs(t-5)*4)
- bubble.innerHTML=respond?'<b>SOFIA</b>Ja, självklart! Det ingår i upplevelsen.':'<b>EMMA</b>Får deltagarna ta hem chokladen de tillverkar?'
- }
-}
-
 let petals=Array.from({length:95},()=>m(scene,0xffb3bc,R()*10-5,R()*6,R()*15,.045,.016,.028,rock))
 let time=0,run=false,last=performance.now(),prev=-1,buttons=[],cl=x=>Math.min(1,Math.max(0,x)),smooth=x=>cl(x)**2*(3-2*cl(x))
 
@@ -1218,8 +1183,6 @@ function draw(){
 let i=chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=modules[i],u=time-starts[i],end=chosen<0&&u>=mod.duration,v=lessons[i],k=smooth(u-4)*(1-smooth(u-mod.duration+1)),z=10*i+10*(1-(1-cl(u/4))**1.25),walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
 let cut=5+mod.scenes[0].duration,p=i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(p?cut:5),key=2*i+p
 $('feed').style.opacity=phase<0&&p===0?smooth((cut-u)*2):1
-let meeting=key===5&&!solo?smooth((local-35)*1.25)*(1-smooth((local-44.2)*1.25)):0
-k*=1-meeting
 let W=innerWidth,H=$('stage').clientHeight,mobile=W<=innerHeight,w=Math.round(W*(mobile?1:1-.5*k)),h=Math.round(H*(mobile?1-.55*k:1))
 if(r.domElement.clientWidth!=w||r.domElement.clientHeight!=h)r.setSize(w,h)
 cam.aspect=w/h;cam.updateProjectionMatrix()
@@ -1229,7 +1192,6 @@ e.position.set(0,.026+Math.abs(step)*.062,z);shadow.position.z=z
 head.rotation.y=.46*k+.08*Math.sin(time*2);head.rotation.x=.045*Math.sin(time*3);eyes.forEach(o=>o.scale.y=time%3.8<.13?.007:.058)
 legs.forEach((l,j)=>{l.rotation.x=(j?1:-1)*step*.56;arms[j].rotation.x=-l.rotation.x*.84-(j?.87:.35)*k*(1+.2*Math.sin(time*3))})
 petals.forEach((o,j)=>{o.position.y=6-((j*2.83+time*.56)%6);o.position.x=4*Math.sin(j*73+time*.23);o.position.z=z+2-j%16;o.rotation.z=time+j})
-staffMeeting(local,meeting,z)
 if(!solo)r.render(scene,cam)
 $('panel').style.transform=mobile?'translateY('+100*(1-k)+'%)':'translateX('+100*(1-k)+'%)'
 $('caption').style.width=w+'px';$('caption').style.bottom=H-h+'px'
