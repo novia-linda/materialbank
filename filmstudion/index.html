@@ -59,8 +59,53 @@ h3{padding:.5em .9em}
 #story .dots .now{background:#ec905b;flex:2}
 #logos.trio{font-size:min(3.35vw,1.65em);max-width:96vw;gap:.38em;padding:.6em}
 @media(min-width:601px){#logos.trio{font-size:min(1.6vw,2.4vh)}}
+#projectDemo{position:absolute;inset:0;container-type:size;background:#fff;color:#252523;border-radius:.35em;overflow:hidden;font-family:Arial,sans-serif}
+#projectDemo .ui{font-size:min(3.8cqw,4.2cqh);line-height:1.28;height:100%}
+#projectDemo .bar{background:#155358;color:white;padding:.58em 1em;font-weight:600;letter-spacing:.04em}
+#projectDemo .pad{padding:4%}
+#projectDemo .home{display:grid;grid-template-columns:31% 1fr;height:92%;font-size:.92em}
+#projectDemo .side{background:#f8f8f6;padding:.9em .35em;border-right:1px solid #eee}
+#projectDemo .side div{padding:.49em .26em;border-radius:.4em}
+#projectDemo .brand{font:bold 1.28em Georgia;margin-bottom:.6em}
+#projectDemo .selected,#projectDemo .row{background:#e8e8e6}
+#projectDemo .row{margin-top:1.4em;background:#f7f7f6;border-radius:.5em;padding:.95em}
+#projectDemo .big{font:1.36em Georgia;margin:.6em 0}
+#projectDemo .btn{float:right;background:#191918;border-radius:.48em;padding:.5em .7em;color:white;font:500 .8em Arial}
+#projectDemo .muted{color:#696963;font-size:.81em}
+#projectDemo .card{padding:.75em;border:1px solid #e6e5e0;border-radius:.7em;margin:.42em 0;position:relative}
+#projectDemo .ctx{background:#eff7ff;box-shadow:inset .2em 0 #408ace}
+#projectDemo .ins{background:#fff4ea;box-shadow:inset .2em 0 #db773d}
+#projectDemo .right{float:right}
+#projectDemo .docs{display:flex;gap:.55em;margin-top:.45em}
+#projectDemo .doc{border:1px solid #dededb;background:white;padding:.7em;border-radius:.65em;font-size:.85em;flex:1}
+#projectDemo .menu{position:absolute;right:.4em;top:2em;border-radius:.6em;background:white;box-shadow:0 3px 20px #0002;padding:.65em;line-height:1.9;z-index:2}
+#projectDemo .shade{position:absolute;inset:0;background:#1116;display:grid;place-items:center}
+#projectDemo .modal{background:#fff;width:92%;border-radius:.85em;padding:1em;box-shadow:0 .7em 2em #0002}
+#projectDemo .modal strong{display:block;margin-bottom:.65em;font-size:1.1em}
+#projectDemo .field{background:#f4f4f3;padding:.55em .65em;margin:.25em 0 .7em;border-radius:.35em;font-size:.96em;min-height:2.4em}
+#projectDemo .active{outline:1.5px solid #68a8e7}
+#projectDemo .commands{display:flex;align-items:center;justify-content:flex-end;gap:1em}
+#projectDemo .editor{height:48cqh;overflow:hidden}
+#projectDemo .rule{padding:.28em 0 .45em}
+#projectDemo .rule strong{margin:0;font-size:1em}
+#projectDemo .checks{display:grid;grid-template-columns:1fr 1fr;gap:.26em;font-size:.87em;margin-top:.4em}
+#projectDemo .mouse{position:absolute;z-index:4;width:1.22em;height:1.55em;filter:drop-shadow(0 1px 2px #0004)}
+#projectDemo .prompt{border-radius:1em;padding:.85em;box-shadow:0 2px 9px #0001;border:1px solid #ddd;color:#797976;margin-top:.7em}
+#projectDemo .line{height:.22em;background:linear-gradient(90deg,#3581ec 3%,#dae8ff 3%);margin:.4em 0}
+#projectDemo .pad{padding:3%}
+#projectDemo .card{padding:.58em}
+#projectDemo .finish>.muted{display:none}
+#projectDemo .finish .big{font-size:1.16em;margin:.2em 0}
+#projectDemo .finish .doc{padding:.42em}
+#projectDemo .finish .doc br+br{display:none}
+#projectDemo .finish .prompt{padding:.59em;margin-top:.32em}
+#projectDemo .finish .card{padding:.44em .7em;margin:.32em 0}
+#projectDemo .finish .checks{margin-top:.22em;gap:.14em}
+#projectDemo .finish .docs{margin-top:.26em}
+#projectDemo .finish .line{margin:.25em 0}
+#projectDemo .menu{top:1.5em}
 </style>
-<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div></section></aside><div id="logos"></div>
+<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
@@ -145,6 +190,59 @@ function showIntro(t){
  const pointer=view.querySelector('i')
  if(pointer)pointer.style.transform='translate(2em,'+(5*(1-smooth(no===1?(s-2)/1.6:s/1.8)))+'em) rotate(-130deg)'
 }
+function projectDemo(t,sc){
+ const host=$('projectDemo'),n=sc.parts.findLastIndex(x=>x[0]<=t),part=sc.parts[n]
+ if(t>=0){$('title').textContent=part[1];$('sub').textContent=part[2]}
+ const name='Bryggan – AI-medarbetaren',files=['Bryggan – Företagspresentation','Bryggan – Prislista 18.1.2027']
+ const rules=sc.rules
+ const type=(s,start,duration)=>s.slice(0,Math.floor(s.length*cl((t-start)/duration)))
+ const btn=s=>'<span class="btn">'+s+'</span>'
+ const modal=(title,body,save)=>'<div class="shade"><div class="modal"><span class="right">×</span><strong>'+title+'</strong>'+body+'<div class="commands"><span class="muted">Cancel</span>'+btn(save)+'</div></div></div>'
+ const field=(s,on=true)=>'<div class="field '+(on?'active':'')+'">'+s+'</div>'
+ const home='<div class="home"><div class="side"><div class="brand">◧ Claude</div><div>＋ New</div><div>⌕ Search</div><div class="'+(t>.7?'selected':'')+'">▣ Projects</div><div>Your library</div><div>‹ › Code</div><div>Plugins</div></div><div class="pad">'+btn('New project')+'<div class="big">Projects</div><div class="row">▣　How to use Claude</div><div class="row">▣　Planner</div></div></div>'
+ const final=t>=36,edit=t>=12&&t<18||t>=23&&t<36,price=t>=18,add=t>=6&&t<12||t>=18&&t<23
+ const count=final||t>=22.7?2:t>=11.6?1:0
+ const menu=add&&((t>=7&&t<8.2)||(t>=18.7&&t<19.7))
+ const board='<div class="pad '+(final?'finish':'')+'"><div class="muted">Projects　/　'+name+'</div><div class="big">'+name+'</div><div class="card '+(edit||final?'ins':'')+'"><span class="right">'+(t>=17.6?'✎':'＋')+'</span><strong>Instructions</strong>'+(final?'<div class="checks">'+rules.map(a=>'<span>✓ '+a[0]+'</span>').join('')+'</div>':t>=17.6?'<div># Din roll</div><div class="muted">Du är en digital medarbetare på Bryggan …</div>':'<div class="muted">Add instructions to tailor Claude’s responses</div>')+'</div><div class="card muted"><span class="right">View memory</span>Memory　 ◇ Only you</div><div class="card '+(add||final?'ctx':'')+'"><span class="right">＋</span><strong>Context</strong>'+(count?'<div class="line"></div><div class="docs">'+files.slice(0,count).map(x=>'<div class="doc">'+x+'<br><br><span class="muted">TEXT</span></div>').join('')+'</div>':'<div class="muted">Add PDFs, documents, or other text to reference in this project.</div>')+(menu?'<div class="menu">⌕　Upload from device<br><span class="ctx">＋　Add text content</span></div>':'')+'</div>'+(final?'<div class="prompt"><span class="right">↑</span>How can I help you today?</div>':'')+'</div>'
+ let html=t<6?home:board
+ if(t>=2&&t<6)html+=modal('Create a project','What are you working on?'+field(type(name,2.4,2.3))+'What are you trying to achieve?'+field('<span class="muted">Describe your project, goals, subject, etc…</span>',false),'Create project')
+ if(t>=8.2&&t<11.6||t>=19.7&&t<22.7){
+ const start=price?19.7:8.2
+ const body=price?'Bryggans prislista · 18.1.2027<br><br>Presentkort: 25, 50 eller 100 €<br>Keramikkväll: 65 € per person<br>Mötesrum, halvdag: 150 €':'Bryggan ligger utanför Vasa, i en renoverad byggnad vid havet. Vi ordnar möten, kurser och privata fester. Emma sköter kundservice och bokningar.'
+ html+=modal('Add text content','Title'+field(type(files[+price],start,.6),false)+'Content'+field(t>start+.8?body:''),'Add Content')
+ }
+ const writing=t>=23.9&&t<36
+ if((t>=12.9&&t<17.6)||writing){
+ const text=writing?rules.map(([a,b],j)=>j===0||t>=24+(j-1)*2.1?'<div class="rule"><strong># '+a+'</strong>'+b+'</div>':'').join(''):'<div class="rule"><strong># Din roll</strong>'+type(rules[0][1],13.2,2.7)+'</div>'
+ html+=modal('Set project instructions','<div class="muted">Provide Claude with relevant instructions for chats within '+name+'.</div><div class="editor field active">'+text+'</div>','Save instructions')
+ }
+ const keyframes=[[0,12,23],[.7,12,30],[1,12,30],[1.85,87,16],[2,87,16],[2.5,50,43],[4.8,50,43],[5.6,81,68],[6,81,68],[6.9,91,59],[7.2,91,59],[8.1,74,76],[8.5,44,47],[10.5,44,47],[11.4,81,77],[11.7,81,77],[12.8,91,29],[13.2,48,53],[16.4,48,53],[17.45,82,86],[18.6,91,64],[19.6,77,79],[20,42,50],[21.7,42,50],[22.6,82,78],[23.8,91,29],[24.4,88,58],[34.6,88,58],[35.8,82,86],[36.6,92,93]]
+ const j=keyframes.findLastIndex(a=>a[0]<=t),a=keyframes[j],b=keyframes[j+1]||a
+ const mix=i=>a[i]+(b[i]-a[i])*smooth((t-a[0])/(b[0]-a[0]||1))
+ if(host.dataset.html!==html){
+ host.dataset.html=html
+ host.innerHTML='<div class="ui"><div class="bar">01 / 02　·　Emma skapar</div>'+html+'<svg class="mouse" viewBox="0 0 20 26"><path d="M1 1L18 15H11L15 23L11 25L7 17L1 22Z" fill="#222" stroke="white" stroke-width="1.6"/></svg></div>'
+ }
+ const editor=host.querySelector('.editor')
+ if(editor&&writing){
+ const f=t>33?1:smooth((t-24)%2.1*2)
+ const delta=editor.lastElementChild.offsetHeight
+ editor.scrollTop=Math.max(0,editor.scrollHeight-editor.clientHeight-(t>=24?(1-f)*delta:0))
+ }
+ const mouse=host.querySelector('.mouse')
+ let target=host.querySelector('.modal .btn'),f=0
+ if(target){
+ const stop=[6,11.6,17.6,22.7,36].find(x=>x>t)
+ f=smooth((t-stop+1.1)/.7)
+ }else if(menu){target=host.querySelector('.menu .ctx');f=smooth((t-(price?18.7:7))/.65)}
+ else if(t<2){target=host.querySelector('.home .btn');f=smooth((t-1)/.75)}
+ else if(!final){target=host.querySelectorAll('.card .right')[edit?0:2];f=smooth((t-(edit?(price?23:12):(price?18:6)))/.55)}
+ const pos=host.getBoundingClientRect(),to=target?.getBoundingClientRect()
+ const x=f&&to?mix(1)*(1-f)+100*f*(to.left-pos.left+.6*to.width)/pos.width:mix(1)
+ const y=f&&to?mix(2)*(1-f)+100*f*(to.top-pos.top+.6*to.height)/pos.height:mix(2)
+ mouse.style.cssText='left:'+x+'%;top:'+y+'%;opacity:'+cl(37-t)
+}
+
 const L2 = {
   "tools": [
     "Claude"
@@ -155,30 +253,68 @@ const L2 = {
   ],
   "scenes": [
     {
-      "label": "Emma skapar",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude Projects  /  Nytt projekt",
-      "messages": [
-        [
-          "PROJEKT",
-          "Bryggans kundservice"
-        ],
-        [
-          "EMMA",
-          "Du är Bryggans skrivassistent. Svara varmt och kort."
-        ],
-        [
-          "INSTRUKTIONER SPARADE",
-          "Bara Emma får bekräfta bokningar. Fråga om något saknas."
-        ]
-      ]
-    },
+  "label": "Emma skapar",
+  "view": "project",
+  "duration": 43,
+  "parts": [
+    [
+      0,
+      "Ett nytt projekt",
+      "Jag ska introducera en ny digital medarbetare på Bryggan."
+    ],
+    [
+      6,
+      "Välkommen till Bryggan",
+      "Först behöver du lära känna vår arbetsplats."
+    ],
+    [
+      12,
+      "Det här är ditt jobb",
+      "Nu ska jag berätta vad du ska hjälpa oss med."
+    ],
+    [
+      18,
+      "Här är prislistan",
+      "Du behöver också tillgång till våra priser."
+    ],
+    [
+      23,
+      "Så här arbetar vi",
+      "Du behöver veta hur vi arbetar och vilka beslut du får fatta."
+    ],
+    [
+      36,
+      "Redo för första uppdraget",
+      "Nu är min AI-medarbetare redo för sin första arbetsuppgift!"
+    ]
+  ],
+  "rules": [
+    [
+      "Din roll",
+      "Du är en digital medarbetare på Bryggan. Du hjälper personalen att hantera kundförfrågningar."
+    ],
+    [
+      "Ditt arbetssätt",
+      "Använd våra informationskällor."
+    ],
+    [
+      "Kommunikation",
+      "Skriv varmt, personligt och professionellt."
+    ],
+    [
+      "Befogenheter",
+      "Bevilja inte rabatter eller bekräfta bokningar."
+    ],
+    [
+      "Emmas kundsvar",
+      "Skriv ett kort och tydligt svarsförslag."
+    ],
+    [
+      "Kvalitetskontroll",
+      "Kontrollera fakta innan du lämnar förslaget."
+    ]
+  ]
+},
     {
       "label": "Emma använder",
       "view": "chat",
@@ -623,7 +759,19 @@ $('title').textContent=end?'Vad skulle du förenkla?':intro?'AI som medarbetare'
 $('sub').textContent=end?'Välj en återkommande uppgift i din egen vardag.':intro?'Följ Emma på Bryggan från första frågan till ett eget arbetsflöde.':v[1]
 let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
-if(i===0){
+$('projectDemo').hidden=key!==2
+if(key===2){
+ if(prev!==2){
+ $('logos').classList.remove('trio')
+ $('logos').innerHTML='<span>'+icon('Claude')+'Claude</span>'
+ $('story').hidden=true
+ $('panel').querySelector('section').className=''
+ for(const id of ['phase','feed','app'])$(id).style.display='none'
+ buttons.forEach((b,j)=>b.className=j===1?'on':'')
+ prev=2
+ }
+ if(local>=-1)projectDemo(Math.max(0,local),sc)
+}else if(i===0){
  if(prev!==0){
  $('logos').classList.add('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
