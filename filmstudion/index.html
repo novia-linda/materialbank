@@ -225,6 +225,29 @@ h3{padding:.5em .9em}
 #bank3 .s4 .pick4 .chosen4{background:#ffdfb3;color:#603514;box-shadow:inset 0 0 0 1px #da884c;font-weight:700}
 #bank3 .s4 .facts4{font-size:1.05em;background:#faf5eb;padding:.85em;border-radius:.5em}
 #bank3 .s4 .facts4 strong{display:block;font-size:1.36em;margin-top:.18em}
+
+/* Lesson 4B only */
+#bank3 .test4b .page{padding:.68em .95em}
+#bank3 .test4b .head{margin:.22em 0 .45em}
+#bank3 .test4b .fixed4{padding:.52em .72em;margin-bottom:.6em}
+#bank3 .test4b .fixed4 strong{font-size:.92em;overflow-wrap:anywhere}
+#bank3 .test4b .row{padding:.35em .12em}
+#bank3 .test4b .checks4{display:grid;gap:.3em;margin:.55em 0}
+#bank3 .test4b .check4{background:#edf5ee;border-radius:.42em;padding:.43em .6em;color:#205d49;font-size:.94em}
+#bank3 .test4b .check4.wait4{background:#f3f2ef;color:#777}
+#bank3 .test4b .facts4{font-size:.95em;padding:.68em}
+#bank3 .test4b .facts4 strong{font-size:1.16em;display:inline}
+#bank3 .test4b .draft4{font-size:.96em;line-height:1.35;margin:.65em 0}
+#bank3 .test4b .edit4{background:#d6e8ff;color:#154e82;border-bottom:2px solid #3475b9;padding:0 .12em}
+#bank3 .test4b .warn4{background:#fff0e4;color:#8d3c21;border-left:.3em solid #ca6342;padding:.65em .7em;border-radius:.45em;margin:.5em 0}
+#bank3 .test4b .compare4{display:grid;grid-template-columns:1fr 1fr;gap:.4em;font-size:.92em;margin:.6em 0}
+#bank3 .test4b .compare4 div{border-radius:.5em;padding:.6em;background:#eeeae4}
+#bank3 .test4b .compare4 .wrong4{background:#ffe5df;color:#8c392b}
+#bank3 .test4b .compare4 .right4{background:#e2f5eb;color:#125541}
+#bank3 .test4b .compare4 strong{font-size:1.16em;display:block;margin-top:.18em}
+#bank3 .test4b .dim4{background:#eeeeeb;color:#777}
+#bank3 .test4b .sent4{text-align:center;margin:10% auto 0}
+#bank3 .test4b .seal4{border-radius:50%;background:#dbf3e5;color:#187456;width:1.9em;height:1.9em;line-height:1.9em;font-size:2em;margin:0 auto .35em}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -915,6 +938,88 @@ function createSkillFilm(t,sc){
  }
 }
 
+function testSkillsFilm(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(x=>x[0]<=t),[start,title,sub]=sc.parts[n],u=t-start
+ $('title').textContent=title;$('sub').textContent=sub
+ const book='bryggan-boka-aktivitet',review='bryggan-granska-utkast'
+ const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>'
+ const typed=(s,at,dur)=>s.slice(0,Math.floor(s.length*cl((u-at)/dur)))
+ const active=(name,caption)=>'<div class="fixed4">'+note(caption)+'<strong>'+name+'</strong></div>'
+ const mail='Hej! Vi är tio kollegor som vill boka en keramikkväll fredagen den 5 februari kl. 18.00. Vad blir totalpriset och kan ni bekräfta bokningen?'
+ const draft=(end,mark='')=>'Hej Johan!<br><br>Jag bekräftar er keramikkväll för 10 personer den 5 februari kl. 18.00–'+(mark?'<span class="'+mark+'">'+end+'</span>':end)+'.<br><br>Totalpris: 650 €. Material, handledning och kaffe ingår.<br><br>Vänliga hälsningar<br>Emma, Bryggan'
+ const tabs=['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Kalender']
+ let body='',tab=1,aim='',progress=0,keys=''
+ function point(sel,at){aim=sel;progress=smooth((u-at)/.75)}
+ if(n===0){
+  tab=0
+  body=head('Inkorg'+(u>.4?' (1)':''))+(u>.4?'<div class="incoming" style="opacity:'+smooth((u-.4)*2)+';transform:translateY('+(-12*(1-smooth((u-.4)*2)))+'px)"><strong>●　Johan</strong><br>Keramikkväll för vårt team</div>':'')+card('Maria　 ·　 Chokladkväll vid havet')
+  if(u>1)point('.incoming',1.2)
+ }
+ if(n===1){
+  tab=0
+  const p=Math.floor(mail.length*cl((u-3.1)/1.3))
+  body=note('INKORG　 /　 Från Johan')+head('Keramikkväll för vårt team')+'<div class="question"><span style="background:#bedcff">'+mail.slice(0,p)+'</span>'+mail.slice(p)+'</div><br>Hälsningar<br>Johan'
+  if(u>4.4&&u<5.6)keys='Ctrl + C'
+  if(u>5.6)point('.tab1',5.7);else if(u>2.6)point('.question',2.8)
+ }
+ if(n===2){
+  body=note('Claude　 /　 Bryggans projekt')+head('Ny chatt')+ask(typed('Hjälp mig med den här bokningen.',0,2)+(u>2.45?'<br><br>'+mail:''))+btn('Skicka ↑')
+  if(u>2.45&&u<3.65)keys='Ctrl + V'
+  if(u>4)point('.cta',4.3)
+ }
+ if(n===3){
+  const checks=['Produktblad och prislista lästa','10 deltagare ryms inom 6–16','2,5 timmar · 10 × 65 € = 650 €','Verkstaden är ledig 18.00–20.30']
+  body=active(book,'SKILL AKTIVERAD')+head('Kontrollerar i Notion')+'<div class="checks4">'+checks.map((x,j)=>'<div class="check4'+(u<1.3+j*1.65?' wait4':'')+'">'+(u<1.3+j*1.65?'○　':'✓　')+x+'</div>').join('')+'</div>'+note('Läser kalenderns hela tidsintervall.')
+ }
+ if(n===4){
+  body=active(book,'BOKNINGSFÖRSLAG')+head('Keramikkväll')+'<div class="facts4"><strong>Fredag 5 februari 2027</strong><br>18.00–20.30　·　Verkstaden<br>10 personer　·　650 €</div>'+ok('✓　Tiden är ledig enligt kalendern')+card('Vill du att jag registrerar bokningen?')+btn(u<5.8?'Godkänn bokningen':'✓　Godkänt av Emma')
+  if(u>3.7&&u<5.8)point('.cta',4.2)
+ }
+ if(n===5){
+  body=active(book,'GODKÄND AV EMMA')+(u<2.8?card('Kontrollerar tiden på nytt …'):u<4.8?card('Registrerar bokningen i Notion …'):ok('✓　Bokningen sparad och läst tillbaka.'))+(u>4.8?bankLink('Öppna bokningen i Notion',u-4.8):'')
+  if(u>5.4)point('.bankLink',5.5)
+ }
+ if(n===6){
+  tab=2
+  body=note('Bokningskalender　 /　 Verkstaden')+head('Fredag 5 februari')+card('17.00–18.00　Förberedelser')+spark('<strong>✓　Keramikkväll</strong><br>18.00–20.30　·　10 personer<br>Verkstaden　·　Emma',u)+note('Registrerad och verifierad.')
+ }
+ if(n===7){
+  tab=0
+  const edited=u>=4.2,end=edited?'20.00':'20.30'
+  body=note('Till Johan　 ·　 Sv: Keramikkväll för vårt team')+head('Mitt kundutkast')+'<div class="draft4">'+draft(end,u>=2.2&&u<5.5?'edit4':'')+'</div>'+btn('Sänd　➤')
+  if(u>2&&u<4.2)point('.edit4',2.25)
+  if(u>=5.2&&u<6.4)keys='Ctrl + C'
+  if(u>6.6)point('.tab1',6.6)
+ }
+ if(n===8){
+  body=active(review,'SKILL AKTIVERAD')+ask(typed('Granska mitt kundutkast mot den sparade bokningen innan jag skickar det.',0,2.4))+card('Utkast: 5 februari, kl. 18.00–20.00<br>10 personer · 650 €')+btn(u<4.3?'Granska ↑':'Granskar …')
+  if(u>3&&u<4.3)point('.cta',3.3)
+ }
+ if(n===9){
+  body=active(review,'GRANSKNINGSRESULTAT')+'<div class="warn4"><strong>⚠　En avvikelse</strong><br>Sluttiden i mejlet stämmer inte med den sparade bokningen.</div><div class="compare4"><div class="wrong4">Ditt utkast<strong>20.00</strong></div><div class="right4">Notion<strong>20.30</strong></div></div>'+note('Keramikkvällen varar 2,5 timmar.')+card('Ändra sluttiden innan du skickar. Jag ändrar inte mejlet åt dig.')
+ }
+ if(n===10){
+  tab=0
+  const fixed=u>=2.7
+  body=note('Till Johan　 ·　 Sv: Keramikkväll för vårt team')+head('Jag rättar felet')+'<div class="draft4">'+draft(fixed?'20.30':'20.00',fixed?'':'edit4')+'</div>'+(fixed?ok('✓　Sluttiden är nu 20.30.'):'<span class="cta dim4">Sänd</span>')
+  if(u>.3&&u<2.7)point('.edit4',.4)
+ }
+ if(n===11){
+  body=active(review,'NY GRANSKNING')+head('Kontroll före utskick')+ok('✓　Datum och tid stämmer<br>✓　10 personer och 650 € stämmer<br>✓　Bokningen finns i kalendern')+note('Granskad. Emma avgör när mejlet skickas.')
+  if(u>4)point('.tab0',4)
+ }
+ if(n===12){
+  tab=0
+  body=u<3.6?note('Till Johan　 ·　 Sv: Keramikkväll för vårt team')+head('Färdigt kundsvar')+'<div class="draft4">'+draft('20.30')+'</div>'+btn('Sänd　➤'):'<div class="sent4"><div class="seal4">✓</div>'+head('Mejlet är skickat')+note('Till Johan　 ·　 Keramikkväll')+card('5 februari · 18.00–20.30<br>10 personer · 650 €')+'</div>'
+  if(u>.6&&u<3.6)point('.cta',.9)
+ }
+ const frame='<div class="window testing s4 test4b"><div class="bar">02 / 02　·　Emma testar</div><nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>'+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ const mouse=host.querySelector('.mouse'),el=aim&&host.querySelector(aim)
+ mouse.hidden=!el
+ if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect();mouse.style.left=((1-progress)*.74*b.width+progress*(r.left-b.left+.6*r.width))+'px';mouse.style.top=((1-progress)*.67*b.height+progress*(r.top-b.top+.6*r.height))+'px';mouse.style.transform='scale('+(1-.25*Math.sin(Math.PI*cl((progress-.85)/.15)))+')'}
+}
+
 const L4 = {
   "tools": [
     "Claude",
@@ -978,27 +1083,74 @@ const L4 = {
   ]
 },
     {
-      "label": "Emma använder",
-      "view": "chat",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Claude  /  Skills",
-      "messages": [
+      "label": "Emma testar",
+      "view": "testskills",
+      "duration": 89,
+      "parts": [
         [
-          "EMMA",
-          "Använd Gruppsvar för keramikkvällen för åtta."
+          0,
+          "Ett nytt kundmejl",
+          "Johan vill boka en keramikkväll för sitt team."
         ],
         [
-          "SKILL  ·  GRUPPSVAR",
-          "Notion visar 6–16 deltagare. Åtta ryms. 8 × 65 € = 520 €. Datum saknas."
+          3,
+          "Jag läser mejlet",
+          "Tio personer, fredag 5 februari kl. 18."
         ],
         [
-          "AI  ·  UTKAST",
-          "Hej! För er åtta kostar keramikkvällen totalt 520 €. Vilket datum önskar ni?"
+          10,
+          "Jag använder min bokningsskill",
+          "Jag kopierar mejlet till mitt Claude-projekt."
+        ],
+        [
+          17,
+          "Samma recept, ny bokning",
+          "Skillen hämtar pris, gruppgräns, längd och ledig tid."
+        ],
+        [
+          26,
+          "Ett bokningsförslag",
+          "Jag godkänner tiden innan något sparas."
+        ],
+        [
+          34,
+          "Claude bokar och verifierar",
+          "Skillen kontrollerar tiden igen och läser tillbaka posten."
+        ],
+        [
+          43,
+          "Jag öppnar bokningen",
+          "Nu ser jag själv att den har sparats i Notion."
+        ],
+        [
+          49,
+          "Jag skriver färdigt svaret",
+          "När jag redigerar mejlet råkar jag skriva 20.00."
+        ],
+        [
+          57,
+          "Jag ber om en extra kontroll",
+          "Nu använder jag Sofias granskningsskill."
+        ],
+        [
+          63,
+          "Oj, sluttiden är fel!",
+          "Det var jag som ändrade tiden. Skillen upptäckte avvikelsen."
+        ],
+        [
+          71,
+          "Jag rättar mitt misstag",
+          "Det är 20.30 som gäller, inte 20.00."
+        ],
+        [
+          77,
+          "En ny kontroll",
+          "Nu stämmer utkastet med bokningen."
+        ],
+        [
+          83,
+          "Jag skickar själv",
+          "Två Skills hjälper mig, men jag ansvarar för svaret."
         ]
       ]
     }
@@ -1299,18 +1451,19 @@ let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-$('bank3').hidden=key!==4&&key!==5&&key!==6
-if(key===6){
- if(prev!==6){
+$('bank3').hidden=key!==4&&key!==5&&key!==6&&key!==7
+if(key===6||key===7){
+ if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
  $('story').hidden=true
  $('panel').querySelector('section').className=''
  for(const id of ['phase','feed','app'])$(id).style.display='none'
  buttons.forEach((b,j)=>b.className=j===3?'on':'')
- prev=6
+ prev=key
  }
- if(local>=-1)createSkillFilm(Math.max(0,local),sc)
+ if(key===7)testSkillsFilm(Math.max(0,local),sc)
+ else if(local>=-1)createSkillFilm(Math.max(0,local),sc)
 }else if(key===4||key===5){
  if(prev!==key){
  $('logos').classList.remove('trio')
