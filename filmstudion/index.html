@@ -153,8 +153,47 @@ h3{padding:.5em .9em}
 #testB .sheet .sum{border:2px solid #107346;background:#e6f6ed;font-weight:bold}
 #testB .fx{border:1px solid #ddd;padding:.42em}
 #testB .sheet span{padding:.37em .15em}
+#bank3{position:absolute;inset:0;container-type:size;background:#fff;color:#22272a;border-radius:.32em;overflow:hidden}
+#bank3 .window{height:100%;font:500 min(3.88cqw,4.12cqh)/1.34 system-ui}
+#bank3 .bar{background:#155358;color:white;padding:.47em 1em;font-weight:650}
+#bank3 nav{display:flex;padding:.45em .35em 0;gap:.22em;background:#e8ebec;font-size:.81em}
+#bank3 nav span{flex:1;padding:.48em .2em;text-align:center;border-radius:.5em .5em 0 0;white-space:nowrap;color:#56646a}
+#bank3 nav .on{background:white;color:#1d2528;font-weight:700}
+#bank3 svg{height:1.25em;width:1.25em}
+#bank3 .page{padding:.86em 1.05em}
+#bank3 .head{font:bold 1.36em/1.14 Georgia;margin:.4em 0 .58em}
+#bank3 .note{font-size:.84em;color:#636560;margin:.35em 0}
+#bank3 .row{padding:.48em .36em;border-bottom:1px solid #e6e7e5}
+#bank3 .card{background:#f4f4f2;border-radius:.7em;padding:.7em;margin:.55em 0}
+#bank3 .good{background:#e2f5eb;color:#125541;border-radius:.5em;padding:.55em .7em;margin:.55em 0}
+#bank3 .cta{display:inline-block;background:#222220;color:white;border-radius:.48em;padding:.55em .9em;font-weight:600;margin:.45em 0}
+#bank3 .msg3{background:#eceae5;border-radius:.9em;padding:.8em;margin:.4em 0 .65em .8em}
+#bank3 .reply{font:1.07em/1.36 Georgia}
+#bank3 .reply svg{vertical-align:middle}
+#bank3 .papers{display:grid;grid-template-columns:1fr 1fr;gap:.35em;font-size:.84em;margin:.75em 0}
+#bank3 .paper{display:flex;align-items:center;padding:.5em .3em;border:1px solid #dedfe4;border-radius:.48em;gap:.34em;overflow-wrap:anywhere}
+#bank3 .kind{color:white;font-weight:bold;padding:.3em;border-radius:.28em;min-width:1.9em;text-align:center;font-size:.9em}
+#bank3 .drop{border:2px dashed #c77449;border-radius:.65em;padding:.75em;text-align:center;color:#894d2f}
+#bank3 .drag{position:absolute;z-index:3;top:50%;left:30%;border-radius:.5em;padding:.6em 1em;background:#244965;color:white;box-shadow:0 6px 12px #16364433}
+#bank3 .grid3{display:grid;grid-template-columns:1fr 1fr;gap:.4em;font-size:.89em}
+#bank3 .grid3 div{border:1px solid #e3e3df;border-radius:.45em;padding:.53em .4em}
+#bank3 .sheetrow{display:grid;grid-template-columns:2.5fr 1fr 1fr 1.3fr}
+#bank3 .sheetrow span{padding:.5em .18em;border:1px solid #dfe4df;text-align:center}
+#bank3 .calendar{display:grid;grid-template-columns:repeat(3,1fr);margin:.6em 0;font-size:.9em}
+#bank3 .calendar div{border:1px solid #e2e2e2;min-height:6.5em;padding:.45em}
+#bank3 .calendar em{display:block;color:#17557d;background:#dfedf7;padding:.32em;font-style:normal;margin-top:.36em}
+#bank3 .mouse{position:absolute;z-index:5;width:1.1em;height:1.45em;background:#242525;clip-path:polygon(0 0,100% 58%,58% 58%,80% 91%,57% 100%,36% 66%,0 87%);pointer-events:none}
+#bank3 .rest{height:100%;background:#fff1da;text-align:center}
+#bank3 .rest svg{width:100%;height:44%;margin:0;display:block}
+#bank3 .rest .head{font-size:1.6em;margin:.42em 0}
+#bank3 .rest p{margin:.5em auto;width:85%;color:#653f33}
+#bank3 .blink3{border-right:2px solid #bf663e}
+#bank3 .grid3{gap:.23em;font-size:.86em;grid-template-columns:repeat(2,minmax(0,1fr))}
+#bank3 .grid3 div{padding:.27em .26em;line-height:1.13;overflow-wrap:anywhere}
+#bank3 .grid3+.msg3,#bank3 .grid3+.good{padding:.42em;margin:.42em 0;font-size:.94em}
+#bank3 .rest svg{margin:0}
 </style>
-<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div></section></aside><div id="logos"></div>
+<main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
 <div id="desk" hidden><label for="part">Förhandsgranska</label><select id="part"><option value="-1:-1">Hela filmen</option></select>
 <button id="again">↺ Från början</button><button id="repeat">Upprepa</button><button id="only">Enbart datorskärm</button>
@@ -495,6 +534,87 @@ const L2 = {
 }
   ]
 }
+function bankFilm(t,sc){
+ const host=$('bank3'),n=sc.parts.findLastIndex(a=>t>=a[0]),[start,title,sub]=sc.parts[n],u=t-start
+ if(t>=0){$('title').textContent=title;$('sub').textContent=sub}
+ const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',reply=s=>'<div class="reply">'+icon('Claude')+s+'</div>'
+ const typed=(s,begin,len)=>'<span class="blink3">'+s.slice(0,Math.floor(s.length*cl((u-begin)/len)))+'</span>'
+ const claude=note('Projects　 /　 Bryggan – AI-medarbetaren'),space=note('Privat　 /　 Bryggan – min övningsmiljö')
+ const areas=['Om Bryggan','Personal och ansvar','Tjänster','Priser','Bokningsregler','Arbetsinstruktioner','Kunder och kommunikation','Öppna frågor','Källarkiv']
+ const tree=(count)=>'<div class="grid3">'+areas.slice(0,count).map((a,i)=>'<div>'+([2,3,7].includes(i)?'▦ ':'▤ ')+'0'+(i+1)+' '+a+'</div>').join('')+'</div>'
+ const tabs=['✉ Mejl',icon('Claude')+'Claude',icon('Notion')+'Notion','Excel']
+ let tab=1,body='',point='',progress=0,alt=false
+ function aim(selector,begin){point=selector;progress=smooth((u-begin)/.8)}
+ if(n===0){
+ tab=u<2?3:u<3.5?2:1
+ if(tab===3)body=note('Excel　 /　 Chokladkväll.xlsx')+head('Chokladkväll vid havet')+['Aktivitet|Antal|À-pris|Totalt','Chokladkväll|14|49 €|686 €'].map(a=>'<div class="sheetrow">'+a.split('|').map(v=>'<span>'+v+'</span>').join('')+'</div>').join('')+ok('14 × 49 € = 686 €')
+ if(tab===2)body=space+head('Bokningskalender')+note('Fredag 22 januari · Verkstaden')+row('17–18　Förberedelser')+ok('18–20　Chokladkväll · 14 personer')+row('20–21　Städning')
+ if(tab===1)body=claude+head('Bryggan – AI-medarbetaren')+card('Context<br>▤　Företagspresentation<br>▤　Prislista 18.1.2027')+note('Pris för chokladkvällen saknas.')
+ aim('.btab'+(tab===2?1:2),tab===3?1:tab===2?2.5:4.5)
+ }
+ if(n===1){
+ tab=2
+ body=note('Notion　 /　 Privat')+(u<1.3?head('Privata sidor')+row('▦　Bokningskalender')+btn('＋ New page'):head(typed('Bryggan – min övningsmiljö',1.45,1.8))+note('Tom sida')+btn('Kopiera länk')+(u>4.1?ok('✓　Länken kopierad'):''))
+ aim('.cta',u<1.3?.2:3.2)
+ }
+ if(n===2){
+ body=claude+head('Kopplingar')+card(icon('Notion')+'Notion　 '+(u>4?'✓ Ansluten':'　Anslut'))+(u>4?ok('✓　Claude och Notion är anslutna'):u>1.3?row('Emma granskar åtkomsten till sin övningsmiljö.')+btn('Godkänn åtkomst'):'')
+ if(u<4)aim(u<1.3?'.card':'.cta',u<1.3?0:2.8)
+ }
+ if(n===3){
+ const files=['Företagspresentation','Kundgrupper','Kommunikationspolicy','Kundservice','Våra tjänster','Bokningsvillkor','Prislista 2027','Personal och ansvar']
+ body=note('Mina filer　 /　 Bryggan　 /　 8 dokument')+'<div class="papers">'+files.map((f,j)=>'<div class="paper" style="background:'+(u>1+j*.16?'#dcecff':'white')+'"><span class="kind" style="background:'+(['#2562b2','#bf4037','#187853'][j<4?0:j<6?1:2])+'">'+(j<4?'W':j<6?'PDF':'X')+'</span>'+f+'</div>').join('')+'</div><div class="drop">'+icon('Claude')+(u<4.7?'Dra filer till Claude':'✓　8 filer bifogade')+'</div>'
+ if(u>2.6&&u<4.7)body+='<div class="drag" style="transform:translateY('+smooth((u-2.6)/2)*5+'em)">▤　8 filer</div>'
+ aim('.drop',2.7)
+ }
+ if(n===4){
+ body=claude+note('8 bilagor　 ·　 Länk till övningsmiljön')+ask(typed('Läs alla åtta dokument. Föreslå en struktur i Notion och visa vad som saknas. Vänta på mitt godkännande.',0,3.8))+(u>4.3?reply('Jag läser dokumenten, även Excel-bladen. Jag ändrar inget ännu.')+note('Analyserar'+'.'.repeat(1+Math.floor(u*2)%3)):btn('Skicka ↑'))
+ if(u<4.3)aim('.cta',3.3)
+ }
+ if(n===5){
+ body=reply('Mitt förslag för Bryggan')+note('6 huvudsidor och 3 databaser')+tree(9)+(u>4.7?ask('Jag godkänner. Bygg här, fyll i uppgifterna och läs tillbaka resultatet.'):note('Saknas bland annat regler för avbokning.'))
+ }
+ if(n===6){
+ tab=2
+ body=space+head('Bryggans kunskapsbank')+tree(Math.min(9,1+Math.floor(u*2.2)))+(u>=4?ok('4 tjänster　 ·　 8 priser　 ·　 16 öppna frågor')+note('Claude har läst tillbaka. Originalen finns hos Emma.'):'')
+ }
+ if(n===7){
+ tab=2
+ body=space+head('04　Priser')+row('Keramikkväll　 ·　 65 € per person')+row('Mötesrum　 ·　 150 € per halvdag')+row('Lunch　 ·　 16 € per person')+note('Visar 3 av 8 prisrader')+(u>2?card('Sök　 ⌕　 Chokladkväll<br>Inga träffar'):'')
+ }
+ if(n===8){
+ body=claude+ask(typed('Vi har nyligen lanserat Chokladkväll vid havet. Grupper på 6–16 personer gör egen choklad i två timmar. Priset är 49 € per person inklusive material, handledning och kaffe. Gäller från 18 januari 2027.',0,5.6)+(u>5.6?'<br><br>Uppdatera tjänster och priser i Notion. Kontrollera resultatet.':''))+(u>9?reply('Jag kontrollerar först att upplevelsen inte redan finns.'):btn('Skicka ↑'))
+ if(u<9)aim('.cta',8)
+ }
+ if(n===9){
+ tab=2
+ body=space+head('03　Tjänster')+card('TJ-05　 ·　 Chokladkväll vid havet<br>2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe')+(u>1.8?note('↕　Kopplad till 04 Priser')+ok('PR-2027-09　 ·　 49 € per person<br>Gäller från 18.1.2027'):'')+(u>4.3?note('✓　Återläst　 ·　 5 tjänster och 9 priser'):'')
+ }
+ if(n===10){
+ body=claude+reply('Vilken lokal används? Hur hanteras allergier och specialkost? Jag hittar inga besked.')+(u>2.8?ask('Registrera båda i 08 Öppna frågor. Lämna ansvarig och beslut tomma.'):'')+(u>5.4?ok('✓　ÖF-17　Lokal<br>✓　ÖF-18　Allergier och specialkost')+note('18 öppna frågor　 ·　 97 % av gränsen använd'):'')
+ }
+ if(n===11){
+ alt=true
+ const f=smooth(u/6)
+ body='<div class="rest"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="150" fill="'+(u<3?'#a1d9e3':'#f1bea6')+'"/><circle cx="'+(38+285*f)+'" cy="'+(93-65*Math.sin(f*Math.PI))+'" r="20" fill="#ffe59a"/><path d="M0 94Q75 50 180 104Q260 61 360 85V150H0" fill="#5a968b"/><path d="M0 117Q110 89 230 114T360 110V150H0" fill="#32645c"/><circle cx="185" cy="63" r="44" fill="#fffdf3" stroke="#1b4543" stroke-width="4"/><g stroke="#254847" stroke-linecap="round" stroke-width="4"><path d="M185 63V39" transform="rotate('+(300+150*f)+' 185 63)"/><path d="M185 63V29" transform="rotate('+(1800*f)+' 185 63)"/></g><ellipse cx="104" cy="136" rx="47" ry="5" fill="#f3d9b8"/><circle cx="137" cy="112" r="13" fill="none" stroke="#fff9ee" stroke-width="7"/><path d="M70 95H137Q137 139 104 135Q70 137 70 95" fill="#fffaf2"/><ellipse cx="103" cy="95" rx="32" ry="6" fill="#71462b"/><path d="M90 82q-10 -9 0 -18t0 -16M111 82q-10 -9 0 -18t0 -16" transform="translate(0 '+(Math.sin(4*u)*5)+')" stroke="white" opacity=".8" stroke-width="3" fill="none"/></svg>'+head('Kaffepaus för Emma')+'<p>Gratisversionen har en användningsgräns. Emma fortsätter när hon har ny kvot.</p></div>'
+ }
+ if(n===12){
+ tab=2
+ body=space+head('10　Bokningskalender')+note('Emma länkar sin befintliga kalender till arbetsytan.')+row('▦　Tabell　　　▤　Kalender')+(u<3?row('22.1　18–20　Chokladkväll')+row('22.1　20–21　Städning'):'<div class="calendar"><div>Tor 21</div><div>Fre 22<em>18–20<br>Chokladkväll</em><em>20–21<br>Städning</em></div><div>Lör 23</div></div>')
+ if(u<3)aim('.row',1.9)
+ }
+ if(n===13){
+ body=claude+ask('När du kontrollerar en tid får du bara läsa kalendern. Om du saknar underlag, säg det. Jag registrerar och bekräftar bokningen själv.')+note('Emmas instruktion　 ·　 Kalenderläsning återstår att testa')+(u>4?ok('✉　Inkorg (1)　 ·　 Ny kundfråga'):'')
+ }
+ const frame='<div class="window"><div class="bar">01 / 02　·　Emma skapar</div>'+(alt?body:'<nav>'+tabs.map((x,j)=>'<span class="btab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+'<div class="mouse"></div></div>'
+ if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
+ let cursor=host.querySelector('.mouse'),el=point&&host.querySelector(point)
+ cursor.hidden=!el
+ if(el){const b=host.getBoundingClientRect(),r=el.getBoundingClientRect()
+ cursor.style.left=((1-progress)*.65*b.width+progress*(r.left-b.left+.56*r.width))+'px'
+ cursor.style.top=((1-progress)*.45*b.height+progress*(r.top-b.top+.6*r.height))+'px'}
+}
+
 const L3 = {
   "tools": [
     "Claude",
@@ -505,31 +625,83 @@ const L3 = {
     "Du strukturerar kunskap och väljer vad AI får läsa."
   ],
   "scenes": [
-    {
-      "label": "Emma skapar",
-      "view": "notion",
-      "duration": 15,
-      "cues": [
-        0.15,
-        4.5,
-        9
-      ],
-      "app": "Notion  /  Kunskapsbank",
-      "messages": [
-        [
-          "NY SIDA",
-          "02 Produkter och tjänster → Keramikkväll"
-        ],
-        [
-          "PRODUKTBLAD",
-          "6–16 deltagare · 65 € per person. Material, handledning och kaffe ingår."
-        ],
-        [
-          "ÅTKOMST",
-          "Emma ger assistenten läsrätt till produktbladet. Bara Emma får ändra priset."
-        ]
-      ]
-    },
+{
+  "label": "Emma skapar",
+  "view": "bank",
+  "duration": 98,
+  "parts": [
+    [
+      0,
+      "Många öppna flikar",
+      "Varför ska jag leta efter sådant som min AI-medarbetare kunde hitta?"
+    ],
+    [
+      6,
+      "En gemensam arbetsyta",
+      "Jag skapar en tom sida i Notion."
+    ],
+    [
+      11,
+      "Jag kopplar ihop verktygen",
+      "Jag granskar vad Claude får tillgång till."
+    ],
+    [
+      16,
+      "Åtta dokument",
+      "Jag samlar företagets Word-, Excel- och PDF-filer."
+    ],
+    [
+      22,
+      "Först ett förslag",
+      "Jag vill se planen innan Claude ändrar något."
+    ],
+    [
+      29,
+      "Jag granskar strukturen",
+      "Priser och tjänster får var sin databas."
+    ],
+    [
+      37,
+      "Kunskapsbanken växer",
+      "Claude skapar sidorna och läser tillbaka resultatet."
+    ],
+    [
+      44,
+      "Vad saknas?",
+      "Chokladkvällen finns fortfarande bara i min separata Excel-fil."
+    ],
+    [
+      49,
+      "Jag berättar vad som är nytt",
+      "Claude får uppdatera kunskapsbanken utifrån min beskrivning."
+    ],
+    [
+      61,
+      "En tjänst, ett pris",
+      "Jag kontrollerar att priset är kopplat till rätt upplevelse."
+    ],
+    [
+      68,
+      "Två öppna frågor",
+      "Jag vill att vi sparar frågorna tills vi har säkra svar."
+    ],
+    [
+      76,
+      "Dags för kaffe!",
+      "Några timmar senare fortsätter jag där jag slutade."
+    ],
+    [
+      83,
+      "Min bokningskalender",
+      "Jag lägger till kalendern och växlar från tabell till kalendervy."
+    ],
+    [
+      90,
+      "Redo för nästa kund",
+      "Nu ska vi se om min AI-medarbetare klarar mer än förra gången."
+    ]
+  ]
+},
     {
       "label": "Emma använder",
       "view": "notion",
@@ -914,7 +1086,19 @@ let opacity=smooth((u-.35)*2)*(1-smooth((u-3.45)*2))
 $('logos').style.cssText='opacity:'+opacity+';transform:translateX(-50%) translateY('+(opacity-1)*24+'px)'
 $('projectDemo').hidden=key!==2
 $('testB').hidden=key!==3
-if(key===2||key===3){
+$('bank3').hidden=key!==4
+if(key===4){
+ if(prev!==4){
+ $('logos').classList.remove('trio')
+ $('logos').innerHTML=mod.tools.map(t=>'<span>'+icon(t)+t+'</span>').join(' + ')
+ $('story').hidden=true
+ $('panel').querySelector('section').className=''
+ for(const id of ['phase','feed','app'])$(id).style.display='none'
+ buttons.forEach((b,j)=>b.className=j===2?'on':'')
+ prev=4
+ }
+ if(local>=-1)bankFilm(Math.max(0,local),sc)
+}else if(key===2||key===3){
  if(prev!==key){
  $('logos').classList.remove('trio')
  $('logos').innerHTML='<span>'+icon('Claude')+'Claude</span>'
