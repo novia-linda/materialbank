@@ -207,6 +207,12 @@ h3{padding:.5em .9em}
 #bank3 .wa .out{margin-left:auto;margin-right:3%;background:#d7f8c7;border-radius:.9em .9em 0 .9em}
 #bank3 .wa .stamp{text-align:right;font-size:.73em;color:#567673;margin-top:.25em}
 #bank3 .wa .input{position:absolute;bottom:2.9em;left:4%;width:92%;background:white;color:#6b766e;border-radius:2em;padding:.57em 1em;font-size:.9em}
+#bank3 .bankLink{position:relative;padding:.75em;color:#175ca5;text-decoration:underline;border-radius:.5em;margin-top:1em;font-weight:650}
+#bank3 .lit{position:relative;background:#fff2c9;border-left:.24em solid #e8ab27;border-radius:.45em;padding:.8em;margin:.75em 0}
+#bank3 .lit i{position:absolute;font-size:1.75em;font-style:normal;color:#ffb500;text-shadow:0 0 .12em white,0 0 .4em #ffcd55}
+#bank3 .incoming{padding:.85em;background:#dcecff;color:#1b5083;border-radius:.55em}
+#bank3 .finalmail{font-size:.94em;line-height:1.28}
+#bank3 .wa .balloon{padding:.46em .7em;margin-top:.46em;font-size:.94em}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div><div id="bank3" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -549,77 +555,67 @@ const L2 = {
 }
   ]
 }
+function bankLink(text,elapsed){
+ return '<div class="bankLink" style="background:'+(elapsed>2.65?'#c5deff':'#edf5ff')+'">'+icon('Notion')+text+' ↗<i style="position:absolute;left:56%;top:56%;border:2px solid #2376c7;border-radius:100%;width:2.6em;height:2.6em;opacity:'+(elapsed>2.52?1-cl((elapsed-2.52)/.48):0)+';transform:translate(-50%,-50%) scale('+smooth((elapsed-2.52)/.48)+')"></i></div>'
+}
+function spark(text,u){
+ let stars=''
+ for(let j=0;j<7;j++){
+ const f=cl((u-.14*j)/1.35),v=Math.sin(Math.PI*f)
+ stars+='<i style="left:'+[-1,95,22,78,100,2,58][j]+'%;top:'+([10,78,0,100,18,87,0][j]-f*12)+'%;opacity:'+v+';transform:translate(-50%,-50%) scale('+v+') rotate('+f*72+'deg)">✦</i>'
+ }
+ return '<div class="lit">'+text+stars+'</div>'
+}
 function bankFilm(t,sc){
  const host=$('bank3'),n=sc.parts.findLastIndex(a=>t>=a[0]),[start,title,sub]=sc.parts[n],u=t-start
  if(t>=0){$('title').textContent=title;$('sub').textContent=sub}
  const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',reply=s=>'<div class="reply">'+icon('Claude')+s+'</div>'
  const typed=(s,begin,len)=>'<span class="blink3">'+s.slice(0,Math.floor(s.length*cl((u-begin)/len)))+'</span>'
  const claude=note('Projects　 /　 Bryggan – AI-medarbetaren'),space=note('Privat　 /　 Bryggan – min övningsmiljö')
- const areas=['Om Bryggan','Personal och ansvar','Tjänster','Priser','Bokningsregler','Arbetsinstruktioner','Kunder och kommunikation','Öppna frågor','Källarkiv']
- const tree=(count)=>'<div class="grid3">'+areas.slice(0,count).map((a,i)=>'<div>'+([2,3,7].includes(i)?'▦ ':'▤ ')+'0'+(i+1)+' '+a+'</div>').join('')+'</div>'
  const tabs=['✉ Mejl',icon('Claude')+'Claude',icon('Notion')+'Notion','Excel']
  let tab=1,body='',point='',progress=0,alt=false
  function aim(selector,begin){point=selector;progress=smooth((u-begin)/.8)}
+
  if(n===0){
- tab=u<2?3:u<3.5?2:1
- if(tab===3)body=note('Excel　 /　 Chokladkväll.xlsx')+head('Chokladkväll vid havet')+['Aktivitet|Antal|À-pris|Totalt','Chokladkväll|14|49 €|686 €'].map(a=>'<div class="sheetrow">'+a.split('|').map(v=>'<span>'+v+'</span>').join('')+'</div>').join('')+ok('14 × 49 € = 686 €')
- if(tab===2)body=space+head('Bokningskalender')+note('Fredag 22 januari · Verkstaden')+row('17–18　Förberedelser')+ok('18–20　Chokladkväll · 14 personer')+row('20–21　Städning')
- if(tab===1)body=claude+head('Bryggan – AI-medarbetaren')+card('Context<br>▤　Företagspresentation<br>▤　Prislista 18.1.2027')+note('Pris för chokladkvällen saknas.')
- aim('.btab'+(tab===2?1:2),tab===3?1:tab===2?2.5:4.5)
+ tab=u<3?2:1
+ body=tab===2?note('Notion　 /　 Privat')+head(typed('Bryggan – min övningsmiljö',0,1.7))+btn('Kopiera länk'):claude+head('Kopplingar')+card(icon('Notion')+'Notion')+(u<5?btn('Godkänn åtkomst'):ok('✓　Ansluten'))
+ if(u<5)aim('.cta',u<3?1.9:4)
  }
  if(n===1){
- tab=2
- body=note('Notion　 /　 Privat')+(u<1.3?head('Privata sidor')+row('▦　Bokningskalender')+btn('＋ New page'):head(typed('Bryggan – min övningsmiljö',1.45,1.8))+note('Tom sida')+btn('Kopiera länk')+(u>4.1?ok('✓　Länken kopierad'):''))
- aim('.cta',u<1.3?.2:3.2)
- }
- if(n===2){
- body=claude+head('Kopplingar')+card(icon('Notion')+'Notion　 '+(u>4?'✓ Ansluten':'　Anslut'))+(u>4?ok('✓　Claude och Notion är anslutna'):u>1.3?row('Emma granskar åtkomsten till sin övningsmiljö.')+btn('Godkänn åtkomst'):'')
- if(u<4)aim(u<1.3?'.card':'.cta',u<1.3?0:2.8)
- }
- if(n===3){
  const files=['Företagspresentation','Kundgrupper','Kommunikationspolicy','Kundservice','Våra tjänster','Bokningsvillkor','Prislista 2027','Personal och ansvar']
  body=note('Mina filer　 /　 Bryggan　 /　 8 dokument')+'<div class="papers">'+files.map((f,j)=>'<div class="paper" style="background:'+(u>1+j*.16?'#dcecff':'white')+'"><span class="kind" style="background:'+(['#2562b2','#bf4037','#187853'][j<4?0:j<6?1:2])+'">'+(j<4?'W':j<6?'PDF':'X')+'</span>'+f+'</div>').join('')+'</div><div class="drop">'+icon('Claude')+(u<4.7?'Dra filer till Claude':'✓　8 filer bifogade')+'</div>'
  if(u>2.6&&u<4.7)body+='<div class="drag" style="transform:translateY('+smooth((u-2.6)/2)*5+'em)">▤　8 filer</div>'
  aim('.drop',2.7)
  }
+
+ if(n===2){
+ body=claude+ask('Föreslå en struktur i Notion för de åtta filerna. Vänta på mitt godkännande.')
+ if(u>2)body+=reply('Jag föreslår separata sidor för personal, regler och arbetssätt. Tjänster och priser får var sin databas med länkar mellan dem.')
+ if(u>5)body+=btn('Godkänn och bygg')
+ if(u>6)aim('.cta',6.9)
+ }
+ if(n===3||n===6){
+ body=claude+ask(n===3?'Bygg kunskapsbanken och kontrollera resultatet.':'Uppdatera produktbladet och prislistan i Notion.')
+ body+=u<3?reply('Jag uppdaterar Notion'+'.'.repeat(1+Math.floor(u*2)%3)):reply('Klart! Jag har läst tillbaka uppgifterna.')+bankLink(n===3?'Öppna Bryggans kunskapsbank':'Öppna Chokladkväll vid havet',u-3)
+ if(u>=4)aim('.bankLink',4.45)
+ }
  if(n===4){
- body=claude+note('8 bilagor　 ·　 Länk till övningsmiljön')+ask(typed('Läs alla åtta dokument. Föreslå en struktur i Notion och visa vad som saknas. Vänta på mitt godkännande.',0,3.8))+(u>4.3?reply('Jag läser dokumenten, även Excel-bladen. Jag ändrar inget ännu.')+note('Analyserar'+'.'.repeat(1+Math.floor(u*2)%3)):btn('Skicka ↑'))
- if(u<4.3)aim('.cta',3.3)
+ tab=2
+ body=space+head('Bryggans kunskapsbank')+row('01　Om Bryggan')+row('02　Personal och ansvar')+spark('03　Tjänster　 ·　 4 poster<br>04　Priser　 ·　 8 poster',u)+row('05　Bokningsregler')
+ if(u>4)aim('.btab1',4)
  }
  if(n===5){
- body=reply('Mitt förslag för Bryggan')+note('6 huvudsidor och 3 databaser')+tree(9)+(u>4.7?ask('Jag godkänner. Bygg här, fyll i uppgifterna och läs tillbaka resultatet.'):note('Saknas bland annat regler för avbokning.'))
- }
- if(n===6){
- tab=2
- body=space+head('Bryggans kunskapsbank')+tree(Math.min(9,1+Math.floor(u*2.2)))+(u>=4?ok('4 tjänster　 ·　 8 priser　 ·　 16 öppna frågor')+note('Claude har läst tillbaka. Originalen finns hos Emma.'):'')
+ body=claude+ask(typed('Vi har lanserat Chokladkväll vid havet. Grupper på 6–16 personer gör egen choklad i två timmar. Priset är 49 € per person inklusive material, handledning och kaffe. Lägg till upplevelsen och priset i Notion.',0,5.3))+btn('Skicka ↑')
+ if(u>7)aim('.cta',7.9)
  }
  if(n===7){
  tab=2
- body=space+head('04　Priser')+row('Keramikkväll　 ·　 65 € per person')+row('Mötesrum　 ·　 150 € per halvdag')+row('Lunch　 ·　 16 € per person')+note('Visar 3 av 8 prisrader')+(u>2?card('Sök　 ⌕　 Chokladkväll<br>Inga träffar'):'')
+ body=space+head('Chokladkväll vid havet')+spark('2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe ingår.<br><br><strong>49 € per person</strong>',u)+note('↗　Kopplad till 04 Priser')
  }
  if(n===8){
- body=claude+ask(typed('Vi har nyligen lanserat Chokladkväll vid havet. Grupper på 6–16 personer gör egen choklad i två timmar. Priset är 49 € per person inklusive material, handledning och kaffe. Gäller från 18 januari 2027.',0,5.6)+(u>5.6?'<br><br>Uppdatera tjänster och priser i Notion. Kontrollera resultatet.':''))+(u>9?reply('Jag kontrollerar först att upplevelsen inte redan finns.'):btn('Skicka ↑'))
- if(u<9)aim('.cta',8)
- }
- if(n===9){
- tab=2
- body=space+head('03　Tjänster')+card('TJ-05　 ·　 Chokladkväll vid havet<br>2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe')+(u>1.8?note('↕　Kopplad till 04 Priser')+ok('PR-2027-09　 ·　 49 € per person<br>Gäller från 18.1.2027'):'')+(u>4.3?note('✓　Återläst　 ·　 5 tjänster och 9 priser'):'')
- }
- if(n===10){
- body=claude+reply('Vilken lokal används? Hur hanteras allergier och specialkost? Jag hittar inga besked.')+(u>2.8?ask('Registrera båda i 08 Öppna frågor. Lämna ansvarig och beslut tomma.'):'')+(u>5.4?ok('✓　ÖF-17　Lokal<br>✓　ÖF-18　Allergier och specialkost')+note('18 öppna frågor　 ·　 97 % av gränsen använd'):'')
- }
- if(n===11){
  alt=true
  const f=smooth(u/6)
  body='<div class="rest"><svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="150" fill="'+(u<3?'#a1d9e3':'#f1bea6')+'"/><circle cx="'+(38+285*f)+'" cy="'+(93-65*Math.sin(f*Math.PI))+'" r="20" fill="#ffe59a"/><path d="M0 94Q75 50 180 104Q260 61 360 85V150H0" fill="#5a968b"/><path d="M0 117Q110 89 230 114T360 110V150H0" fill="#32645c"/><circle cx="185" cy="63" r="44" fill="#fffdf3" stroke="#1b4543" stroke-width="4"/><g stroke="#254847" stroke-linecap="round" stroke-width="4"><path d="M185 63V39" transform="rotate('+(300+150*f)+' 185 63)"/><path d="M185 63V29" transform="rotate('+(1800*f)+' 185 63)"/></g><ellipse cx="104" cy="136" rx="47" ry="5" fill="#f3d9b8"/><circle cx="137" cy="112" r="13" fill="none" stroke="#fff9ee" stroke-width="7"/><path d="M70 95H137Q137 139 104 135Q70 137 70 95" fill="#fffaf2"/><ellipse cx="103" cy="95" rx="32" ry="6" fill="#71462b"/><path d="M90 82q-10 -9 0 -18t0 -16M111 82q-10 -9 0 -18t0 -16" transform="translate(0 '+(Math.sin(4*u)*5)+')" stroke="white" opacity=".8" stroke-width="3" fill="none"/></svg>'+head('Kaffepaus för Emma')+'<p>Gratisversionen har en användningsgräns. Emma fortsätter när hon har ny kvot.</p></div>'
- }
- if(n===12){
- tab=2
- body=space+head('10　Bokningskalender')+note('Emma länkar sin befintliga kalender till arbetsytan.')+row('▦　Tabell　　　▤　Kalender')+(u<3?row('22.1　18–20　Chokladkväll')+row('22.1　20–21　Städning'):'<div class="calendar"><div>Tor 21</div><div>Fre 22<em>18–20<br>Chokladkväll</em><em>20–21<br>Städning</em></div><div>Lör 23</div></div>')
- if(u<3)aim('.row',1.9)
- }
- if(n===13){
- body=claude+ask('När du kontrollerar en tid får du bara läsa kalendern. Om du saknar underlag, säg det. Jag registrerar och bekräftar bokningen själv.')+note('Emmas instruktion　 ·　 Kalenderläsning återstår att testa')+(u>4?ok('✉　Inkorg (1)　 ·　 Ny kundfråga'):'')
  }
  const frame='<div class="window"><div class="bar">01 / 02　·　Emma skapar</div>'+(alt?body:'<nav>'+tabs.map((x,j)=>'<span class="btab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+'<div class="mouse"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
@@ -635,65 +631,76 @@ function testKnowledge(t,sc){
  $('title').textContent=title;$('sub').textContent=sub
  const head=s=>'<div class="head">'+s+'</div>',note=s=>'<div class="note">'+s+'</div>',card=s=>'<div class="card">'+s+'</div>',ok=s=>'<div class="good">'+s+'</div>',btn=s=>'<span class="cta">'+s+'</span>',ask=s=>'<div class="msg3">'+s+'</div>',reply=s=>'<div class="reply">'+icon('Claude')+s+'</div>'
  const typed=(s,begin,len)=>s.slice(0,Math.floor(s.length*cl((u-begin)/len)))
- const mail='Hej! Vi är ett arbetslag på 12 personer som gärna skulle komma på en chokladkväll hos er nästa fredag. Vad kostar det? Hur länge håller ni på? Ingår kaffe? Får vi ta hem chokladen vi har gjort?'
+ const mail='Hej! Vi är ett arbetslag på 12 personer som gärna skulle komma på en chokladkväll hos er fredag 29 januari kl. 18–20. Kan ni boka in oss? Vad kostar det? Hur länge håller ni på? Ingår kaffe? Får vi ta hem chokladen vi har gjort?'
  const fact='Deltagarna får ta hem den choklad de själva tillverkat under kvällen.'
  const fresh=note('Bryggan – AI-medarbetaren　 /　 Ny chatt')
  const tabs=['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Notion','Kalender']
  let tab=1,body='',point='',progress=0,keys=''
  function aim(sel,at){point=sel;progress=smooth((u-at)/.75)}
+
+ const draft='Hej Maria!<br><br>Chokladkvällen tar två timmar. För er tolv blir priset 12 × 49 € = 588 €. Material, handledning och kaffe ingår.'
  if(n===0){
+ tab=0
+ body=head('Inkorg'+(u>.4?' (1)':''))+(u>.4?'<div class="incoming" style="opacity:'+smooth((u-.4)*2)+';transform:translateY('+(-18*(1-smooth((u-.4)*2)))+'px)"><strong>●　Maria</strong><br>Chokladkväll vid havet</div>':'')+card('Daniel　 ·　 Inköp till caféet')+note('William　 ·　 Veckans nyhetsbrev')
+ if(u>1)aim('.incoming',1.8)
+ }
+ if(n===1){
  tab=0
  const split=Math.floor(mail.length*cl((u-5)/1.2))
  body=note('INKORG　 /　 Maria → Emma')+head('Chokladkväll vid havet')+'<div class="question"><span style="background:#bedcff">'+mail.slice(0,split)+'</span>'+mail.slice(split)+'</div><br>Hälsningar<br>Maria'
  if(u>=6.15&&u<7.4)keys='Ctrl + C'
  if(u>7)aim('.tab1',7);else aim('.question',4.6)
  }
- if(n===1){
- body=fresh+ask(typed('Använd vår kunskapsbank i Notion. Läs utan att göra några ändringar.',0,2.1)+(u>=2.6?'<br><br>'+mail:''))+btn('Skicka ↑')
+ if(n===2){
+ body=fresh+ask(typed('Läs i Notion och skriv ett svarsförslag.',0,2.1)+(u>=2.6?'<br><br>'+mail:''))+btn('Skicka ↑')
  if(u>=2.6&&u<4)keys='Ctrl + V'
  if(u>=4)aim('.cta',4)
  }
- if(n===2){
- body=icon('Claude')+'　→　'+icon('Notion')+' Bryggan'+head('Chokladkväll vid havet')
- const rows=['Produktblad　 ·　 6–16 personer','Längd　 ·　 2 timmar','Prislista　 ·　 49 € per person','Material, handledning och kaffe ingår','Ta hem chokladen? Uppgift saknas.']
- body+=rows.map((r,j)=>'<div class="row" style="opacity:'+smooth((u-j*1.12)*2.5)+';color:'+(j===4?'#965211':'#146153')+'">'+(j===4?'?　':'✓　')+r+'</div>').join('')
- if(u>5.8)body+='<div class="good" style="font-size:1.16em;text-align:center"><strong>12 × 49 € = 588 €</strong></div>'
- }
+
  if(n===3){
- body=note('Claude　 /　 Utkast till Maria')+'<div class="reply">'+typed('Hej Maria!',0,.25)+'<p>'+typed('Vad roligt att ni vill komma på chokladkväll! Aktiviteten tar två timmar och kostar 49 € per person, totalt 588 € för er tolv. Material, handledning och kaffe ingår.',.25,2.4)+'</p>'+typed('Jag återkommer om tiden och om ni får ta hem chokladen.',2.65,1.1)+(u>3.75?'<br><br>Vänliga hälsningar<br>Emma, Bryggan':'')+'</div>'
+ body=fresh+(u<1.6?reply('Läser produktbladet och prislistan i Notion …'):reply('<span class="copyDraft" style="background:'+(u>7?'#c3dffe':'transparent')+'">'+draft+'</span>')+card('Till Emma · Kontrollera tiden och om gästerna får ta hem chokladen.'))
+ if(u>7.5)keys='Ctrl + C'
+ if(u>6)aim('.copyDraft',6)
  }
- if(n===4){
- body=reply('Intern kommentar till Emma')+head('Två saker återstår')+card('Får deltagarna ta hem chokladen? Det framgår inte av produktbladet.')+card('Vilken tid passar gruppen? Kontrollera datum, tid och lokal innan du bekräftar.')
- }
- if(n===5){
+ if(n===4||n===7){
  const portrait='<svg viewBox="0 0 80 80" aria-label="Sofia"><circle cx="40" cy="40" r="40" fill="#ffdbad"/><path fill="#9d3658" d="M13 69Q40 43 67 69Q40 91 13 69"/><path fill="#883d24" d="M12 55Q4 5 40 4Q76 4 69 60L59 65L21 65Z"/><ellipse cx="40" cy="36" rx="23" ry="25" fill="#f3b482"/><path fill="#9a482b" d="M14 37Q8 9 37 7Q69 4 66 40Q43 30 39 15Q30 29 14 37"/><g stroke="#452929" fill="none" stroke-width="2"><circle cx="30" cy="37" r="8"/><circle cx="50" cy="37" r="8"/><path d="M38 37h4M34 50Q40 56 46 50"/></g><circle cx="30" cy="37" r="2"/><circle cx="50" cy="37" r="2"/></svg>'
  const q='Får deltagarna ta hem chokladen de tillverkar?'
- const status=u>3.4&&u<5.2?'skriver'+'.'.repeat(1+Math.floor(u*3)%3):'online'
- body='<div class="wa"><div class="top">'+portrait+'<div><strong>Sofia · Bryggan</strong><br><span style="font-size:.8em">'+status+'</span></div><span style="margin-left:auto;font-size:.8em">WhatsApp</span></div>'+(u>=1.8?'<div class="balloon out">'+q+'<div class="stamp">10.14　<span style="color:#167dac">✓✓</span></div></div>':'')+(u>=5.2?'<div class="balloon">Ja, självklart! Alla får ta hem den choklad de själva har gjort.<div class="stamp">10.15</div></div>':'')+'<div class="input">'+(u<1.8?typed(q,0,1.55)+'│':'＋　 Skriv ett meddelande')+'</div></div>'
+ const status=n===4&&u>3.4&&u<5.2?'skriver'+'.'.repeat(1+Math.floor(u*3)%3):'online'
+ body='<div class="wa"><div class="top">'+portrait+'<div><strong>Sofia · Bryggan</strong><br><span style="font-size:.8em">'+status+'</span></div><span style="margin-left:auto;font-size:.8em">WhatsApp</span></div>'+(n===7||u>=1.8?'<div class="balloon out">'+q+'<div class="stamp">10.14　<span style="color:#167dac">✓✓</span></div></div>':'')+(n===7||u>=5.2?'<div class="balloon">Ja, självklart! Alla får ta hem den choklad de själva har gjort.<div class="stamp">10.15</div></div>':'')+(n===7&&u>2.2?'<div class="balloon out">Tack, Sofia! Jag tänkte uppdatera informationen i Notion också.<div class="stamp">10.19　✓✓</div></div>':'')+'<div class="input">'+(n===7?(u<2.2?typed('Tack, Sofia! Jag tänkte uppdatera informationen i Notion också.',0,2):'＋　 Skriv ett meddelande'):u<1.8?typed(q,0,1.55)+'│':'＋　 Skriv ett meddelande')+'</div></div>'
+ }
+
+ if(n===5){
+ tab=3
+ body=note('10 Bokningskalender　 /　 Verkstaden')+head('Fredag 29 januari 2027')
+ if(u<3){
+ body+=card('17–18　Förberedelser')+ok('18–19　Ledig<br>19–20　Ledig')+btn('＋ Ny bokning')
+ aim('.cta',1.9)
+ }else if(u<7){
+ body+=card(typed('Chokladkväll vid havet',3,.9)+'<br>18.00–20.00　 ·　 Verkstaden<br>'+typed('12 personer　 ·　 Emma',4.1,.9))+btn('Spara bokning')
+ aim('.cta',5.9)
+ }else{
+ body+=ok('✓　Bokning sparad')+card('18–20　Chokladkväll vid havet<br>12 personer　 ·　 Emma')
+ aim('.tab0',8)
+ }
  }
  if(n===6){
- body=fresh+ask(typed('Sofia har bekräftat att deltagarna får ta hem sin egen choklad. Var hör beskedet hemma? Föreslå en ändring och vänta på mitt godkännande.',0,3.8))
- if(u>=4)body+=reply('Jag föreslår ett tillägg i produktbladet för Chokladkväll vid havet.')+card('”'+fact+'”')
- if(u>=7.4)body+=btn('Godkänn uppdateringen')
- if(u>=8)aim('.cta',8)
- }
- if(n===7){
- tab=2
- body=note('03 Tjänster　 /　 TJ-05')+head('Chokladkväll vid havet')+card('2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe ingår.')+ok(typed(fact,.35,1.8))+(u>3?note('✓　Sparat och återläst i Notion'):'')
- if(u>4.8)aim('.tab1',4.9)
+ tab=0
+ body=u<1.1?head('Chokladkväll vid havet')+note('Från Maria')+btn('↩　Svara'):u<9?note('Till Maria　 ·　 Sv: Chokladkväll vid havet')+'<div class="finalmail">'+(u<1.6?'│':draft+'<br><br><span style="background:#dcf7de">'+typed('Ni får ta hem chokladen ni gör. Jag bekräftar er bokning för 12 personer den 29 januari kl. 18–20.',2.6,3.8)+'</span><br><br>Vänliga hälsningar<br>Emma, Bryggan')+'</div>'+btn('Sänd　➤'):head('✓　Mejlet är skickat')+note('Till Maria　 ·　 Chokladkväll vid havet')
+ if(u<1.1)aim('.cta',.1)
+ if(u>=1.6&&u<2.6)keys='Ctrl + V'
+ if(u>7&&u<9)aim('.cta',7.75)
  }
  if(n===8){
- body=fresh+ask(typed('Får deltagarna ta hem chokladen efter en Chokladkväll vid havet?',0,1.9))
- if(u>=2)body+=note(icon('Notion')+' Läser produktbladet i Notion …')
- if(u>=3.3)body+=reply('Ja, deltagarna får ta hem den choklad de själva har tillverkat under kvällen.')+ok('Källa · 03 Tjänster → Chokladkväll vid havet')
- if(u>6.8)aim('.tab3',6.9)
+ body=fresh+ask(typed('Sofia har bekräftat att gästerna får ta hem chokladen de själva gjort. Lägg till det i produktbladet för Chokladkväll vid havet i Notion.',0,3.1))
+ if(u<4.2){body+=btn('Skicka ↑');aim('.cta',3.2)}
+ else if(u<6)body+=reply('Jag uppdaterar produktbladet …')
+ else{body+=reply('Klart! Jag har sparat och kontrollerat ändringen.')+bankLink('Öppna produktbladet',u-6);aim('.bankLink',7.6)}
  }
  if(n===9){
- tab=3
- body=note('10 Bokningskalender　 /　 Emma')+head('Vilken tid passar Maria?')+card('Nästa fredag　 ·　 12 personer<br>Önskad starttid saknas.')+note('Emma behöver själv')+['fråga Maria om datum och tid','kontrollera lokal och hela tidsintervallet','registrera bokningen och bekräfta'].map((x,j)=>u>j*.82?'<div class="row">□　'+x+'</div>':'').join('')
- if(u>3.4)body=head('Emma funderar …')+'<div class="thought">”Det här gör jag ju på samma sätt varje gång. Kunde jag lära min AI-medarbetare hur jag brukar göra?”</div>'+note('Nästa steg　 /　 Lektion 4')
+ tab=2
+ body=note('03 Tjänster　 /　 Produktblad')+head('Chokladkväll vid havet')+card('2 timmar　 ·　 6–16 personer<br>Material, handledning och kaffe ingår.')+spark(fact,u)
  }
- const frame='<div class="window testing"><div class="bar">02 / 02　·　Emma testar</div>'+(n===5?body:'<nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
+ const frame='<div class="window testing"><div class="bar">02 / 02　·　Emma testar</div>'+(n===4||n===7?body:'<nav>'+tabs.map((x,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+x+'</span>').join('')+'</nav><div class="page">'+body+'</div>')+(keys?'<div class="shortcut">'+keys+'</div>':'')+'<div class="mouse"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
  const mouse=host.querySelector('.mouse'),el=point&&host.querySelector(point)
  mouse.hidden=!el
@@ -712,140 +719,115 @@ const L3 = {
     "Du strukturerar kunskap och väljer vad AI får läsa."
   ],
   "scenes": [
-{
-  "label": "Emma skapar",
-  "view": "bank",
-  "duration": 98,
-  "parts": [
-    [
-      0,
-      "Många öppna flikar",
-      "Varför ska jag leta efter sådant som min AI-medarbetare kunde hitta?"
-    ],
-    [
-      6,
-      "En gemensam arbetsyta",
-      "Jag skapar en tom sida i Notion."
-    ],
-    [
-      11,
-      "Jag kopplar ihop verktygen",
-      "Jag granskar vad Claude får tillgång till."
-    ],
-    [
-      16,
-      "Åtta dokument",
-      "Jag samlar företagets Word-, Excel- och PDF-filer."
-    ],
-    [
-      22,
-      "Först ett förslag",
-      "Jag vill se planen innan Claude ändrar något."
-    ],
-    [
-      29,
-      "Jag granskar strukturen",
-      "Priser och tjänster får var sin databas."
-    ],
-    [
-      37,
-      "Kunskapsbanken växer",
-      "Claude skapar sidorna och läser tillbaka resultatet."
-    ],
-    [
-      44,
-      "Vad saknas?",
-      "Chokladkvällen finns fortfarande bara i min separata Excel-fil."
-    ],
-    [
-      49,
-      "Jag berättar vad som är nytt",
-      "Claude får uppdatera kunskapsbanken utifrån min beskrivning."
-    ],
-    [
-      61,
-      "En tjänst, ett pris",
-      "Jag kontrollerar att priset är kopplat till rätt upplevelse."
-    ],
-    [
-      68,
-      "Två öppna frågor",
-      "Jag vill att vi sparar frågorna tills vi har säkra svar."
-    ],
-    [
-      76,
-      "Dags för kaffe!",
-      "Några timmar senare fortsätter jag där jag slutade."
-    ],
-    [
-      83,
-      "Min bokningskalender",
-      "Jag lägger till kalendern och växlar från tabell till kalendervy."
-    ],
-    [
-      90,
-      "Redo för nästa kund",
-      "Nu ska vi se om min AI-medarbetare klarar mer än förra gången."
-    ]
-  ]
-},
-{
-  "label": "Emma testar",
-  "duration": 76,
-  "view": "testbank",
-  "parts": [
-    [
-      0,
-      "Ett nytt kundmejl",
-      "Maria vill boka en chokladkväll för tolv personer."
-    ],
-    [
-      8,
-      "En ny projektchatt",
-      "Nu ska vi se om du hittar informationen själv."
-    ],
-    [
-      13,
-      "Claude läser i Notion",
-      "Den här gången behöver jag inte öppna Excel."
-    ],
-    [
-      21,
-      "Ett nästan färdigt svar",
-      "Claude hittar priset och räknar för tolv personer."
-    ],
-    [
-      30,
-      "Vad saknas?",
-      "Jag behöver kontrollera två saker innan jag svarar."
-    ],
-    [
-      35,
-      "Jag frågar Sofia",
-      "Jag skickar frågan till Sofia på WhatsApp."
-    ],
-    [
-      45,
-      "Jag ber om ett förslag",
-      "Beskedet finns bara i vår chatt. Jag vill att alla på Bryggan ska hitta det."
-    ],
-    [
-      54,
-      "Ett nytt besked",
-      "Nu kan nästa kollega hitta svaret i produktbladet."
-    ],
-    [
-      60,
-      "Finns svaret kvar?",
-      "Jag testar i en ny chatt och kontrollerar källan."
-    ],
-    [
-      68,
-      "Samma steg varje gång",
-      "Jag sköter fortfarande bokningen själv."
-    ]
-  ]
-}
+    {
+      "label": "Emma skapar",
+      "view": "bank",
+      "duration": 57,
+      "parts": [
+        [
+          0,
+          "En gemensam arbetsyta",
+          "Jag skapar en sida i Notion och kopplar den till Claude."
+        ],
+        [
+          6,
+          "Åtta dokument",
+          "Jag samlar Bryggans filer på ett ställe."
+        ],
+        [
+          12,
+          "Ett förslag först",
+          "Jag granskar strukturen innan Claude får börja."
+        ],
+        [
+          20,
+          "Claude bygger",
+          "Jag stannar här tills arbetet är klart."
+        ],
+        [
+          26,
+          "Min kunskapsbank",
+          "Jag öppnar länken och granskar resultatet."
+        ],
+        [
+          31,
+          "En ny upplevelse",
+          "Chokladkvällen finns ännu bara i min Excel-fil."
+        ],
+        [
+          40,
+          "Claude uppdaterar",
+          "Jag väntar på länken till produktbladet."
+        ],
+        [
+          46,
+          "Nu finns allt samlat",
+          "Jag kontrollerar gruppstorlek, längd och pris."
+        ],
+        [
+          51,
+          "Kaffepaus!",
+          "Jag fortsätter när jag har ny kvot."
+        ]
+      ]
+    },
+    {
+      "label": "Emma testar",
+      "duration": 75,
+      "view": "testbank",
+      "parts": [
+        [
+          0,
+          "Ett nytt mejl",
+          "Maria vill boka en chokladkväll."
+        ],
+        [
+          3,
+          "En grupp på tolv",
+          "Jag kopierar mejlet till mitt Claude-projekt."
+        ],
+        [
+          11,
+          "En ny projektchatt",
+          "Jag ber Claude läsa i Notion."
+        ],
+        [
+          16,
+          "Ett svarsförslag",
+          "Claude räknar ut priset. Jag behöver inte öppna Excel."
+        ],
+        [
+          25,
+          "Jag frågar Sofia",
+          "Får gästerna ta hem chokladen?"
+        ],
+        [
+          34,
+          "Jag kontrollerar tiden",
+          "Jag kontrollerar båda timmarna och bokar själv."
+        ],
+        [
+          43,
+          "Mitt svar till Maria",
+          "Jag lägger till Sofias besked och bekräftar bokningen."
+        ],
+        [
+          54,
+          "Tillbaka till Sofia",
+          "Nästa gång ska alla kunna hitta svaret."
+        ],
+        [
+          60,
+          "Jag ber Claude spara beskedet",
+          "Jag väntar på länken till den uppdaterade sidan."
+        ],
+        [
+          69,
+          "Nu vet hela Bryggan",
+          "Jag läser tillbaka den nya meningen i Notion."
+        ]
+      ]
+    }
   ]
 }
 const L4 = {
