@@ -145,6 +145,14 @@ h3{padding:.5em .9em}
 #testB .draft{font-size:.94em}
 #testB .heading{margin:.25em 0 .4em}
 #testB .kbd{bottom:4%;right:3%}
+#testB nav span{font-size:.91em}
+#testB .excel{background:#187246;color:white;padding:.6em}
+#testB .sheet{display:grid;grid-template-columns:8% 44% 15% 16% 17%;font-size:.9em;margin:.65em 0;border:1px solid #ccc}
+#testB .sheet span{padding:.52em .15em;text-align:center;border:1px solid #ddd}
+#testB .sheet .gray{background:#f0f3f1;color:#58665d}
+#testB .sheet .sum{border:2px solid #107346;background:#e6f6ed;font-weight:bold}
+#testB .fx{border:1px solid #ddd;padding:.42em}
+#testB .sheet span{padding:.37em .15em}
 </style>
 <main id="stage"><header>BRYGGAN　 /　 AI SOM MEDARBETARE</header><article id="caption"><small id="tag"></small><h1 id="title"></h1><span id="sub"></span></article><aside id="panel"><section><div id="phase"></div><h3 id="app"></h3><div id="feed"></div><span id="runOnce">▷　Run once　⌄</span><div id="story" hidden></div><div id="projectDemo" hidden></div><div id="testB" hidden></div></section></aside><div id="logos"></div>
 <button id="studio">Regissörsläge ▾</button>
@@ -287,20 +295,27 @@ function projectDemo(t,sc){
 function testBooking(t,sc){
  const host=$('testB'),part=sc.parts.findLastIndex(x=>x[0]<=t)
  if(t>=0){$('title').textContent=sc.parts[part][1];$('sub').textContent=sc.parts[part][2]}
- const tab=t<6?0:t<18?1:t<23?0:t<35?2:0
+ const excel=t>=35&&t<43, elapsed=t-35
+ if(t>=35)t=Math.max(35,t-10)
+ const tab=excel?3:t<6?0:t<18?1:t<23?0:t<35?2:0
  const question='Hej!\n\nVi är 14 personer som vill boka Chokladkväll vid havet nästa fredag. Vad kostar det, ingår kaffe och kan ni bekräfta bokningen?'
  const first='Hej!\nVad roligt att ni vill komma på Chokladkväll vid havet!\n\n'
  const pending='Jag ska kontrollera om tiden är ledig. '
  const rest='Jag återkommer om priset och om kaffe ingår.\n\nVänliga hälsningar\nEmma, Bryggan'
  const draft=first+pending+rest
- const confirmation='Jag har kollat kalendern. Fredag 22 januari kl. 18–20 passar utmärkt! Jag bekräftar bokningen för 14 personer. '
+ const confirmation='Jag har kollat kalendern och bekräftar er bokning för 14 personer fredag 22 januari kl. 18–20. '
  const type=(s,a,d)=>s.slice(0,Math.floor(s.length*cl((t-a)/d)))
  const heading=s=>'<div class="heading">'+s+'</div>',meta=s=>'<div class="meta">'+s+'</div>'
  const action=s=>'<span class="action">'+s+'</span>'
  const mark=(s,f)=>'<span class="blue">'+s.slice(0,Math.ceil(f*s.length))+'</span>'+s.slice(Math.ceil(f*s.length))
  let html='',keys='',target='',motion=0
  const point=(selector,start)=>{target=selector;motion=smooth((t-start)/.75)}
- if(t<6||t>=18&&t<19.3){
+ if(excel){
+ const formula='=B2*C2'.slice(0,Math.floor(6*cl((elapsed-3)/1.8))),result=elapsed>=5
+ const cells=['','A','B','C','D','1','Aktivitet','Antal','À-pris','Totalt','2','Chokladkväll',elapsed>=1.6?'14':'','49 €',result?'686 €':'']
+ html='<div class="excel">▦　Excel　 /　 Bryggans prislista</div><div class="heading">Chokladkväll vid havet</div><div class="fx">D2　│　<i>fx</i>　'+formula+'</div><div class="sheet">'+cells.map((x,j)=>'<span class="'+(j===14?'sum':j<5||j%5===0?'gray':'')+'">'+x+'</span>').join('')+'</div>'+meta('I priset ingår material och kaffe.')+(result?'<div class="green">14 × 49 € = 686 €</div>':'')
+ if(elapsed>7)point('.tab0',34.8);else point(elapsed<2?'.sheet span:nth-child(13)':'.sum',34)
+ }else if(t<6||t>=18&&t<19.3){
  html=meta('←　INKORG　　　TILL EMMA')+heading('Chokladkväll vid havet')+'<div class="mail">'+(t<6?mark(question,cl((t-2)/1.3)):question)+'</div>'+action('↩　Svara')
  if(t>=3.4&&t<5)keys='Ctrl + C'
  if(t>=18)point('.action',18)
@@ -319,7 +334,7 @@ function testBooking(t,sc){
  }
  }else if(tab===0&&t<43){
  let line=t<36?pending:t<37?mark(pending,t-36):'<span class="green">'+type(confirmation,37,3.8)+'</span>'
- html=meta('↩　Svara　 ·　 Till kunden')+heading('Sv: Chokladkväll vid havet')+'<div class="mail draft">'+(t<20.3?'│':first+line+rest)+'</div>'+action('Sänd　➤')
+ html=meta('↩　Svara　 ·　 Till kunden')+heading('Sv: Chokladkväll vid havet')+'<div class="mail draft">'+(t<20.3?'│':first+line+(elapsed<8?rest:'<span class="green">'+('Priset är 686 € för er grupp. Kaffe ingår.').slice(0,Math.floor('Priset är 686 € för er grupp. Kaffe ingår.'.length*cl((elapsed-8)/2)))+'</span>\n\nVänliga hälsningar\nEmma, Bryggan'))+'</div>'+action('Sänd　➤')
  if(t>=20.3&&t<21.7)keys='Ctrl + V'
  if(t<22)point('.draft',19.3);else if(t<23)point('.tab2',22);else if(t>=41)point('.action',41.3)
  }else if(tab===2){
@@ -328,14 +343,14 @@ function testBooking(t,sc){
  if(t<27||t>=32.5){
  html+=meta('Verkstaden　 ·　 Dagsvy')+slot('16–17','Personalmöte')+slot('17–18','Förberedelser')+(t<27?slot('18–19','＋ Ledig','open')+slot('19–20','Ledig','open'):slot('18–20','Chokladkväll vid havet<br>14 personer · Emma','saved'))+slot('20–21','Städning')
  if(t<27)point('.open',25.6)
- else{html+='<div class="green">✓　Bokningen är sparad</div>';point('.tab0',34)}
+ else{html+='<div class="green">✓　Bokningen är sparad</div>';point('.tab3',34)}
  }else{
  const prop=(key,val,start)=>'<div class="prop"><span>'+key+'</span>'+(t>=start?val:'—')+'</div>'
  html+='<div class="form"><strong>'+ (type('Chokladkväll vid havet',27,1.3)||'Ny bokning')+'</strong>'+prop('Tid','18.00–20.00',28.5)+prop('Lokal','Verkstaden',29.2)+prop('Deltagare','14 personer',30)+prop('Ansvarig','Emma',30.7)+action('Spara bokning')+'</div>'
  point('.action',31.4)
  }
  }else html='<div class="sent"><div class="check">✓</div>'+heading('Meddelandet har skickats')+'Chokladkväll vid havet<br>22 januari · kl. 18–20 · 14 personer</div>'
- const frame='<div class="screen"><div class="bar">02 / 02　·　Emma testar</div><nav>'+['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Kalender'].map((a,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+a+'</span>').join('')+'</nav><div class="page '+(tab===1?'chat':'')+'">'+html+'</div>'+(keys?'<div class="kbd">'+keys+'</div>':'')+'<div class="pointer"></div></div>'
+ const frame='<div class="screen"><div class="bar">02 / 02　·　Emma testar</div><nav>'+['✉ Inkorg',icon('Claude')+'Claude',icon('Notion')+'Kalender','Excel'].map((a,j)=>'<span class="tab'+j+(tab===j?' on':'')+'">'+a+'</span>').join('')+'</nav><div class="page '+(tab===1?'chat':'')+'">'+html+'</div>'+(keys?'<div class="kbd">'+keys+'</div>':'')+'<div class="pointer"></div></div>'
  if(host.dataset.frame!==frame){host.innerHTML=frame;host.dataset.frame=frame}
  const cursor=host.querySelector('.pointer'),el=target&&host.querySelector(target)
  cursor.hidden=!el
@@ -423,7 +438,7 @@ const L2 = {
 },
 {
   "label": "Emma testar",
-  "duration": 47,
+  "duration": 57,
   "view": "booking",
   "parts": [
     [
@@ -458,11 +473,21 @@ const L2 = {
     ],
     [
       35,
+      "Jag räknar i Excel",
+      "Jag använder min egen prislista. Claude har ännu inte tillgång till den."
+    ],
+    [
+      43,
+      "Jag skriver in priset",
+      "Jag för över summan från Excel till kundsvaret."
+    ],
+    [
+      46,
       "Jag bekräftar bokningen",
       "Jag kompletterar utkastet med tiden jag just bokade."
     ],
     [
-      43,
+      53,
       "Svaret är skickat",
       "AI förbereder. Emma granskar, kompletterar och fattar beslut."
     ]
