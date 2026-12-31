@@ -313,7 +313,7 @@ function testBooking(t,sc){
  if(excel){
  const formula='=B2*C2'.slice(0,Math.floor(6*cl((elapsed-3)/1.8))),result=elapsed>=5
  const cells=['','A','B','C','D','1','Aktivitet','Antal','À-pris','Totalt','2','Chokladkväll',elapsed>=1.6?'14':'','49 €',result?'686 €':'']
- html='<div class="excel">▦　Excel　 /　 Bryggans prislista</div><div class="heading">Chokladkväll vid havet</div><div class="fx">D2　│　<i>fx</i>　'+formula+'</div><div class="sheet">'+cells.map((x,j)=>'<span class="'+(j===14?'sum':j<5||j%5===0?'gray':'')+'">'+x+'</span>').join('')+'</div>'+meta('I priset ingår material och kaffe.')+(result?'<div class="green">14 × 49 € = 686 €</div>':'')
+ html='<div class="excel">▦　Excel　 /　 Chokladkväll.xlsx</div><div class="heading">Chokladkväll vid havet</div><div class="fx">D2　│　<i>fx</i>　'+formula+'</div><div class="sheet">'+cells.map((x,j)=>'<span class="'+(j===14?'sum':j<5||j%5===0?'gray':'')+'">'+x+'</span>').join('')+'</div>'+meta('I priset ingår material och kaffe.')+(result?'<div class="green">14 × 49 € = 686 €</div>':'')
  if(elapsed>7)point('.tab0',34.8);else point(elapsed<2?'.sheet span:nth-child(13)':'.sum',34)
  }else if(t<6||t>=18&&t<19.3){
  html=meta('←　INKORG　　　TILL EMMA')+heading('Chokladkväll vid havet')+'<div class="mail">'+(t<6?mark(question,cl((t-2)/1.3)):question)+'</div>'+action('↩　Svara')
@@ -454,7 +454,7 @@ const L2 = {
     [
       10.7,
       "Ett svarsförslag",
-      "AI saknar pris och uppgifter om kaffe. Jag behöver också kontrollera tiden."
+      "Priset för chokladkvällen saknas i projektets prislista."
     ],
     [
       18,
@@ -474,7 +474,7 @@ const L2 = {
     [
       35,
       "Jag räknar i Excel",
-      "Jag använder min egen prislista. Claude har ännu inte tillgång till den."
+      "Chokladkvällen saknas i projektets prislista. Jag öppnar en separat kalkyl."
     ],
     [
       43,
