@@ -1912,13 +1912,14 @@ m(scene,0x5b9e70,x,.25,z,1.6,.89,1.3,rock)
 m(scene,0x79aba0,s*16,0,z,9,3+R()*6,9,rock)
 for(let j=0;j<9;j++)m(scene,j%2?0xffefb5:0xff99a8,s*(1.8+R()*2),.08,z+R()*3,.09,.13,.09,rock)
 }
+const lesson5Sign=group(scene)
 for(let i=1;i<=7;i++){
-let z=i*10-1
-m(scene,0x704734,1.4,.74,z,.11,1.5,.11,box)
+let z=i*10-1,marker=i===5?lesson5Sign:scene
+m(marker,0x704734,1.4,.74,z,.11,1.5,.11,box)
 let c=document.createElement('canvas');c.width=c.height=256;let a=c.getContext('2d');a.fillStyle='#135051';a.fillRect(0,0,256,256);a.fillStyle='#fff4d0';a.font='bold 176px Georgia';a.textAlign='center';a.fillText(i,128,188)
 let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
-add(scene,new T.Mesh(new T.CircleGeometry(.51,48),new T.MeshBasicMaterial({map})),1.4,1.64,z+.1)
-m(scene,0xffd699,1.4,1.64,z,.56,.56,.095)
+add(marker,new T.Mesh(new T.CircleGeometry(.51,48),new T.MeshBasicMaterial({map})),1.4,1.64,z+.1)
+m(marker,0xffd699,1.4,1.64,z,.56,.56,.095)
 }
 
 /* The second chapter's sign stands between the existing lesson 4 and 5 markers. */
@@ -2009,6 +2010,7 @@ function draw(){
 let interlude=chosen===INTRO_CHOICE||(chosen<0&&time>=introAt&&time<starts[4]),i=interlude?4:chosen>=0?chosen:starts.findLastIndex(a=>time>=a),mod=interlude?INTRO2:modules[i],u=time-(interlude?introAt:starts[i]),end=!interlude&&chosen<0&&u>=mod.duration,v=mod.content,k=smooth(u-(interlude?INTRO_LEAD-1:4))*(1-smooth(u-mod.duration+1)),route=1-(1-cl(u/4))**1.25,z=interlude?40+5*route:i===4?45+5*route:10*i+10*route,walk=1-smooth(u-3),step=Math.sin(z*3.8)*walk
 let cut=5+mod.scenes[0].duration,p=interlude||i===0?0:phase>=0?phase:Number(u>=cut),sc=mod.scenes[p],local=u-(interlude?INTRO_LEAD:p?cut:5),key=interlude?14:2*i+p
 introGate.visible=interlude
+lesson5Sign.visible=!interlude
 introButton.classList.toggle('on',interlude)
 $('feed').style.opacity=phase<0&&p===0?smooth((cut-u)*2):1
 let W=innerWidth,H=$('stage').clientHeight,mobile=W<=innerHeight,w=Math.round(W*(mobile?1:1-.5*k)),h=Math.round(H*(mobile?1-.55*k:1))
