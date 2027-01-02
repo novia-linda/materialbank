@@ -6,15 +6,15 @@ const mat=(color,extra={})=>new T.MeshStandardMaterial({color,...extra}),steel=m
 function group(p,x,y,z){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g}function box(p,w,h,d,x,y,z,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o}function cyl(p,r,h,x,y,z,m,horizontal=false){const o=new T.Mesh(new T.CylinderGeometry(r,r,h,40),m);o.position.set(x,y,z);if(horizontal)o.rotation.z=Math.PI/2;p.add(o);return o}
 const joy=group(scene,-4.6,0,0);
 const rubber=mat(0x171c1b,{roughness:.88}),handleMat=mat(0x252b29,{roughness:.48}),keyMat=mat(0x568d8a,{roughness:.35});
-const base=cyl(joy,.64,.12,0,-.8,0,rubber);base.scale.z=.82;
+const base=cyl(joy,.64,.07,0,-.75,0,steel);base.scale.z=.82;const housing=cyl(joy,.49,.43,0,-1.0,0,mat(0x075a42,{roughness:.4}));housing.scale.z=.85;
 const stick=group(joy,0,-.69,0);
-const bellowsProfile=[ [.56,0],[.57,.06],[.43,.12],[.49,.18],[.36,.24],[.42,.30],[.29,.36],[.33,.42],[.22,.49] ].map(p=>new T.Vector2(...p));
+const bellowsProfile=[ [.56,0],[.61,.035],[.59,.08],[.43,.13],[.49,.17],[.53,.21],[.50,.25],[.35,.30],[.39,.34],[.42,.38],[.38,.42],[.22,.46] ].map(p=>new T.Vector2(...p));
 const bellows=new T.Mesh(new T.LatheGeometry(bellowsProfile,48),rubber);bellows.scale.z=.85;stick.add(bellows);
-const neck=cyl(stick,.19,.34,0,.57,0,handleMat);
-const grip=group(stick,-.04,.64,0);grip.rotation.z=.24;
+const neck=cyl(stick,.22,.09,0,.48,0,handleMat);
+const grip=group(stick,-.035,.43,0);grip.rotation.z=.24;
 const profile=[[0,0],[.18,.025],[.24,.12],[.28,.27],[.34,.46],[.39,.65],[.38,.79],[.30,.91],[.17,.98],[0,1.01]].map(p=>new T.Vector2(...p));
-const body=new T.Mesh(new T.LatheGeometry(profile,64),handleMat);body.scale.set(1,1.05,.82);grip.add(body);
-const panel=group(grip,0,.79,.245);panel.rotation.x=-.48;
+const body=new T.Mesh(new T.LatheGeometry(profile,64),handleMat);body.scale.set(1.38,.73,1.12);grip.add(body);
+const panel=group(grip,0,.55,.35);panel.rotation.x=-.48;
 function rounded(w,h,r){const s=new T.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s}
 function key(p,w,h,x,y,z,m){const g=new T.ExtrudeGeometry(rounded(w,h,.025),{depth:.025,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3});const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o)}
 key(panel,.56,.27,0,0,0,rubber);for(let i=0;i<4;i++)key(panel,.115,.18,-.195+i*.13,0,.04,keyMat);
